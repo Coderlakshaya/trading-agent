@@ -10,6 +10,7 @@ CLI:
   python agent/assistant.py units 1 523.41           # set units held for fund #1
   python agent/assistant.py paper [YYYY-MM-DD]       # update/start paper trading (U1 U4 C1 G2 D2 P1)
   python agent/assistant.py trades | report          # booked trades / health report vs backtest
+  python agent/assistant.py dashboard                # rebuild dashboard/index.html
   python agent/assistant.py serve                    # Telegram bot + daily check
 Telegram: /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
@@ -243,7 +244,12 @@ def serve():
                 try:
                     import paper
                     if paper.load():                     # only once you've started paper trading
-                        _, evs = paper_run()
+                        data, evs = paper_run()
+                        try:
+                            import dashboard
+                            dashboard.build(data)          # refresh dashboard/index.html
+                        except Exception as e:
+                            print("dashboard build failed:", e)
                         for chunk in _chunks(evs):
                             tg._call("sendMessage", {"chat_id": tg.CHAT_ID, "text": chunk})
                         if now.weekday() == 6:           # Sunday: weekly report + lessons for the analyst
@@ -282,6 +288,10 @@ def main(argv):
         print(paper.trades_text(int(rest[0]) if rest else 10))
     elif cmd == "report":
         print(report_text())
+    elif cmd == "dashboard":
+        import dashboard
+        data, _ = paper_run()
+        print("written", dashboard.build(data))
     elif cmd == "serve":
         serve()
     else:
