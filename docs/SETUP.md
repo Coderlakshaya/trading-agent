@@ -10,7 +10,7 @@ This takes about 10 minutes. You only need a computer with Python. Both keys are
 You need **Python 3.11 or newer** (`python3 --version`). On Windows, use WSL.
 
 ```bash
-git clone https://github.com/<your-account>/trading-agent.git
+git clone https://github.com/Coderlakshaya/trading-agent.git
 cd trading-agent
 ./setup.sh
 ```

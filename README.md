@@ -36,7 +36,7 @@ Full details: [research/RESEARCH_LOG.md](research/RESEARCH_LOG.md).
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-account>/trading-agent.git
+git clone https://github.com/Coderlakshaya/trading-agent.git
 cd trading-agent
 ./setup.sh                                  # creates .venv, installs packages, creates .env
 .venv/bin/python agent/assistant.py paper   # paper-trading status, no keys needed
@@ -79,6 +79,10 @@ trading-agent/
 - Optional:
   - an Anthropic API key, for the AI rule checker;
   - a Telegram bot token, for messages.
+
+## License
+
+[MIT](LICENSE). Use, modify and share freely. The disclaimer above still applies: this is not financial advice.
 
 ## Credits
 
