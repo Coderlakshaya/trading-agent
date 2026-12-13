@@ -1,0 +1,20 @@
+
+=== M3: Nifty-100 ML top 10 vs equal-weight (OOS 2019-01-31 -> 2026-11-30) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML top 10             OOS full             10.7%  -30.7%    0.60
+EW members            OOS full             15.8%  -29.8%    0.88
+ML top 10             HOLD-OUT 2022+        9.0%  -25.6%    0.53
+EW members            HOLD-OUT 2022+       13.3%  -21.0%    0.84
+monthly excess: OOS mean -0.35% (t = -0.95), hold-out mean -0.27%, months beating control 47%
+M3: t -0.95 > 2.4 -> FAIL; OOS excess -0.35% > 0 -> FAIL; hold-out excess -0.27% > 0 -> FAIL  ==> FAIL
+
+robustness M3 top 20:
+
+=== M3-top20: Nifty-100 ML top 20 vs equal-weight (OOS 2019-01-31 -> 2026-11-30) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML top 20             OOS full             12.6%  -26.2%    0.70
+EW members            OOS full             15.8%  -29.8%    0.88
+ML top 20             HOLD-OUT 2022+       10.4%  -22.4%    0.61
+EW members            HOLD-OUT 2022+       13.3%  -21.0%    0.84
+monthly excess: OOS mean -0.22% (t = -0.86), hold-out mean -0.18%, months beating control 45%
+M3 top features (permutation, AUC drop): m3 +0.030, vol20 +0.023, beta +0.022, vol252 +0.019, rsi14 +0.011, m6 +0.011

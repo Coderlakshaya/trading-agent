@@ -1,0 +1,123 @@
+{
+ "start": "2026-12-11",
+ "last": "2026-12-11",
+ "U1": {
+  "cash": 100000.0,
+  "units": {},
+  "pending": {
+   "SPY": 0.0,
+   "EFA": 0.0,
+   "IEF": 0.2,
+   "VNQ": 0.2,
+   "DBC": 0.0
+  },
+  "trades": [],
+  "equity": [],
+  "pending_why": {
+   "SPY": "SPY month-end 705.29 below its 10-month avg 732.66",
+   "EFA": "EFA month-end 98.44 below its 10-month avg 102.26",
+   "IEF": "IEF month-end 91.73 above its 10-month avg 91.55",
+   "VNQ": "VNQ month-end 94.86 above its 10-month avg 93.88",
+   "DBC": "DBC month-end 28.73 below its 10-month avg 30.10"
+  },
+  "lots": {},
+  "closed": [],
+  "paused": false,
+  "interest": 0.0
+ },
+ "U4": {
+  "cash": 100000.0,
+  "units": {},
+  "pending": null,
+  "trades": [],
+  "equity": [],
+  "pending_why": {},
+  "lots": {},
+  "closed": [],
+  "paused": false,
+  "interest": 0.0
+ },
+ "bench_spy_units": 141.78565287386382,
+ "C1": {
+  "start": "2026-12-12",
+  "last": "2026-12-13",
+  "value": 100011.63013667276,
+  "in_btc": false,
+  "trades": [],
+  "equity": [
+   [
+    "2026-12-13",
+    100011.63
+   ]
+  ],
+  "bench_btc_units": 2.105859067520669,
+  "lot": null,
+  "closed": [],
+  "paused": false,
+  "interest": 0.0
+ },
+ "G2": {
+  "start": "2026-12-11",
+  "last": "2026-12-11",
+  "paused": false,
+  "units": {
+   "NIFTY": 3.0831191349101212,
+   "GOLD": 0.6321402327176646
+  },
+  "equity": [
+   [
+    "2026-12-11",
+    99900.0
+   ]
+  ],
+  "rebalances": [],
+  "closed": [],
+  "bench_nifty_units": 3.8577566753129644
+ },
+ "D2": {
+  "start": "2026-12-11",
+  "last": "2026-12-11",
+  "paused": false,
+  "units": {
+   "SPY": 35.42869001185672,
+   "TLT": 305.54537017583993,
+   "GLD": 73.32227874487765
+  },
+  "cash": 25000.0,
+  "equity": [
+   [
+    "2026-12-11",
+    99962.5
+   ]
+  ],
+  "rebalances": [],
+  "closed": [],
+  "bench_6040": {
+   "SPY": 85.07139172431829,
+   "TLT": 489.11715085677224
+  }
+ },
+ "P1": {
+  "start": "2026-12-11",
+  "last": "2026-12-11",
+  "paused": false,
+  "units": {
+   "NIFTY": 0.9634747296594128,
+   "GSEC": 835.2842915931662,
+   "GOLD": 239.29289396150654
+  },
+  "cash": 25000.0,
+  "equity": [
+   [
+    "2026-12-11",
+    99925.0
+   ]
+  ],
+  "rebalances": [],
+  "closed": [],
+  "bench_6040": {
+   "NIFTY": 2.3146540051877786,
+   "GSEC": 1337.7926592082742
+  }
+ }
+}

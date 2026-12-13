@@ -1,0 +1,37 @@
+//@version=5
+// Trend-pullback signal generator. Sends a JSON alert to the agent's webhook.
+// Educational template: backtest and paper trade before relying on it.
+strategy("Trend Pullback -> Agent", overlay=true, calc_on_every_tick=false)
+
+emaFast = ta.ema(close, 20)
+emaMid  = ta.ema(close, 50)
+emaSlow = ta.ema(close, 200)
+rsi     = ta.rsi(close, 14)
+atr     = ta.atr(14)
+volAvg  = ta.sma(volume, 20)
+
+dEma50  = request.security(syminfo.tickerid, "D", ta.ema(close, 50))
+dEma200 = request.security(syminfo.tickerid, "D", ta.ema(close, 200))
+dClose  = request.security(syminfo.tickerid, "D", close)
+dailyUp = dEma50 > dEma200 and dClose > dEma50
+
+pulledBack = low <= emaFast and close > emaFast and close > open
+trigger    = dailyUp and pulledBack and rsi > 40 and volume > volAvg and (close - emaFast) < 2 * atr
+
+stop   = close - 1.5 * atr
+target = close + 3.0 * atr
+
+if trigger
+    strategy.entry("L", strategy.long)
+    strategy.exit("X", "L", stop=stop, limit=target)
+
+// In the alert dialog: Condition = this script, "Order fills and alert() function calls",
+// Webhook URL = https://<your-public-url>/webhook/tradingview, message = {{strategy.order.alert_message}}
+alertMsg = '{"secret":"REPLACE_WITH_WEBHOOK_SECRET","symbol":"' + syminfo.ticker +
+ '","direction":"LONG","timeframe":"' + timeframe.period + '","price":' + str.tostring(close) +
+ ',"entry":' + str.tostring(close) + ',"stop":' + str.tostring(stop) + ',"target":' + str.tostring(target) +
+ ',"indicators":{"ema20":' + str.tostring(emaFast) + ',"ema50":' + str.tostring(emaMid) +
+ ',"ema200":' + str.tostring(emaSlow) + ',"rsi14":' + str.tostring(rsi) + ',"atr14":' + str.tostring(atr) +
+ ',"volume_vs_avg":' + str.tostring(volume / volAvg) + ',"daily_trend":"up"},"note":"pullback to EMA20"}'
+if trigger
+    alert(alertMsg, alert.freq_once_per_bar_close)

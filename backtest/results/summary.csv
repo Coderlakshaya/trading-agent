@@ -1,0 +1,10 @@
+who,period,CAGR,MaxDD,MAR,Sharpe,trades,win%,avgWinR,avgLossR,expectancyR,bestR,avgDays
+Strategy v1,2010-2021 (development),6.6%,-13.8%,0.47,0.81,381.0,36%,2.96,-0.95,0.47,29.5,53.0
+Strategy v1 + 6% on idle cash,2010-2021 (development),10.5%,-10.5%,0.99,1.21,,,,,,,
+Nifty 50 buy&hold (TR approx),2010-2021 (development),12.0%,-38.3%,0.31,0.75,,,,,,,
+Strategy v1,2022-now (hold-out),5.7%,-13.8%,0.41,0.63,174.0,39%,2.86,-1.12,0.41,24.5,49.0
+Strategy v1 + 6% on idle cash,2022-now (hold-out),8.7%,-10.9%,0.8,0.93,,,,,,,
+Nifty 50 buy&hold (TR approx),2022-now (hold-out),9.5%,-16.0%,0.6,0.74,,,,,,,
+Strategy v1,full 2010-now,6.3%,-18.7%,0.34,0.75,555.0,37%,2.93,-1.0,0.45,29.5,52.0
+Strategy v1 + 6% on idle cash,full 2010-now,9.9%,-16.5%,0.6,1.12,,,,,,,
+Nifty 50 buy&hold (TR approx),full 2010-now,11.3%,-38.3%,0.3,0.75,,,,,,,

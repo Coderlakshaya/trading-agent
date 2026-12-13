@@ -1,0 +1,113 @@
+# Research log (auto-generated 2026-12-13 from registry.csv and mistakes.csv; edit those, not this file)
+
+## Scoreboard
+
+- **Tests run:** 27 pre-registered tests in 8 rounds
+- **Passed:** 6 (22%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash)
+- **Watch list (post-hoc or near miss, NOT passes):** A Low-volatility 30, U6 Turn-of-month (India), C3 Ethereum 50-day trend, D1 Risk parity SPY/TLT/GLD
+- **Bar for the next test:** with 27 tests done, a new single test should clear t > 3.12 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
+  Testing more ideas is fine, but the bar must rise. Otherwise luck starts producing "winners".
+
+## What worked and what didn't, by idea family
+
+| Family | Pass | Fail |
+|---|---|---|
+| trend | 3 | 4 |
+| allocation | 2 | 2 |
+| mean reversion | 1 | 1 |
+| calendar | 0 | 2 |
+| low-vol | 0 | 1 |
+| low-vol+timing | 0 | 1 |
+| machine learning | 0 | 3 |
+| momentum | 0 | 4 |
+| risk management | 0 | 1 |
+| timing | 0 | 1 |
+| trend/breakout | 0 | 1 |
+
+## Every test
+
+| ID | Round | Date | Name | Market | Result | Verdict | Status | Lesson |
+|---|---|---|---|---|---|---|---|---|
+| V1 | 1 | 2026-12-12 | Trend breakout on NSE large caps | India stocks | Biased list +0.45R/trade; point-in-time list +0.18R, hold-out CAGR 0.7% vs Nifty 9.5% | FAIL | rejected | About two-thirds of the apparent edge was survivorship bias. Always use point-in-time membership. |
+| V2 | 1b | 2026-12-12 | 12-1 momentum, top 20 | India stocks | Hold-out 6.4% vs EW 12.4%; excess t -0.47; even at zero cost t -0.02; turnover 587%/yr | FAIL | rejected | No momentum premium in Nifty 100 over 2016-26, and turnover costs make it worse. |
+| A | 2 | 2026-12-12 | Low-volatility 30 | India stocks | 13.8% vs EW 13.4%, DD -28% vs -40%, Sharpe 1.08; excess t -0.26 | FAIL | watch | Post-hoc: same return with smaller drawdown. Already investable through a Nifty100 Low Vol 30 ETF, no agent needed. |
+| B | 2 | 2026-12-12 | Timed Nifty (trend filter) | India index | 9.0% vs 13.1% CAGR; hold-out DD only 2-4 pts better | FAIL | rejected | Sitting in cash through V-shaped rebounds (2019, 2020) is expensive. |
+| C | 2 | 2026-12-12 | Low-vol + timing | India stocks | 8.4% CAGR; hold-out DD -12.2% vs -16% | FAIL | rejected | Combining two failed ideas does not make a winner. |
+| U1 | 3 | 2026-12-12 | Multi-asset trend (Faber GTAA-5) | US multi-asset | CAGR 4.8% vs 5.8%; MaxDD -14.5% vs -47%; hold-out DD -7.4% vs -18.3% | **PASS** | paper trading | A risk reducer, not a return booster. Wins slow bear markets and lags bull years. |
+| U2 | 3 | 2026-12-12 | Dual momentum (GEM) | US | 8.6% vs 10.9%; t -1.25 | FAIL | rejected | Famous backtests rely on a lucky lookback. |
+| U3 | 3 | 2026-12-12 | Sector momentum top 3 | US sectors | Hold-out 13.2% vs 9.6%, but full t 0.21 | FAIL | rejected | A good recent stretch can be luck. Judge on the full period plus the hold-out. |
+| U4 | 3 | 2026-12-12 | RSI(2) dip-buying on SPY | US index | 268 trades, 73% wins, +0.49%/trade, t 4.83; hold-out +0.23%; verified on TradingView | **PASS** | paper trading | A real edge but shrinking over time. Its worst trades come from sudden crashes. |
+| U5 | 3 | 2026-12-12 | Turn-of-month (US) | US index | t 1.38 | FAIL | rejected | The famous calendar effect has faded. |
+| U6 | 3 | 2026-12-12 | Turn-of-month (India) | India index | 0.130%/day vs 0.021%, t 2.32; hold-out positive | FAIL | watch | Near miss. Re-test only with new data, never by tweaking it. |
+| C1 | 4 | 2026-12-12 | Bitcoin 50-day trend | Crypto | Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView | **PASS** | paper trading | Indian 30% crypto tax (no loss set-off) erases the return edge; only the smaller drawdown is left. |
+| C2 | 4 | 2026-12-12 | Bitcoin weekly momentum | Crypto | t 1.25 | FAIL | rejected | A published RFS result did not hold up out of sample. |
+| G1 | 4 | 2026-12-12 | Gold 10-month trend | Gold | Cut hold-out DD but lower MAR and CAGR | FAIL | rejected | Gold's long trends make timing costly. |
+| G2 | 4 | 2026-12-12 | Nifty 80 + gold 20 (INR) | India + gold | 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03 | **PASS** | paper trading | Diversification is the one free lunch: same return, smaller crashes. |
+| M1 | 5 | 2026-12-13 | ML next-day Nifty | India index | Accuracy 53.0% vs 53.5% base; t 1.00; CAGR 7.0% vs 12.8% | FAIL | rejected | The high-confidence variant looked great only because of cash yield and the overnight gap. |
+| M2 | 5 | 2026-12-13 | ML next-day Bank Nifty | India index | Accuracy 51.4% vs 52.9%; t -0.65; CAGR 4.4% vs 14.2% | FAIL | rejected | Worse than a coin flip after costs. |
+| M3 | 5 | 2026-12-13 | ML monthly stock ranking | India stocks | Excess -0.35%/month, t -0.95 (re-run once after a data bug) | FAIL | rejected | Feature-calendar misalignment silently dropped data. Check feature coverage before trusting a run. |
+| I1 | 6 | 2026-12-13 | RSI(2) dip-buying on Nifty | India index | 154 trades, 62% wins, +0.11%/trade, t 0.81; hold-out +0.09%; negative with tripled costs | FAIL | rejected | U4's US edge doesn't carry to India. An edge in one market is not a law of nature. |
+| I2 | 6 | 2026-12-13 | Volatility-managed Nifty | India index | xSharpe 0.43 vs 0.55; hold-out 0.32 vs 0.36; DD -31.6% vs -38.3% | FAIL | rejected | A famous J. Finance result failed out of sample here, matching Cederburg 2020. |
+| I3 | 6 | 2026-12-13 | India multi-asset trend (Nifty/gold/S&P in INR) | India + global | MAR 0.91 vs 0.73, but CAGR 12.2% vs 16.3%, hold-out DD no better | FAIL | rejected | Post-hoc: the plain EW-3 mix beat Nifty alone (16.3%, DD -22% vs -38%). Diversification helps; the trend filter adds nothing. INR depreciation flatters it. |
+| C3 | 6 | 2026-12-13 | Ethereum 50-day trend | Crypto | t 2.63; xSharpe 0.95 vs 0.48; hold-out 0.66 vs 0.01; DD -60% vs -94% | FAIL | watch | Near miss under the rising bar. Re-test only on new data. Weaker at other MA lengths than C1. |
+| T1 | 7 | 2026-12-13 | Nasdaq-100 200-day trend | US index | CAGR 7.7% vs 8.2%; DD -56% vs -83%; xSharpe 0.41 vs 0.36; hold-out DD -19% vs -35% | **PASS** | pass (fragile) | Passes only because the test starts at the 2000 peak; from 2003 it lags QQQ (10.8% vs 15.5%). Crash insurance with a real cost. |
+| T2 | 7 | 2026-12-13 | Oil + silver 10-month trend | Commodities | MAR 0.13 vs 0.03; xSharpe 0.33 vs 0.18; hold-out DD -30.3% vs -31.9% | FAIL | rejected | Trend cut the 2008-20 commodity crashes but not the 2022+ drawdown. |
+| D1 | 7 | 2026-12-13 | Risk parity SPY/TLT/GLD | US multi-asset | xSharpe 0.77 vs 0.59; MAR 0.39 vs 0.25; hold-out DD -21.8% vs -26.8% | FAIL | watch | Missed the hold-out bar by a hair. Diversification helps again. |
+| D2 | 7 | 2026-12-13 | Permanent Portfolio (25% SPY/TLT/GLD/cash) | US multi-asset | xSharpe 0.70 vs 0.59; DD -16.9% vs -31.4%; hold-out DD -16.1% vs -26.8%; CAGR 6.9% vs 8.0% | **PASS** | paper trading | Robust: the monthly-rebalance variant also passes. Half the drawdown of 60/40 for about 1 point less return. Gold and cash saved 2022. |
+| P1 | 8 | 2026-12-13 | India Permanent Portfolio (Nifty/G-sec/gold/cash 25% each) | India multi-asset | xSharpe 0.72 vs 0.56; MAR 1.98 vs 0.64; DD -4.8% vs -17.1%; CAGR 9.4% vs 10.9%; hold-out DD -4.8% vs -8.8% (4 pts) | FAIL | watch (paper tracking) | Tiny drawdowns in every period, for about 3.5 pts less return than Nifty. Failed only the absolute 5-point bar (see E10). |
+
+## Rules of each test
+
+- **V1 Trend breakout on NSE large caps:** Close > prior 55-day high on 1.5x volume; stop entry - 2 ATR; exit 20-day low or 3-ATR trail; 0.5% risk/trade; max 8 positions. *Pass bar:* Beat Nifty on hold-out risk and return. *Details:* STRATEGY.md, backtest/RESULTS.md
+- **V2 12-1 momentum, top 20:** Monthly top 20 Nifty-100 (PIT) by 12-1 momentum, equal weight. *Pass bar:* Hold-out CAGR > Nifty; DD; t of excess vs EW. *Details:* MOMENTUM.md
+- **A Low-volatility 30:** Each quarter, hold the 30 lowest-volatility Nifty-100 (PIT) stocks by 252-day volatility, equal weight. *Pass bar:* Beat EW on hold-out, t of excess. *Details:* ROUND2.md
+- **B Timed Nifty (trend filter):** Month-end: hold Nifty 50 if close > 10-month SMA, else cash at 5.5%. *Pass bar:* DD at least 5 pts better on hold-out without a big CAGR loss. *Details:* ROUND2.md
+- **C Low-vol + timing:** A and B combined. *Pass bar:* Same as A and B. *Details:* ROUND2.md
+- **U1 Multi-asset trend (Faber GTAA-5):** SPY/EFA/IEF/VNQ/DBC 20% each, held only above 10-month SMA, else T-bills; monthly. *Pass bar:* MAR > EW-5; hold-out DD at least 5 pts better; CAGR >= EW-5 - 2. *Details:* ROUND3.md
+- **U2 Dual momentum (GEM):** SPY vs EFA vs IEF by 12-month return. *Pass bar:* Hold-out CAGR > SPY; Sharpe; t > 2.65. *Details:* ROUND3.md
+- **U3 Sector momentum top 3:** Top 3 of 9 SPDR sectors by 12-1. *Pass bar:* Hold-out CAGR > EW-9 and SPY; t > 2.65. *Details:* ROUND3.md
+- **U4 RSI(2) dip-buying on SPY:** Buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5. *Pass bar:* Net trade t > 2.65; hold-out mean > 0. *Details:* ROUND3.md
+- **U5 Turn-of-month (US):** Last day + first 3 days of the month. *Pass bar:* Welch t > 2.65. *Details:* ROUND3.md
+- **U6 Turn-of-month (India):** Same window on Nifty. *Pass bar:* Welch t > 2.65. *Details:* ROUND3.md
+- **C1 Bitcoin 50-day trend:** Hold BTC while close > 50-day SMA, else T-bills; switch at close; 0.15%/side. *Pass bar:* Welch t > 2.5; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* ROUND4.md
+- **C2 Bitcoin weekly momentum:** Hold next week if this week up. *Pass bar:* Welch t > 2.5. *Details:* ROUND4.md
+- **G1 Gold 10-month trend:** Hold GLD above 10-month SMA. *Pass bar:* MAR > B&H; hold-out DD at least 5 pts better. *Details:* ROUND4.md
+- **G2 Nifty 80 + gold 20 (INR):** 80/20, rebalanced each January. *Pass bar:* Sharpe > Nifty; MAR > Nifty; hold-out DD better. *Details:* ROUND4.md
+- **M1 ML next-day Nifty:** Gradient boosting, walk-forward, 17 features. *Pass bar:* t > 2.4; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* ROUND5.md
+- **M2 ML next-day Bank Nifty:** Same as M1 on Bank Nifty. *Pass bar:* Same as M1. *Details:* ROUND5.md
+- **M3 ML monthly stock ranking:** Top 10 Nifty-100 (PIT) by P(beat median). *Pass bar:* t > 2.4; excess > 0 OOS and hold-out. *Details:* ROUND5.md
+- **I1 RSI(2) dip-buying on Nifty:** U4 rules on Nifty: buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5; 0.10%/side. *Pass bar:* Net trade t > 3.05; hold-out mean > 0. *Details:* ROUND6.md
+- **I2 Volatility-managed Nifty:** Month-end weight = min(1, 15% / 21-day vol), rest in cash at 5.5%. *Pass bar:* Excess Sharpe > B&H full and hold-out; DD at least 5 pts better. *Details:* ROUND6.md
+- **I3 India multi-asset trend (Nifty/gold/S&P in INR):** 1/3 each, held above 10-month SMA else cash at 5.5%; monthly. *Pass bar:* MAR > EW-3; hold-out DD at least 5 pts better; CAGR >= EW-3 - 2. *Details:* ROUND6.md
+- **C3 Ethereum 50-day trend:** C1 rules on ETH-USD: hold while close > 50-day SMA else T-bills; 0.15%/side. *Pass bar:* Welch t > 3.05; excess Sharpe > B&H full and hold-out. *Details:* ROUND6.md
+- **T1 Nasdaq-100 200-day trend:** Hold QQQ next day if close > 200-day SMA else T-bills; trade at close; 0.05%/side. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better; CAGR >= B&H - 2. *Details:* ROUND7.md
+- **T2 Oil + silver 10-month trend:** USO/SLV 50/50, each held above 10-month SMA else T-bills. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better. *Details:* ROUND7.md
+- **D1 Risk parity SPY/TLT/GLD:** Month-end weights proportional to 1/63-day vol, no leverage. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* ROUND7.md
+- **D2 Permanent Portfolio (25% SPY/TLT/GLD/cash):** 25% each, rebalanced every January. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* ROUND7.md
+- **P1 India Permanent Portfolio (Nifty/G-sec/gold/cash 25% each):** 25% each Nifty TR, 10y G-sec (yield model), Gold BeES, cash 5.5%; rebalanced every December; monthly data. *Pass bar:* Excess Sharpe, MAR > India 60/40; hold-out DD at least 5 pts better. *Details:* ROUND8.md
+
+## Mistakes we made and the rule each one created
+
+| # | When | Mistake | Impact | Fix | Rule now |
+|---|---|---|---|---|---|
+| E1 | 2026-12-12 (round 1) | Survivorship bias: tested on today's large caps | About two-thirds of v1's edge was fake (+0.45R became +0.18R) | Re-ran on point-in-time Nifty-100 membership | Only use point-in-time universes for stock tests |
+| E2 | 2026-12-12 (round 1) | Yahoo NIFTYBEES data has split errors | Benchmark would have been wrong | Used the Nifty index plus a 1.3% dividend approximation | Sanity-check every price series for jumps |
+| E3 | 2026-12-12 (round 3) | yfinance re-adjusts dividend history between downloads | U1 replay changed from +23.88% to +23.75% | Proved it was the data, not the code, by re-running the old engine | Cache data and note download dates; small drift is not a bug |
+| E4 | 2026-12-12 (round 4) | Ignored Indian crypto tax at first | C1 looked far better than it is | Added the tax note: 30% tax, no loss set-off, 1% TDS | Always estimate after-tax results for India |
+| E5 | 2026-12-13 (round 5) | Feature calendar misalignment (M3 beta mostly blank) | Rows dropped; training set tiny; out-of-sample period started late | Fixed alignment and re-ran M3 once, disclosed | Print feature coverage per year before the official run |
+| E6 | 2026-12-13 (round 5) | Compared raw Sharpe for a mostly-cash strategy | A fake edge (Sharpe 1.1-1.4) appeared | Switched to excess-over-cash Sharpe | Judge timing strategies on excess Sharpe |
+| E7 | 2026-12 (round 2-5) | Temptation to promote post-hoc winners (low-vol, U3 hold-out, M1 at 0.55) | Would have shipped lucky results | Recorded them as 'watch', never 'pass' | A post-hoc finding needs a new pre-registered test on new data |
+| E8 | 2026-12-13 (round all) | Over-counted tests in a summary to the user ('30+' instead of 18) | Overstated how much was tested | Created this registry as the single source of truth | Quote counts only from research/registry.csv |
+| E9 | 2026-12-13 (round 7) | No sub-period check was pre-registered; T1's test starts at the 2000 bubble peak | A start date at a crash flattered a trend rule; from 2003 it would fail | Ran a regime table after the result and labelled T1 'pass (fragile)' | Every test pre-registers a regime table (5-year blocks, bull/bear) as standard robustness |
+| E10 | 2026-12-13 (round 8) | Copied an absolute '5 points better drawdown' bar from daily US tests onto monthly Indian data with a calm hold-out | P1 cut the hold-out drawdown by 45% (-4.8% vs -8.8%) yet failed; the bar meant something different at this scale | Verdict kept as FAIL; P1 on the watch list | Drawdown criteria are relative (e.g. at least 30% smaller) or sized from the training period, never copied across scales |
+| E11 | 2026-12-13 (round 8) | Yahoo's Indian ETF prices had bad prints (GOLDBEES -99% for 2 days in Dec 2019; LTGILTBEES +19%/-16% in Mar 2020); my first filter then froze the gilt price after a genuine +7% jump | The P1 paper replay showed a -26% MaxDD instead of about -11%; then a stuck gilt price | Spike filter against a 5-day centred median (removes isolated spikes, keeps persistent moves); replay matches the backtest (CAGR 10.7% vs 11.1%, month-end DD -5.1% vs -4.8%) | Every new data source gets a biggest-moves check before use, and every cleaning filter gets checked for what it changed |
+
+## How every test is built (the method)
+
+1. **Idea with evidence.** A published study or a well-known effect, never a pattern spotted on a chart.
+2. **Rules written before the run** in a ROUNDn.md file: entries, exits, costs, benchmark and pass bar.
+3. **Honest data:** point-in-time universes, realistic costs, fills at the next open or signal close, and tax noted.
+4. **Walk-forward or hold-out:** 2022+ data is the final exam and is never used for design.
+5. **Run once.** Bugs may be fixed and re-run, but only with disclosure, and never to change the result.
+6. **Record everything here,** failures included. A post-hoc idea goes to the watch list, not the pass list.
+7. **Passes go to paper trading** for 6+ months before any real-money discussion.

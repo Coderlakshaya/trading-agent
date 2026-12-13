@@ -1,0 +1,10 @@
+who,period,CAGR,MaxDD,MAR,Sharpe
+v2 momentum top-20,2016-2021,15.9%,-39.0%,0.41,0.85
+EW Nifty100 PIT (control),2016-2021,14.1%,-39.6%,0.35,0.87
+Nifty 50 TR approx,2016-2021,15.8%,-38.3%,0.41,0.93
+v2 momentum top-20,2022-now (HOLD-OUT),6.4%,-33.0%,0.19,0.42
+EW Nifty100 PIT (control),2022-now (HOLD-OUT),12.4%,-21.5%,0.58,0.88
+Nifty 50 TR approx,2022-now (HOLD-OUT),9.5%,-16.0%,0.6,0.74
+v2 momentum top-20,full 2016-now,11.6%,-39.0%,0.3,0.66
+EW Nifty100 PIT (control),full 2016-now,13.4%,-39.6%,0.34,0.88
+Nifty 50 TR approx,full 2016-now,13.1%,-38.3%,0.34,0.86

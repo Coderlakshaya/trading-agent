@@ -1,0 +1,20 @@
+{
+  "_note": "EXAMPLE ONLY, not a recommendation. Pick your own funds and weights. Find scheme codes with: python agent/assistant.py find nifty 50 index",
+  "funds": [
+    {"label": "Nifty 50 index fund", "code": "149373", "target": 0.60, "units": 0},
+    {"label": "Nifty 100 low-vol 30", "code": "148822", "target": 0.30, "units": 0},
+    {"label": "Liquid fund (emergency/dry powder)", "code": "151833", "target": 0.10, "units": 0}
+  ],
+  "sip": {"amount": 10000, "day_of_month": 5},
+  "rebalance_band": 0.05,
+  "drawdown_alerts": [0.10, 0.20, 0.30],
+  "daily_check_time_ist": "18:30",
+  "my_rules": [
+    "No F&O (futures and options) trading.",
+    "Never stop or pause the SIP because markets fell.",
+    "Trading/speculative ideas: at most 5% of the portfolio in total, and only after a pre-registered backtest passes.",
+    "No single stock above 5% of the portfolio.",
+    "No leverage or borrowed money for investing.",
+    "Do not act on tips, social media or news headlines alone."
+  ]
+}

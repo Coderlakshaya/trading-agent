@@ -1,0 +1,13 @@
+who,period,CAGR,MaxDD,MAR,Sharpe,trades,win%,avgWinR,avgLossR,expectancyR,bestR,avgDays
+v1 biased universe (old),2016-2021,8.8%,-13.8%,0.64,0.97,212.0,38%,2.87,-0.89,0.55,29.5,55.0
+v1 point-in-time Nifty100,2016-2021,3.4%,-12.8%,0.27,0.44,218.0,38%,2.12,-0.96,0.22,10.0,50.0
+v1 PIT + 6% idle cash,2016-2021,6.6%,-11.6%,0.57,0.79,,,,,,,
+Nifty 50 buy&hold (TR approx),2016-2021,15.8%,-38.3%,0.41,0.93,,,,,,,
+v1 biased universe (old),2022-now (hold-out),5.7%,-13.6%,0.42,0.64,174.0,39%,2.86,-1.12,0.41,24.5,49.0
+v1 point-in-time Nifty100,2022-now (hold-out),0.7%,-20.4%,0.03,0.12,176.0,29%,3.01,-1.04,0.13,24.5,44.0
+v1 PIT + 6% idle cash,2022-now (hold-out),4.0%,-16.2%,0.25,0.51,,,,,,,
+Nifty 50 buy&hold (TR approx),2022-now (hold-out),9.5%,-16.0%,0.6,0.74,,,,,,,
+v1 biased universe (old),full 2016-now,7.3%,-18.7%,0.39,0.82,386.0,38%,2.86,-0.99,0.48,29.5,52.0
+v1 point-in-time Nifty100,full 2016-now,2.2%,-21.3%,0.1,0.3,394.0,34%,2.46,-1.0,0.18,24.5,48.0
+v1 PIT + 6% idle cash,full 2016-now,5.4%,-17.2%,0.32,0.66,,,,,,,
+Nifty 50 buy&hold (TR approx),full 2016-now,13.1%,-38.3%,0.34,0.86,,,,,,,

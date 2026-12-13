@@ -1,0 +1,29 @@
+Data: 2012-01 -> 2026-10 (178 months)
+asset CAGRs: NIFTY 12.9%, GSEC 7.2%, GOLD 10.5%, CASH 5.5%
+
+=== P1: India Permanent Portfolio (monthly data) ===
+who                       period              CAGR   MaxDD  xSharpe    MAR
+Permanent Portfolio       full                9.4%   -4.8%     0.72   1.98
+India 60/40               full               10.9%  -17.1%     0.56   0.64
+  ref: Nifty alone        full               12.9%  -29.1%     0.51   0.44
+  ref: G2 80/20           full               12.8%  -21.1%     0.59   0.60
+Permanent Portfolio       HOLD-OUT           10.7%   -4.8%     0.88   2.25
+India 60/40               HOLD-OUT            6.6%   -8.8%     0.16   0.75
+P1: xSharpe 0.72 > 60/40 0.56 -> PASS; MAR 1.98 > 0.64 -> PASS; hold-out DD -4.8% >=5pt better than -8.8% -> FAIL  ==> FAIL
+
+--- regime table (reported, NOT tests) ---
+period          PP CAGR   PP DD  60/40 CAGR  60/40 DD  Nifty CAGR  Nifty DD
+2012-2016          7.5%   -2.9%      12.5%   -9.8%      13.6%  -19.9%  
+2017-2021         10.1%   -4.5%      13.5%  -17.1%      17.7%  -29.1%  
+2022-2026         10.7%   -4.8%       6.6%   -8.8%       7.4%  -14.4%  
+2013-2013          2.3%   -2.9%       5.8%   -6.6%       8.1%   -8.6%  
+2020-01-2020-12      15.4%   -4.5%      16.7%  -16.5%      16.4%  -27.9%  
+
+--- robustness (reported, NOT tests) ---
+monthly rebalance : xSharpe 0.72 vs 0.56; MAR 1.87 vs 0.64; hold-out DD -4.7% vs -8.8%; CAGR 9.5% vs 10.9% -> would fail
+duration 6        : xSharpe 0.72 vs 0.56; MAR 1.99 vs 0.63; hold-out DD -4.7% vs -8.7%; CAGR 9.4% vs 10.9% -> would fail
+duration 8        : xSharpe 0.71 vs 0.56; MAR 1.98 vs 0.64; hold-out DD -4.8% vs -8.9%; CAGR 9.4% vs 10.9% -> would fail
+no bond haircut   : xSharpe 0.75 vs 0.59; MAR 2.03 vs 0.66; hold-out DD -4.7% vs -8.7%; CAGR 9.6% vs 11.2% -> would fail
+cash 6.5%         : xSharpe 0.58 vs 0.46; MAR 2.04 vs 0.64; hold-out DD -4.7% vs -8.8%; CAGR 9.7% vs 10.9% -> would fail
+
+SUMMARY: {'P1': 'FAIL'}

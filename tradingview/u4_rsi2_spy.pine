@@ -1,0 +1,62 @@
+//@version=6
+// U4 · RSI(2) dip-buying on SPY — the same rules as our paper engine (agent/paper.py).
+// Use on: AMEX:SPY, daily (1D) chart, with "Adjust data for dividends" ON (the ADJ button).
+//
+// Rules (pre-registered in ROUND3.md):
+//   BUY  at the next open when: close > 200-day SMA  AND  RSI(2) < 10
+//   SELL at the next open when: close > 5-day SMA (while holding)
+//   Costs 0.05% per side. All-in (100% of equity), long only, no leverage.
+//
+// Not modelled here (so TradingView's total will be a bit LOWER than our engine's):
+//   interest on cash (our engine earns US T-bill rates while out of the market).
+strategy("U4 · RSI(2) SPY dip-buy (paper check)", overlay = true,
+     initial_capital = 100000, currency = currency.USD,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.05,
+     process_orders_on_close = false, pyramiding = 0, margin_long = 0)
+
+startDate = input.time(timestamp("2007-01-31"), "Start trading from",
+     tooltip = "Set to 2022-01-01 to compare with our engine's 2022+ replay (journal/tradingview_compare_u4.csv).")
+rsiLen   = input.int(2,   "RSI length",       inline = "r")
+rsiBuy   = input.int(10,  "buy below",        inline = "r")
+trendLen = input.int(200, "Trend SMA")
+exitLen  = input.int(5,   "Exit SMA")
+
+if timeframe.period != "1D"
+    runtime.error("U4 is a daily strategy: switch the chart to 1D.")
+
+sma200 = ta.sma(close, trendLen)
+sma5   = ta.sma(close, exitLen)
+r      = ta.rsi(close, rsiLen)          // Wilder RSI, same as the engine's ewm(alpha = 1/2)
+
+inWindow = time >= startDate
+flat     = strategy.position_size == 0
+buySig   = inWindow and flat and close > sma200 and r < rsiBuy
+sellSig  = not flat and close > sma5
+
+if buySig
+    strategy.entry("U4", strategy.long, comment = "BUY RSI " + str.tostring(r, "#.0"))
+    alert("U4 BUY signal on SPY: RSI(2) " + str.tostring(r, "#.0") + " < " + str.tostring(rsiBuy) + ", above 200-day avg. Fills next open.", alert.freq_once_per_bar_close)
+if sellSig
+    strategy.close("U4", comment = "SELL >SMA5")
+    alert("U4 SELL signal on SPY: close above 5-day avg. Exits next open.", alert.freq_once_per_bar_close)
+
+plot(sma200, "SMA 200", color = color.new(color.orange, 0), linewidth = 2)
+plot(sma5,   "SMA 5",   color = color.new(color.teal, 30))
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 88) : na, title = "Holding")
+plotshape(buySig,  "Buy signal",  shape.triangleup,   location.belowbar, color.green, size = size.small)
+plotshape(sellSig, "Sell signal", shape.triangledown, location.abovebar, color.red,   size = size.small)
+
+// Status box (top right)
+var table box = table.new(position.top_right, 2, 4, bgcolor = color.new(color.black, 20), border_width = 1)
+if barstate.islast
+    state = strategy.position_size > 0 ? "HOLDING SPY" : "IN CASH"
+    nxt   = strategy.position_size > 0 ? (close > sma5 ? "SELL next open" : "hold; sell when close > " + str.tostring(sma5, "#.00")) : (close > sma200 and r < rsiBuy ? "BUY next open" : close > sma200 ? "wait for RSI(2) < " + str.tostring(rsiBuy) : "no buys: below 200-day avg")
+    table.cell(box, 0, 0, "U4",      text_color = color.white)
+    table.cell(box, 1, 0, state,     text_color = strategy.position_size > 0 ? color.lime : color.silver)
+    table.cell(box, 0, 1, "RSI(2)",  text_color = color.white)
+    table.cell(box, 1, 1, str.tostring(r, "#.0"), text_color = color.white)
+    table.cell(box, 0, 2, "vs 200d", text_color = color.white)
+    table.cell(box, 1, 2, str.tostring((close / sma200 - 1) * 100, "+#.0;-#.0") + "%", text_color = close > sma200 ? color.lime : color.red)
+    table.cell(box, 0, 3, "Next",    text_color = color.white)
+    table.cell(box, 1, 3, nxt,      text_color = color.yellow)

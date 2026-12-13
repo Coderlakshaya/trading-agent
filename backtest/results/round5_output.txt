@@ -1,0 +1,161 @@
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ABIRLANUVO.NS"}}}
+$ABIRLANUVO.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['ABIRLANUVO.NS']: possibly delisted; no timezone found
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: CAIRN.NS"}}}
+$CAIRN.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['CAIRN.NS']: possibly delisted; no timezone found
+$GSKCONS.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['GSKCONS.NS']: possibly delisted; no timezone found
+$HDFC.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['HDFC.NS']: possibly delisted; no timezone found
+$IDFC.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['IDFC.NS']: possibly delisted; no timezone found
+$INGVYSYABK.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['INGVYSYABK.NS']: possibly delisted; no timezone found
+$RELCAPITAL.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['RELCAPITAL.NS']: possibly delisted; no timezone found
+$TATAMTRDVR.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['TATAMTRDVR.NS']: possibly delisted; no timezone found
+$PEL.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['PEL.NS']: possibly delisted; no timezone found
+$MINDTREE.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['MINDTREE.NS']: possibly delisted; no timezone found
+$DUMMYHDLVR.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYHDLVR.NS']: possibly delisted; no timezone found
+$DUMMYVEDL2.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL2.NS']: possibly delisted; no timezone found
+$DUMMYVEDL4.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL4.NS']: possibly delisted; no timezone found
+$DUMMYVEDL3.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL3.NS']: possibly delisted; no timezone found
+$ABIRLANUVO.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['ABIRLANUVO.NS']: possibly delisted; no timezone found
+$CAIRN.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['CAIRN.NS']: possibly delisted; no timezone found
+$GSKCONS.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['GSKCONS.NS']: possibly delisted; no timezone found
+$HDFC.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['HDFC.NS']: possibly delisted; no timezone found
+$IDFC.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['IDFC.NS']: possibly delisted; no timezone found
+$INGVYSYABK.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['INGVYSYABK.NS']: possibly delisted; no timezone found
+$RELCAPITAL.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['RELCAPITAL.NS']: possibly delisted; no timezone found
+$TATAMTRDVR.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['TATAMTRDVR.NS']: possibly delisted; no timezone found
+$PEL.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['PEL.NS']: possibly delisted; no timezone found
+$MINDTREE.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['MINDTREE.NS']: possibly delisted; no timezone found
+$DUMMYHDLVR.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYHDLVR.NS']: possibly delisted; no timezone found
+$DUMMYVEDL2.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL2.NS']: possibly delisted; no timezone found
+$DUMMYVEDL4.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL4.NS']: possibly delisted; no timezone found
+$DUMMYVEDL3.NS: possibly delisted; no timezone found
+
+1 Failed download:
+['DUMMYVEDL3.NS']: possibly delisted; no timezone found
+
+=== M1: ^NSEI next-day ML timing (OOS 2013-01-02 -> 2026-12-10) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML timing             OOS full              7.0%  -36.6%    0.60
+buy & hold            OOS full             12.8%  -38.3%    0.83
+ML timing             HOLD-OUT 2022+        6.9%  -14.0%    0.69
+buy & hold            HOLD-OUT 2022+        9.7%  -16.0%    0.74
+accuracy 53.0% (base rate up-days 53.5%); in market 57% of days; switches/yr 89
+next-day return when LONG +0.063% vs CASH +0.028%, t = 1.00
+M1: t 1.00 > 2.4 -> FAIL; OOS Sharpe 0.60 > B&H 0.83 -> FAIL; hold-out Sharpe 0.69 > B&H 0.74 -> FAIL  ==> FAIL
+robustness: cost 0.10%/side: Sharpe 0.25 vs B&H 0.83 | threshold 0.55: Sharpe 1.13 vs B&H 0.83 | next-open entry: Sharpe 0.41 vs B&H 0.79
+
+=== M2: ^NSEBANK next-day ML timing (OOS 2013-01-01 -> 2026-12-10) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML timing             OOS full              4.4%  -57.3%    0.32
+buy & hold            OOS full             14.2%  -47.7%    0.71
+ML timing             HOLD-OUT 2022+        5.6%  -24.0%    0.46
+buy & hold            HOLD-OUT 2022+       14.0%  -18.2%    0.86
+accuracy 51.4% (base rate up-days 52.9%); in market 64% of days; switches/yr 84
+next-day return when LONG +0.046% vs CASH +0.077%, t = -0.65
+M2: t -0.65 > 2.4 -> FAIL; OOS Sharpe 0.32 > B&H 0.71 -> FAIL; hold-out Sharpe 0.46 > B&H 0.86 -> FAIL  ==> FAIL
+robustness: cost 0.10%/side: Sharpe 0.10 vs B&H 0.71 | threshold 0.55: Sharpe 0.60 vs B&H 0.71 | next-open entry: Sharpe 0.36 vs B&H 0.67
+
+=== M3: Nifty-100 ML top 10 vs equal-weight (OOS 2020-10-30 -> 2026-11-30) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML top 10             OOS full             11.0%  -28.7%    0.53
+EW members            OOS full             19.2%  -21.0%    0.93
+ML top 10             HOLD-OUT 2022+        7.9%  -28.7%    0.42
+EW members            HOLD-OUT 2022+       16.9%  -21.0%    0.84
+monthly excess: OOS mean -0.52% (t = -1.23), hold-out mean -0.59%, months beating control 35%
+M3: t -1.23 > 2.4 -> FAIL; OOS excess -0.52% > 0 -> FAIL; hold-out excess -0.59% > 0 -> FAIL  ==> FAIL
+
+robustness M3 top 20:
+
+=== M3-top20: Nifty-100 ML top 20 vs equal-weight (OOS 2020-10-30 -> 2026-11-30) ===
+who                   period                CAGR   MaxDD  Sharpe
+ML top 20             OOS full             17.6%  -24.0%    0.80
+EW members            OOS full             19.2%  -21.0%    0.93
+ML top 20             HOLD-OUT 2022+       16.2%  -24.0%    0.74
+EW members            HOLD-OUT 2022+       16.9%  -21.0%    0.84
+monthly excess: OOS mean -0.07% (t = -0.26), hold-out mean -0.00%, months beating control 35%
+
+M1 top features (permutation, AUC drop): ret1 +0.048, spy_prev +0.036, vs_sma50 +0.031, vix +0.022, volratio +0.021, rsi2 +0.019
+M2 top features (permutation, AUC drop): ret2 +0.065, ret5 +0.036, vix_chg5 +0.034, ret1 +0.032, volratio +0.027, rsi14 +0.024
+M3 top features (permutation, AUC drop): vol252 +0.075, m1 +0.058, vol20 +0.049, m6 +0.034, vs_sma200 +0.025, beta +0.024
+
+SUMMARY: {'M1': 'FAIL', 'M2': 'FAIL', 'M3': 'FAIL'}

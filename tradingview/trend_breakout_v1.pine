@@ -1,0 +1,56 @@
+//@version=5
+// Strategy v1 (see STRATEGY.md): daily trend-following breakout for NSE stocks.
+// Run on the DAILY chart. Educational template: backtest before use.
+strategy("Trend Breakout v1 -> Agent", overlay=true, initial_capital=100000,
+     commission_type=strategy.commission.percent, commission_value=0.15, slippage=2,
+     process_orders_on_close=false)
+
+riskPct  = input.float(0.5, "Risk % per trade")
+volMult  = input.float(1.5, "Volume multiple")
+
+atr      = ta.atr(20)
+sma50    = ta.sma(close, 50)
+sma200   = ta.sma(close, 200)
+hi55     = ta.highest(high, 55)[1]
+lo20     = ta.lowest(low, 20)[1]
+hi52w    = ta.highest(high, 252)
+ret12m   = close / close[252] - 1
+volOK    = volume >= volMult * ta.sma(volume, 20)
+
+niftyClose  = request.security("NSE:NIFTY", "D", close)
+niftySma200 = request.security("NSE:NIFTY", "D", ta.sma(close, 200))
+regimeOK = niftyClose > niftySma200
+
+filtersOK = ret12m > 0 and sma50 > sma200 and close > sma200 and close >= 0.75 * hi52w
+entrySig  = regimeOK and filtersOK and close > hi55 and volOK and strategy.position_size == 0
+
+var float initStop = na
+var float trail    = na
+stopDist = 2 * atr
+qty = math.floor(strategy.equity * riskPct / 100 / stopDist)
+
+if entrySig and qty > 0
+    strategy.entry("L", strategy.long, qty=qty)
+    initStop := close - stopDist
+    trail := na
+    alert('{"secret":"REPLACE_WITH_WEBHOOK_SECRET","symbol":"' + syminfo.ticker +
+         '","direction":"LONG","strategy":"trend_breakout_v1","timeframe":"D","price":' + str.tostring(close) +
+         ',"entry":' + str.tostring(close) + ',"stop":' + str.tostring(close - stopDist) +
+         ',"target":' + str.tostring(close + 3 * stopDist) +
+         ',"indicators":{"atr20":' + str.tostring(atr) + ',"sma50":' + str.tostring(sma50) +
+         ',"sma200":' + str.tostring(sma200) + ',"ret12m":' + str.tostring(ret12m) +
+         ',"volume_vs_avg":' + str.tostring(volume / ta.sma(volume, 20)) + ',"nifty_above_200dma":' +
+         (regimeOK ? "true" : "false") + '},"note":"55-day breakout; target is nominal 3R, real exit is trailing"}',
+         alert.freq_once_per_bar_close)
+
+if strategy.position_size > 0
+    trail := math.max(nz(trail, close - 3 * atr), close - 3 * atr)
+    exitLvl = math.max(initStop, trail)
+    if close < lo20 or close < exitLvl
+        strategy.close("L")
+        alert('{"secret":"REPLACE_WITH_WEBHOOK_SECRET","symbol":"' + syminfo.ticker +
+             '","direction":"EXIT","note":"exit rule hit"}', alert.freq_once_per_bar_close)
+
+plot(hi55, "55d high", color.green)
+plot(lo20, "20d low", color.red)
+plot(sma200, "200 SMA", color.gray)

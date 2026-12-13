@@ -1,0 +1,51 @@
+//@version=6
+// C1 · Bitcoin 50-day trend — the same rules as our paper engine (agent/paper.py).
+// Use on: a BTC/USD daily (1D) chart, e.g. BITSTAMP:BTCUSD or COINBASE:BTCUSD (daily close = 00:00 UTC, like our data).
+//
+// Rules (pre-registered in ROUND4.md):
+//   Hold BTC while the daily close is ABOVE its 50-day SMA; otherwise hold cash.
+//   Trades are done at that day's close (crypto trades 24/7, so the close is tradable).
+//   Costs 0.15% per side. All-in (100% of equity), long only, no leverage.
+//
+// Not modelled here (so TradingView's total will be a bit LOWER than our engine's):
+//   interest on cash while out of BTC.
+// Not modelled anywhere in paper trading: Indian crypto tax (30% on gains, no loss set-off, 1% TDS).
+strategy("C1 · Bitcoin 50-day trend (paper check)", overlay = true,
+     initial_capital = 100000, currency = currency.USD,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.15,
+     process_orders_on_close = true, pyramiding = 0, margin_long = 0)
+
+startDate = input.time(timestamp("2015-01-01"), "Start trading from",
+     tooltip = "Set to 2022-01-01 to compare with our engine's 2022+ replay (journal/tradingview_compare_c1.csv).")
+maLen = input.int(50, "Trend SMA length")
+
+if timeframe.period != "1D"
+    runtime.error("C1 is a daily strategy: switch the chart to 1D.")
+
+sma = ta.sma(close, maLen)
+up  = close > sma
+inWindow = time >= startDate
+flat     = strategy.position_size == 0
+buySig   = inWindow and flat and up
+sellSig  = not flat and not up
+
+if buySig
+    strategy.entry("C1", strategy.long, comment = "BUY >SMA50")
+    alert("C1 BUY: BTC closed above its 50-day avg (" + str.tostring(sma, "#,###") + ").", alert.freq_once_per_bar_close)
+if sellSig
+    strategy.close("C1", comment = "SELL <SMA50")
+    alert("C1 SELL: BTC closed below its 50-day avg (" + str.tostring(sma, "#,###") + ").", alert.freq_once_per_bar_close)
+
+plot(sma, "SMA 50", color = up ? color.new(color.green, 0) : color.new(color.red, 0), linewidth = 2)
+bgcolor(strategy.position_size > 0 ? color.new(color.green, 88) : na, title = "Holding")
+
+var table box = table.new(position.top_right, 2, 3, bgcolor = color.new(color.black, 20), border_width = 1)
+if barstate.islast
+    holding = strategy.position_size > 0
+    table.cell(box, 0, 0, "C1",      text_color = color.white)
+    table.cell(box, 1, 0, holding ? "HOLDING BTC" : "IN CASH", text_color = holding ? color.lime : color.silver)
+    table.cell(box, 0, 1, "vs 50d",  text_color = color.white)
+    table.cell(box, 1, 1, str.tostring((close / sma - 1) * 100, "+#.0;-#.0") + "%", text_color = up ? color.lime : color.red)
+    table.cell(box, 0, 2, "Flip at", text_color = color.white)
+    table.cell(box, 1, 2, (holding ? "sell if close < " : "buy if close > ") + str.tostring(sma, "#,###"), text_color = color.yellow)
