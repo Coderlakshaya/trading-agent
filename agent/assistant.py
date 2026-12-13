@@ -250,6 +250,11 @@ def serve():
                             dashboard.build(data)          # refresh dashboard/index.html
                         except Exception as e:
                             print("dashboard build failed:", e)
+                        try:
+                            import publish
+                            print(publish.publish())         # push ledger + dashboard to GitHub
+                        except Exception as e:
+                            print("auto-publish failed:", e)
                         for chunk in _chunks(evs):
                             tg._call("sendMessage", {"chat_id": tg.CHAT_ID, "text": chunk})
                         if now.weekday() == 6:           # Sunday: weekly report + lessons for the analyst
