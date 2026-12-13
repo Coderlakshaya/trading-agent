@@ -1,0 +1,17 @@
+# Research rounds
+
+Each file holds the pre-registered rules, written before the run, followed by the RESULT section, filled in after a single run.
+
+| Round | File | Tests | Passed |
+|---|---|---|---|
+| 1a | [round-1a-swing-v1.md](round-1a-swing-v1.md) | V1 trend breakout on NSE large caps (results: [backtest/RESULTS.md](../../backtest/RESULTS.md)) | — |
+| 1b | [round-1b-momentum.md](round-1b-momentum.md) | V2 12-1 momentum, point-in-time Nifty 100 | — |
+| 2 | [round-2.md](round-2.md) | A low-vol 30, B timed Nifty, C low-vol + timing | — |
+| 3 | [round-3.md](round-3.md) | U1–U6: US multi-asset trend, dual momentum, sector momentum, RSI(2), turn-of-month | U1, U4 |
+| 4 | [round-4.md](round-4.md) | C1, C2 Bitcoin; G1, G2 gold | C1, G2 |
+| 5 | [round-5.md](round-5.md) | M1–M3 machine learning on Indian markets | — |
+| 6 | [round-6.md](round-6.md) | I1–I3 India versions of the winners; C3 Ethereum | — |
+| 7 | [round-7.md](round-7.md) | T1 Nasdaq trend, T2 oil + silver trend, D1 risk parity, D2 Permanent Portfolio | T1 (fragile), D2 |
+| 8 | [round-8.md](round-8.md) | P1 India Permanent Portfolio | — (watch list) |
+
+The code for each round is in `backtest/` (`backtest.py`, `momentum.py`, `round2.py` … `round8.py`), and the saved outputs are in `backtest/results/`.

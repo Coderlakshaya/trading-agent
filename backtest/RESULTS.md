@@ -1,6 +1,6 @@
 # Strategy v1 Backtest — Results (run 2026-12-12)
 
-Rules exactly as in STRATEGY.md; nothing tuned. Signals on close, fills at next open. Costs: ~0.25% buy, ~0.23% sell (charges plus slippage). Universe: 105 current large-cap NSE stocks. Benchmark: Nifty 50 price index plus a ~1.3%/yr dividend approximation (the NIFTYBEES data on Yahoo has split errors).
+Rules exactly as in docs/rounds/round-1a-swing-v1.md; nothing tuned. Signals on close, fills at next open. Costs: ~0.25% buy, ~0.23% sell (charges plus slippage). Universe: 105 current large-cap NSE stocks. Benchmark: Nifty 50 price index plus a ~1.3%/yr dividend approximation (the NIFTYBEES data on Yahoo has split errors).
 
 | Period | Strategy | Strategy + 6% on idle cash | Nifty 50 buy & hold |
 |---|---|---|---|

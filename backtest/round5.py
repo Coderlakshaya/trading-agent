@@ -1,4 +1,4 @@
-"""Round 5 (ROUND5.md): machine learning on Indian markets, three pre-registered tests. Run once.
+"""Round 5 (docs/rounds/round-5.md): machine learning on Indian markets, three pre-registered tests. Run once.
 
 Walk-forward: the model is retrained every January on rows whose outcome was known before that January,
 then predicts the whole year blind.

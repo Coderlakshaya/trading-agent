@@ -2,7 +2,7 @@
 // C1 · Bitcoin 50-day trend — the same rules as our paper engine (agent/paper.py).
 // Use on: a BTC/USD daily (1D) chart, e.g. BITSTAMP:BTCUSD or COINBASE:BTCUSD (daily close = 00:00 UTC, like our data).
 //
-// Rules (pre-registered in ROUND4.md):
+// Rules (pre-registered in docs/rounds/round-4.md):
 //   Hold BTC while the daily close is ABOVE its 50-day SMA; otherwise hold cash.
 //   Trades are done at that day's close (crypto trades 24/7, so the close is tradable).
 //   Costs 0.15% per side. All-in (100% of equity), long only, no leverage.

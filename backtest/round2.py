@@ -1,4 +1,4 @@
-"""Round 2 (ROUND2.md): A low-vol 30, B trend-timed Nifty, C low-vol + timing. Run once."""
+"""Round 2 (docs/rounds/round-2.md): A low-vol 30, B trend-timed Nifty, C low-vol + timing. Run once."""
 import math
 import sys
 from pathlib import Path
@@ -134,7 +134,7 @@ def main():
     a_m = S["A lowvol30"].resample("ME").last().pct_change(); c_m = S["EW Nifty100 (control)"].resample("ME").last().pct_change()
     x = (a_m - c_m).dropna(); ta = x.mean() / x.std() * math.sqrt(len(x))
 
-    print("\n=== PASS CRITERIA (ROUND2.md) ===")
+    print("\n=== PASS CRITERIA (docs/rounds/round-2.md) ===")
     a1 = cagr(H["A lowvol30"]) > cagr(NH) and cagr(H["A lowvol30"]) > cagr(H["EW Nifty100 (control)"])
     a2 = ta > T_BAR
     a3 = mdd(H["A lowvol30"]) > mdd(NH)

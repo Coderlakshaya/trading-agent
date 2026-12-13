@@ -8,10 +8,10 @@ CLI:
   python agent/assistant.py sip [amount]             # how to split this month's SIP
   python agent/assistant.py check "buy bank nifty calls before RBI policy"
   python agent/assistant.py units 1 523.41           # set units held for fund #1
-  python agent/assistant.py paper [YYYY-MM-DD]       # update/start paper trading of U1, U4, C1
+  python agent/assistant.py paper [YYYY-MM-DD]       # update/start paper trading (U1 U4 C1 G2 D2 P1)
   python agent/assistant.py trades | report          # booked trades / health report vs backtest
   python agent/assistant.py serve                    # Telegram bot + daily check
-Telegram: /paper /trades /report /pause <U1|U4|C1> /resume <U1|U4|C1>
+Telegram: /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
 """
 import json
@@ -169,7 +169,7 @@ def handle(text: str, cfg_loader) -> str:
         return report_text()
     if cmd in ("/pause", "/resume"):
         import paper
-        return paper.set_paused(arg.strip() or "?", cmd == "/pause") if arg.strip() else f"Usage: {cmd} U1 (or U4, C1)"
+        return paper.set_paused(arg.strip() or "?", cmd == "/pause") if arg.strip() else f"Usage: {cmd} U1 (or U4, C1, G2, D2, P1)"
     if cmd in ("/help", "/start"):
         return __doc__.split("Telegram:")[1].strip()
     if not pf.CONFIG.exists():

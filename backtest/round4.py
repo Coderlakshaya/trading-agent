@@ -1,4 +1,4 @@
-"""Round 4 (ROUND4.md): crypto + gold, four pre-registered tests. Run once."""
+"""Round 4 (docs/rounds/round-4.md): crypto + gold, four pre-registered tests. Run once."""
 import math
 import sys
 from pathlib import Path

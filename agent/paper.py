@@ -1,4 +1,4 @@
-"""Paper-trading agent for the strategies that passed Rounds 3-4 (ROUND3.md, ROUND4.md). No real orders.
+"""Paper-trading engine for the strategies that passed testing (rules in docs/rounds/). No real orders.
 
 U1  multi-asset trend: SPY/EFA/IEF/VNQ/DBC 20% each, held only above its 10-month SMA, else T-bills.
     Signal at month-end close, fill at the next open.

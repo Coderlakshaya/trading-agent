@@ -1,4 +1,4 @@
-"""Round 6 (ROUND6.md): do the winners travel? I1, I2, I3 (India) and C3 (Ethereum). Run once."""
+"""Round 6 (docs/rounds/round-6.md): do the winners travel? I1, I2, I3 (India) and C3 (Ethereum). Run once."""
 import math
 import sys
 from pathlib import Path

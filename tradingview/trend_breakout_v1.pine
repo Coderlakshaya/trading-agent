@@ -1,5 +1,5 @@
 //@version=5
-// Strategy v1 (see STRATEGY.md): daily trend-following breakout for NSE stocks.
+// Strategy v1 (see docs/rounds/round-1a-swing-v1.md): daily trend-following breakout for NSE stocks.
 // Run on the DAILY chart. Educational template: backtest before use.
 strategy("Trend Breakout v1 -> Agent", overlay=true, initial_capital=100000,
      commission_type=strategy.commission.percent, commission_value=0.15, slippage=2,

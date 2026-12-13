@@ -1,4 +1,4 @@
-"""Round 3 (ROUND3.md): six pre-registered tests, US + India. Run once."""
+"""Round 3 (docs/rounds/round-3.md): six pre-registered tests, US + India. Run once."""
 import math
 import sys
 from pathlib import Path

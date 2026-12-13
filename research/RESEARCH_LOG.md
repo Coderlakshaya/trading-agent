@@ -58,33 +58,33 @@
 
 ## Rules of each test
 
-- **V1 Trend breakout on NSE large caps:** Close > prior 55-day high on 1.5x volume; stop entry - 2 ATR; exit 20-day low or 3-ATR trail; 0.5% risk/trade; max 8 positions. *Pass bar:* Beat Nifty on hold-out risk and return. *Details:* STRATEGY.md, backtest/RESULTS.md
-- **V2 12-1 momentum, top 20:** Monthly top 20 Nifty-100 (PIT) by 12-1 momentum, equal weight. *Pass bar:* Hold-out CAGR > Nifty; DD; t of excess vs EW. *Details:* MOMENTUM.md
-- **A Low-volatility 30:** Each quarter, hold the 30 lowest-volatility Nifty-100 (PIT) stocks by 252-day volatility, equal weight. *Pass bar:* Beat EW on hold-out, t of excess. *Details:* ROUND2.md
-- **B Timed Nifty (trend filter):** Month-end: hold Nifty 50 if close > 10-month SMA, else cash at 5.5%. *Pass bar:* DD at least 5 pts better on hold-out without a big CAGR loss. *Details:* ROUND2.md
-- **C Low-vol + timing:** A and B combined. *Pass bar:* Same as A and B. *Details:* ROUND2.md
-- **U1 Multi-asset trend (Faber GTAA-5):** SPY/EFA/IEF/VNQ/DBC 20% each, held only above 10-month SMA, else T-bills; monthly. *Pass bar:* MAR > EW-5; hold-out DD at least 5 pts better; CAGR >= EW-5 - 2. *Details:* ROUND3.md
-- **U2 Dual momentum (GEM):** SPY vs EFA vs IEF by 12-month return. *Pass bar:* Hold-out CAGR > SPY; Sharpe; t > 2.65. *Details:* ROUND3.md
-- **U3 Sector momentum top 3:** Top 3 of 9 SPDR sectors by 12-1. *Pass bar:* Hold-out CAGR > EW-9 and SPY; t > 2.65. *Details:* ROUND3.md
-- **U4 RSI(2) dip-buying on SPY:** Buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5. *Pass bar:* Net trade t > 2.65; hold-out mean > 0. *Details:* ROUND3.md
-- **U5 Turn-of-month (US):** Last day + first 3 days of the month. *Pass bar:* Welch t > 2.65. *Details:* ROUND3.md
-- **U6 Turn-of-month (India):** Same window on Nifty. *Pass bar:* Welch t > 2.65. *Details:* ROUND3.md
-- **C1 Bitcoin 50-day trend:** Hold BTC while close > 50-day SMA, else T-bills; switch at close; 0.15%/side. *Pass bar:* Welch t > 2.5; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* ROUND4.md
-- **C2 Bitcoin weekly momentum:** Hold next week if this week up. *Pass bar:* Welch t > 2.5. *Details:* ROUND4.md
-- **G1 Gold 10-month trend:** Hold GLD above 10-month SMA. *Pass bar:* MAR > B&H; hold-out DD at least 5 pts better. *Details:* ROUND4.md
-- **G2 Nifty 80 + gold 20 (INR):** 80/20, rebalanced each January. *Pass bar:* Sharpe > Nifty; MAR > Nifty; hold-out DD better. *Details:* ROUND4.md
-- **M1 ML next-day Nifty:** Gradient boosting, walk-forward, 17 features. *Pass bar:* t > 2.4; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* ROUND5.md
-- **M2 ML next-day Bank Nifty:** Same as M1 on Bank Nifty. *Pass bar:* Same as M1. *Details:* ROUND5.md
-- **M3 ML monthly stock ranking:** Top 10 Nifty-100 (PIT) by P(beat median). *Pass bar:* t > 2.4; excess > 0 OOS and hold-out. *Details:* ROUND5.md
-- **I1 RSI(2) dip-buying on Nifty:** U4 rules on Nifty: buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5; 0.10%/side. *Pass bar:* Net trade t > 3.05; hold-out mean > 0. *Details:* ROUND6.md
-- **I2 Volatility-managed Nifty:** Month-end weight = min(1, 15% / 21-day vol), rest in cash at 5.5%. *Pass bar:* Excess Sharpe > B&H full and hold-out; DD at least 5 pts better. *Details:* ROUND6.md
-- **I3 India multi-asset trend (Nifty/gold/S&P in INR):** 1/3 each, held above 10-month SMA else cash at 5.5%; monthly. *Pass bar:* MAR > EW-3; hold-out DD at least 5 pts better; CAGR >= EW-3 - 2. *Details:* ROUND6.md
-- **C3 Ethereum 50-day trend:** C1 rules on ETH-USD: hold while close > 50-day SMA else T-bills; 0.15%/side. *Pass bar:* Welch t > 3.05; excess Sharpe > B&H full and hold-out. *Details:* ROUND6.md
-- **T1 Nasdaq-100 200-day trend:** Hold QQQ next day if close > 200-day SMA else T-bills; trade at close; 0.05%/side. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better; CAGR >= B&H - 2. *Details:* ROUND7.md
-- **T2 Oil + silver 10-month trend:** USO/SLV 50/50, each held above 10-month SMA else T-bills. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better. *Details:* ROUND7.md
-- **D1 Risk parity SPY/TLT/GLD:** Month-end weights proportional to 1/63-day vol, no leverage. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* ROUND7.md
-- **D2 Permanent Portfolio (25% SPY/TLT/GLD/cash):** 25% each, rebalanced every January. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* ROUND7.md
-- **P1 India Permanent Portfolio (Nifty/G-sec/gold/cash 25% each):** 25% each Nifty TR, 10y G-sec (yield model), Gold BeES, cash 5.5%; rebalanced every December; monthly data. *Pass bar:* Excess Sharpe, MAR > India 60/40; hold-out DD at least 5 pts better. *Details:* ROUND8.md
+- **V1 Trend breakout on NSE large caps:** Close > prior 55-day high on 1.5x volume; stop entry - 2 ATR; exit 20-day low or 3-ATR trail; 0.5% risk/trade; max 8 positions. *Pass bar:* Beat Nifty on hold-out risk and return. *Details:* docs/rounds/round-1a-swing-v1.md, backtest/RESULTS.md
+- **V2 12-1 momentum, top 20:** Monthly top 20 Nifty-100 (PIT) by 12-1 momentum, equal weight. *Pass bar:* Hold-out CAGR > Nifty; DD; t of excess vs EW. *Details:* docs/rounds/round-1b-momentum.md
+- **A Low-volatility 30:** Each quarter, hold the 30 lowest-volatility Nifty-100 (PIT) stocks by 252-day volatility, equal weight. *Pass bar:* Beat EW on hold-out, t of excess. *Details:* docs/rounds/round-2.md
+- **B Timed Nifty (trend filter):** Month-end: hold Nifty 50 if close > 10-month SMA, else cash at 5.5%. *Pass bar:* DD at least 5 pts better on hold-out without a big CAGR loss. *Details:* docs/rounds/round-2.md
+- **C Low-vol + timing:** A and B combined. *Pass bar:* Same as A and B. *Details:* docs/rounds/round-2.md
+- **U1 Multi-asset trend (Faber GTAA-5):** SPY/EFA/IEF/VNQ/DBC 20% each, held only above 10-month SMA, else T-bills; monthly. *Pass bar:* MAR > EW-5; hold-out DD at least 5 pts better; CAGR >= EW-5 - 2. *Details:* docs/rounds/round-3.md
+- **U2 Dual momentum (GEM):** SPY vs EFA vs IEF by 12-month return. *Pass bar:* Hold-out CAGR > SPY; Sharpe; t > 2.65. *Details:* docs/rounds/round-3.md
+- **U3 Sector momentum top 3:** Top 3 of 9 SPDR sectors by 12-1. *Pass bar:* Hold-out CAGR > EW-9 and SPY; t > 2.65. *Details:* docs/rounds/round-3.md
+- **U4 RSI(2) dip-buying on SPY:** Buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5. *Pass bar:* Net trade t > 2.65; hold-out mean > 0. *Details:* docs/rounds/round-3.md
+- **U5 Turn-of-month (US):** Last day + first 3 days of the month. *Pass bar:* Welch t > 2.65. *Details:* docs/rounds/round-3.md
+- **U6 Turn-of-month (India):** Same window on Nifty. *Pass bar:* Welch t > 2.65. *Details:* docs/rounds/round-3.md
+- **C1 Bitcoin 50-day trend:** Hold BTC while close > 50-day SMA, else T-bills; switch at close; 0.15%/side. *Pass bar:* Welch t > 2.5; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* docs/rounds/round-4.md
+- **C2 Bitcoin weekly momentum:** Hold next week if this week up. *Pass bar:* Welch t > 2.5. *Details:* docs/rounds/round-4.md
+- **G1 Gold 10-month trend:** Hold GLD above 10-month SMA. *Pass bar:* MAR > B&H; hold-out DD at least 5 pts better. *Details:* docs/rounds/round-4.md
+- **G2 Nifty 80 + gold 20 (INR):** 80/20, rebalanced each January. *Pass bar:* Sharpe > Nifty; MAR > Nifty; hold-out DD better. *Details:* docs/rounds/round-4.md
+- **M1 ML next-day Nifty:** Gradient boosting, walk-forward, 17 features. *Pass bar:* t > 2.4; Sharpe > B&H; hold-out Sharpe > B&H. *Details:* docs/rounds/round-5.md
+- **M2 ML next-day Bank Nifty:** Same as M1 on Bank Nifty. *Pass bar:* Same as M1. *Details:* docs/rounds/round-5.md
+- **M3 ML monthly stock ranking:** Top 10 Nifty-100 (PIT) by P(beat median). *Pass bar:* t > 2.4; excess > 0 OOS and hold-out. *Details:* docs/rounds/round-5.md
+- **I1 RSI(2) dip-buying on Nifty:** U4 rules on Nifty: buy next open if close > SMA200 and RSI(2) < 10; sell next open after close > SMA5; 0.10%/side. *Pass bar:* Net trade t > 3.05; hold-out mean > 0. *Details:* docs/rounds/round-6.md
+- **I2 Volatility-managed Nifty:** Month-end weight = min(1, 15% / 21-day vol), rest in cash at 5.5%. *Pass bar:* Excess Sharpe > B&H full and hold-out; DD at least 5 pts better. *Details:* docs/rounds/round-6.md
+- **I3 India multi-asset trend (Nifty/gold/S&P in INR):** 1/3 each, held above 10-month SMA else cash at 5.5%; monthly. *Pass bar:* MAR > EW-3; hold-out DD at least 5 pts better; CAGR >= EW-3 - 2. *Details:* docs/rounds/round-6.md
+- **C3 Ethereum 50-day trend:** C1 rules on ETH-USD: hold while close > 50-day SMA else T-bills; 0.15%/side. *Pass bar:* Welch t > 3.05; excess Sharpe > B&H full and hold-out. *Details:* docs/rounds/round-6.md
+- **T1 Nasdaq-100 200-day trend:** Hold QQQ next day if close > 200-day SMA else T-bills; trade at close; 0.05%/side. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better; CAGR >= B&H - 2. *Details:* docs/rounds/round-7.md
+- **T2 Oil + silver 10-month trend:** USO/SLV 50/50, each held above 10-month SMA else T-bills. *Pass bar:* MAR, excess Sharpe > B&H; hold-out DD at least 5 pts better. *Details:* docs/rounds/round-7.md
+- **D1 Risk parity SPY/TLT/GLD:** Month-end weights proportional to 1/63-day vol, no leverage. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* docs/rounds/round-7.md
+- **D2 Permanent Portfolio (25% SPY/TLT/GLD/cash):** 25% each, rebalanced every January. *Pass bar:* Excess Sharpe, MAR > 60/40; hold-out DD at least 5 pts better. *Details:* docs/rounds/round-7.md
+- **P1 India Permanent Portfolio (Nifty/G-sec/gold/cash 25% each):** 25% each Nifty TR, 10y G-sec (yield model), Gold BeES, cash 5.5%; rebalanced every December; monthly data. *Pass bar:* Excess Sharpe, MAR > India 60/40; hold-out DD at least 5 pts better. *Details:* docs/rounds/round-8.md
 
 ## Mistakes we made and the rule each one created
 

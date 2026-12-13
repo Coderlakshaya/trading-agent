@@ -2,7 +2,7 @@
 // U4 · RSI(2) dip-buying on SPY — the same rules as our paper engine (agent/paper.py).
 // Use on: AMEX:SPY, daily (1D) chart, with "Adjust data for dividends" ON (the ADJ button).
 //
-// Rules (pre-registered in ROUND3.md):
+// Rules (pre-registered in docs/rounds/round-3.md):
 //   BUY  at the next open when: close > 200-day SMA  AND  RSI(2) < 10
 //   SELL at the next open when: close > 5-day SMA (while holding)
 //   Costs 0.05% per side. All-in (100% of equity), long only, no leverage.

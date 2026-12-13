@@ -1,4 +1,4 @@
-"""Strategy v2: monthly 12-1 momentum rotation on point-in-time Nifty 100 (rules: MOMENTUM.md).
+"""Strategy v2: monthly 12-1 momentum rotation on point-in-time Nifty 100 (rules: docs/rounds/round-1b-momentum.md).
 Run once, as pre-registered. Usage: python backtest/momentum.py
 """
 import math
@@ -118,7 +118,7 @@ def main():
     c2 = dd(hm) >= dd(hn) - 0.10
     c3 = tstat > 2
     print(f"\nmonthly excess vs EW (full): mean {x.mean():.2%}, t-stat {tstat:.2f}, months {len(x)}")
-    print("PASS CRITERIA (MOMENTUM.md):")
+    print("PASS CRITERIA (docs/rounds/round-1b-momentum.md):")
     print(f"  1. hold-out CAGR {cg(hm):.1%} > Nifty {cg(hn):.1%} and > EW {cg(he):.1%}: {'PASS' if c1 else 'FAIL'}")
     print(f"  2. hold-out MaxDD {dd(hm):.1%} within 10pt of Nifty {dd(hn):.1%}: {'PASS' if c2 else 'FAIL'}")
     print(f"  3. full-period t-stat {tstat:.2f} > 2: {'PASS' if c3 else 'FAIL'}")
