@@ -1,6 +1,6 @@
-"""Backtest of Strategy v1 (STRATEGY.md) on NSE daily data vs buy-and-hold Nifty ETF.
+"""Backtest of Strategy v1 (docs/rounds/round-1a-swing-v1.md) on NSE daily data vs buy-and-hold Nifty ETF.
 
-Rules are taken as written in STRATEGY.md; NOTHING here was tuned on results.
+Rules are taken as written in docs/rounds/round-1a-swing-v1.md; NOTHING here was tuned on results.
 Signals are computed on day t's close; orders fill at day t+1's open (no look-ahead).
 
 Usage:  python backtest/backtest.py            (downloads data on first run, then caches)
@@ -20,7 +20,7 @@ CACHE = Path(__file__).parent / "data"
 START, HOLDOUT = "2008-01-01", "2022-01-01"   # 2008 start gives 252 days warm-up before 2010
 TEST_START = "2010-01-01"
 
-# ---- Strategy parameters (copied from STRATEGY.md, not optimised) ----------------------
+# ---- Strategy parameters (copied from docs/rounds/round-1a-swing-v1.md, not optimised) ----------------------
 CAPITAL = 1_000_000
 RISK_PCT = 0.005
 MAX_POS, MAX_PER_SECTOR = 8, 2
@@ -45,6 +45,28 @@ def load(sym: str) -> pd.DataFrame | None:
     df = df[["Open", "High", "Low", "Close", "Volume"]].dropna()
     df.to_csv(f)
     return df
+
+
+def load_full(sym: str, start: str = "1990-01-01") -> pd.DataFrame:
+    """Like load(), but downloads the full history (from `start`) when the file is not cached yet."""
+    CACHE.mkdir(exist_ok=True)
+    f = CACHE / f"{sym.replace('^', 'IDX_')}.csv"
+    if not f.exists():
+        import yfinance as yf
+        df = yf.download(sym, start=start, auto_adjust=True, progress=False, multi_level_index=False)
+        df[["Open", "High", "Low", "Close", "Volume"]].dropna().to_csv(f)
+    return pd.read_csv(f, index_col=0, parse_dates=True)
+
+
+def load_fred(series_id: str, name: str) -> pd.Series:
+    """A FRED series (free, no key), cached as data/<name>.csv."""
+    CACHE.mkdir(exist_ok=True)
+    f = CACHE / f"{name}.csv"
+    if not f.exists():
+        import urllib.request
+        url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+        f.write_bytes(urllib.request.urlopen(url, timeout=60).read())
+    return pd.read_csv(f, index_col=0, parse_dates=True).iloc[:, 0]
 
 
 def indicators(d: pd.DataFrame) -> pd.DataFrame:

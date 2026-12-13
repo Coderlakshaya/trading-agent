@@ -1,10 +1,11 @@
-"""Round 8 (ROUND8.md): P1 India Permanent Portfolio vs India 60/40, monthly. Run once."""
+"""Round 8 (docs/rounds/round-8.md): P1 India Permanent Portfolio vs India 60/40, monthly. Run once."""
 import sys
 from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
+import backtest as bt  # noqa: E402
 import round6 as r6  # noqa: E402
 
 DATA = Path(__file__).parent / "data"
@@ -13,16 +14,16 @@ HOLDOUT = pd.Period("2022-01", "M")
 
 
 def monthly(sym):
-    c = pd.read_csv(DATA / f"{sym}.csv", index_col=0, parse_dates=True).Close
+    c = bt.load_full(sym, start="2005-01-01").Close
     m = c.groupby(c.index.to_period("M")).last()
     return m.pct_change()
 
 
 def returns(duration=7.0, haircut=0.008, cash=0.055):
-    y = pd.read_csv(DATA / "FRED_INDIA_10Y.csv", index_col=0, parse_dates=True).iloc[:, 0] / 100
+    y = bt.load_fred("INDIRLTLT01STM", "FRED_INDIA_10Y") / 100
     y.index = y.index.to_period("M")
     bond = y.shift(1) / 12 - duration * y.diff() - haircut / 12
-    df = pd.DataFrame({"NIFTY": monthly("IDX_NSEI") + DIV / 12, "GSEC": bond, "GOLD": monthly("GOLDBEES.NS")})
+    df = pd.DataFrame({"NIFTY": monthly("^NSEI") + DIV / 12, "GSEC": bond, "GOLD": monthly("GOLDBEES.NS")})
     df["CASH"] = (1 + cash) ** (1 / 12) - 1
     return df[df.index >= pd.Period("2012-01", "M")].dropna()
 

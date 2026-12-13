@@ -1,4 +1,4 @@
-"""Round 7 (ROUND7.md): T1 Nasdaq trend, T2 oil+silver trend, D1 risk parity, D2 Permanent Portfolio. Run once."""
+"""Round 7 (docs/rounds/round-7.md): T1 Nasdaq trend, T2 oil+silver trend, D1 risk parity, D2 Permanent Portfolio. Run once."""
 import math
 import sys
 from pathlib import Path
@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
+import backtest as bt  # noqa: E402
 import round6 as r6  # noqa: E402
 
 DATA = Path(__file__).parent / "data"
@@ -14,8 +15,7 @@ HOLDOUT, COST = pd.Timestamp("2022-01-01"), 0.0005
 
 
 def load(sym):
-    f = DATA / (sym.replace("^", "IDX_") + ".csv")
-    return pd.read_csv(f, index_col=0, parse_dates=True)
+    return bt.load_full(sym)          # cached in backtest/data, downloaded on first use
 
 
 def rf_daily(idx):
