@@ -18,6 +18,7 @@ The project tests trading ideas the way a scientist would. Rules are written dow
   - Sharpe measured over cash;
   - a significance bar that rises as more ideas are tested (Bonferroni);
   - a public log of every process mistake.
+- **Dashboard** (`dashboard/index.html`): every paper strategy against its benchmark, booked trades, and the research scoreboard. It's rebuilt daily.
 - **TradingView Pine scripts** for visually checking two of the strategies.
 
 ## What we found
@@ -66,6 +67,7 @@ trading-agent/
 ├── docs/             Setup, usage, research method, and the rules of each round
 ├── knowledge/        Curated notes (research, risk, Buffett, Indian rules) that the AI analyst reads
 ├── journal/          Paper-trading ledger and assistant state (created and updated automatically)
+├── dashboard/        index.html, the self-contained dashboard (rebuilt daily)
 ├── tradingview/      Pine scripts and a trade-comparison tool
 ├── setup.sh          One-time setup
 ├── run.sh            Starts the assistant (Telegram + daily check)

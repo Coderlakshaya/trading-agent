@@ -32,6 +32,20 @@ Each booked trade is then reviewed against a reference built by replaying the sa
 
 The full rules and results are in [docs/rounds/](rounds/).
 
+## Dashboard
+
+```bash
+./run.sh dashboard        # updates paper trading, then writes dashboard/index.html
+open dashboard/index.html # macOS; on Linux use xdg-open
+```
+
+`dashboard/index.html` is one self-contained page, with no external scripts. It shows:
+- every paper strategy against its benchmark (both indexed to 100), with hover values and its health status;
+- the booked trades, with their automatic reviews;
+- the research scoreboard, with pass rates by strategy family and a filterable table of all tests.
+
+The assistant rebuilds it after every daily update. It follows your system's light or dark mode.
+
 ## Long-term portfolio (optional, needs `portfolio.json`)
 
 | Terminal | Telegram | What it does |
