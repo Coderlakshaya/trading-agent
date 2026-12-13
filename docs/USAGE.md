@@ -46,6 +46,12 @@ open dashboard/index.html # macOS; on Linux use xdg-open
 
 The assistant rebuilds it after every daily update. It follows your system's light or dark mode.
 
+**Publishing.** After each daily update, `agent/publish.py` commits and pushes only the generated files: the paper ledger, the dashboard and the paper-trading lessons. GitHub Pages then serves the dashboard at `https://<user>.github.io/trading-agent/`.
+- It never stages anything else.
+- It blocks the push if the changes look like they contain a secret.
+- Set `AUTO_PUBLISH=0` in `.env` to turn it off.
+- On a fork, enable Pages under **Settings → Pages → Deploy from branch → main / root**.
+
 ## Long-term portfolio (optional, needs `portfolio.json`)
 
 | Terminal | Telegram | What it does |

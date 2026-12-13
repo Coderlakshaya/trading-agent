@@ -4,6 +4,8 @@ An evidence-first research lab and paper-trading assistant for Indian and US mar
 
 The project tests trading ideas the way a scientist would. Rules are written down before any data is run, each test runs once, and every idea is judged on a hold-out period it never saw. Ideas that survive are paper-traded with virtual money, and the assistant reports on them daily through Telegram.
 
+**📊 Live dashboard: [coderlakshaya.github.io/trading-agent](https://coderlakshaya.github.io/trading-agent/)** (updated daily)
+
 > **Disclaimer.** This is a research and learning project, not financial advice. It **never places real orders**. Past backtest results do not guarantee future returns.
 
 ---
@@ -18,7 +20,7 @@ The project tests trading ideas the way a scientist would. Rules are written dow
   - Sharpe measured over cash;
   - a significance bar that rises as more ideas are tested (Bonferroni);
   - a public log of every process mistake.
-- **Dashboard** (`dashboard/index.html`): every paper strategy against its benchmark, booked trades, and the research scoreboard. It's rebuilt daily.
+- **[Live dashboard](https://coderlakshaya.github.io/trading-agent/)**: every paper strategy against its benchmark, booked trades, and the research scoreboard. It's rebuilt and pushed automatically every day.
 - **TradingView Pine scripts** for visually checking two of the strategies.
 
 ## What we found
