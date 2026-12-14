@@ -101,6 +101,22 @@ def set_units(n: int, units: float, path: Path = pf.CONFIG) -> str:
     return f"Updated {cfg['funds'][n - 1]['label']}: {units} units."
 
 
+CLOUD = __import__("os").environ.get("DAILY_IN_CLOUD", "0") == "1"
+
+
+def sync_from_cloud():
+    """In cloud mode GitHub Actions owns the ledger: take its latest copy before answering a command."""
+    if not CLOUD:
+        return
+    import subprocess
+    try:
+        subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, timeout=60, check=True)
+        subprocess.run(["git", "checkout", "origin/main", "--", "journal/paper_ledger.json",
+                        "journal/backtest_reference.json", "dashboard/index.html"], cwd=ROOT, timeout=60, check=True)
+    except Exception as e:
+        print("could not sync from GitHub:", e)
+
+
 def paper_run(start=None):
     """Download data, make sure the backtest reference exists, process new bars. Returns (data, events)."""
     import paper
@@ -161,6 +177,8 @@ def daily_messages(cfg, navs, today, state) -> list:
 # ---------- telegram ---------------------------------------------------------------------
 def handle(text: str, cfg_loader) -> str:
     cmd, _, arg = text.strip().partition(" ")
+    if cmd in ("/paper", "/trades", "/report", "/pause", "/resume"):
+        sync_from_cloud()
     if cmd == "/paper":
         return paper_text()
     if cmd == "/trades":
@@ -170,7 +188,13 @@ def handle(text: str, cfg_loader) -> str:
         return report_text()
     if cmd in ("/pause", "/resume"):
         import paper
-        return paper.set_paused(arg.strip() or "?", cmd == "/pause") if arg.strip() else f"Usage: {cmd} U1 (or U4, C1, G2, D2, P1)"
+        if not arg.strip():
+            return f"Usage: {cmd} U1 (or U4, C1, G2, D2, P1)"
+        msg = paper.set_paused(arg.strip(), cmd == "/pause")
+        if CLOUD:                                    # the cloud job must see it too
+            import publish
+            msg += "\n" + publish.publish()
+        return msg
     if cmd in ("/help", "/start"):
         return __doc__.split("Telegram:")[1].strip()
     if not pf.CONFIG.exists():
@@ -230,7 +254,7 @@ def serve():
                         tg._call("sendMessage", {"chat_id": tg.CHAT_ID, "text": f"Error: {e}"})
 
     threading.Thread(target=poll, daemon=True).start()
-    print("assistant running; Ctrl+C to stop")
+    print("assistant running; Ctrl+C to stop" + (" (cloud mode: the daily update runs on GitHub Actions)" if CLOUD else ""))
     while True:
         cfg = pf.load_config() if pf.CONFIG.exists() else None
         now = datetime.now(IST)
@@ -243,7 +267,7 @@ def serve():
                         tg._call("sendMessage", {"chat_id": tg.CHAT_ID, "text": msg})
                 try:
                     import paper
-                    if paper.load():                     # only once you've started paper trading
+                    if paper.load() and not CLOUD:       # in cloud mode GitHub Actions does this
                         data, evs = paper_run()
                         try:
                             import dashboard

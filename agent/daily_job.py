@@ -1,0 +1,65 @@
+"""The daily job, runnable on its own (GitHub Actions runs it at 18:30 IST; see .github/workflows/daily.yml).
+
+1. Update paper trading with the latest prices.
+2. Rebuild the dashboard.
+3. Send new fills and signals to Telegram (plus the health report and lessons on Sundays).
+4. Commit and push the ledger and dashboard (agent/publish.py).
+
+    python agent/daily_job.py            # full run
+    python agent/daily_job.py --dry-run  # no Telegram, no push
+Telegram is skipped when TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not set.
+"""
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import assistant  # noqa: E402
+import dashboard  # noqa: E402
+import paper  # noqa: E402
+import publish  # noqa: E402
+import review  # noqa: E402
+
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def send_all(msgs):
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if not (token and chat):
+        print(f"Telegram not configured: {len(msgs)} message(s) not sent")
+        return
+    import telegram_bot as tg
+    tg.TOKEN, tg.CHAT_ID = token, chat
+    for m in msgs:
+        tg._call("sendMessage", {"chat_id": chat, "text": m})
+    print(f"Telegram: sent {len(msgs)} message(s)")
+
+
+def run(dry_run=False) -> int:
+    if not paper.load():
+        print("Paper trading not started; nothing to do.")
+        return 0
+    now = datetime.now(IST)
+    data, events = assistant.paper_run()
+    print("\n".join(events) or "no new fills or signals")
+    msgs = list(assistant._chunks(events))
+    if now.weekday() == 6:                                    # Sunday: health report + lessons file
+        review.write_lessons()
+        msgs.append(review.report_text(data))
+    print("dashboard:", dashboard.build(data).relative_to(paper.ROOT))
+    if dry_run:
+        print(f"dry run: {len(msgs)} message(s) and the push skipped")
+        return 0
+    try:
+        send_all(msgs)
+    except Exception as e:                                    # never lose the ledger update over Telegram
+        print("Telegram failed:", e)
+    result = publish.publish()
+    print(result)
+    return 1 if "BLOCKED" in result else 0
+
+
+if __name__ == "__main__":
+    sys.exit(run(dry_run="--dry-run" in sys.argv))

@@ -1,0 +1,36 @@
+name: Daily paper-trading update
+
+# 13:00 UTC = 18:30 IST, every day. GitHub may start scheduled runs a few minutes late.
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:        # "Run workflow" button for a manual run
+
+permissions:
+  contents: write           # to push the updated ledger and dashboard
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Set the commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Update paper trading, dashboard, Telegram and push
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python agent/daily_job.py
