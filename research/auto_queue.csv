@@ -1,0 +1,196 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+A001,1,GOLDEN,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A002,2,GOLDEN,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A003,3,RSI2,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A004,4,TREND200,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
+A005,5,TREND200,EWU,UK (EWU),intl,queued,,2026-12-14
+A006,6,TREND200,EWA,Australia (EWA),intl,queued,,2026-12-14
+A007,7,TREND200,DIA,Dow 30 (DIA),us,queued,,2026-12-14
+A008,8,TSMOM,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+A009,9,RSI2,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A010,10,TSMOM,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
+A011,11,GOLDEN,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A012,12,GOLDEN,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+A013,13,GOLDEN,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
+A014,14,TREND50,INDA,India MSCI (INDA),intl,queued,,2026-12-14
+A015,15,GOLDEN,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A016,16,TREND50,EWT,Taiwan (EWT),intl,queued,,2026-12-14
+A017,17,TREND200,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
+A018,18,TSMOM,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
+A019,19,TREND50,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A020,20,TSMOM,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
+A021,21,TREND200,HYG,US high yield (HYG),bond,queued,,2026-12-14
+A022,22,RSI2,EWJ,Japan (EWJ),intl,queued,,2026-12-14
+A023,23,TSMOM,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
+A024,24,GOLDEN,^CNXENERGY,Nifty Energy,india,queued,,2026-12-14
+A025,25,TSMOM,HYG,US high yield (HYG),bond,queued,,2026-12-14
+A026,26,TREND200,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
+dup-TREND50-BTC-USD,,TREND50,BTC-USD,Bitcoin,crypto,duplicate,already tested as C1,2026-12-14
+A027,27,GOLDEN,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
+A028,28,TREND200,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+A029,29,TREND200,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A030,30,TREND50,DIA,Dow 30 (DIA),us,queued,,2026-12-14
+A031,31,TSMOM,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
+A032,32,RSI2,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
+A033,33,TREND50,SLV,Silver (SLV),commodity,queued,,2026-12-14
+A034,34,RSI2,EWA,Australia (EWA),intl,queued,,2026-12-14
+A035,35,TREND200,EWG,Germany (EWG),intl,queued,,2026-12-14
+A036,36,GOLDEN,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
+A037,37,TREND50,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A038,38,TREND50,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+A039,39,GOLDEN,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A040,40,GOLDEN,^CNXIT,Nifty IT,india,queued,,2026-12-14
+A041,41,TREND50,EWJ,Japan (EWJ),intl,queued,,2026-12-14
+A042,42,TREND50,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
+A043,43,TREND200,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
+A044,44,RSI2,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+dup-RSI2-^NSEI,,RSI2,^NSEI,Nifty 50,india,duplicate,already tested as I1,2026-12-14
+A045,45,TREND200,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A046,46,RSI2,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
+A047,47,TREND50,EWU,UK (EWU),intl,queued,,2026-12-14
+A048,48,TREND50,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A049,49,TSMOM,EWT,Taiwan (EWT),intl,queued,,2026-12-14
+A050,50,TSMOM,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A051,51,TREND200,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A052,52,TREND200,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A053,53,TREND50,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
+A054,54,TREND50,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
+A055,55,RSI2,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
+A056,56,GOLDEN,DBC,Commodities (DBC),commodity,queued,,2026-12-14
+A057,57,RSI2,INDA,India MSCI (INDA),intl,queued,,2026-12-14
+A058,58,TREND200,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A059,59,TREND200,INDA,India MSCI (INDA),intl,queued,,2026-12-14
+A060,60,TSMOM,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A061,61,GOLDEN,EWJ,Japan (EWJ),intl,queued,,2026-12-14
+A062,62,TSMOM,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+A063,63,GOLDEN,SPY,S&P 500 (SPY),us,queued,,2026-12-14
+A064,64,TREND50,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
+A065,65,TREND50,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A066,66,RSI2,^CNXIT,Nifty IT,india,queued,,2026-12-14
+A067,67,GOLDEN,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+A068,68,TREND50,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
+dup-RSI2-SPY,,RSI2,SPY,S&P 500 (SPY),us,duplicate,already tested as U4,2026-12-14
+A069,69,RSI2,USO,Oil (USO),commodity,queued,,2026-12-14
+A070,70,TSMOM,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A071,71,GOLDEN,EWA,Australia (EWA),intl,queued,,2026-12-14
+A072,72,TREND50,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
+A073,73,TREND50,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A074,74,TREND50,^CNXIT,Nifty IT,india,queued,,2026-12-14
+A075,75,RSI2,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
+A076,76,RSI2,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
+A077,77,GOLDEN,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A078,78,TREND50,EWG,Germany (EWG),intl,queued,,2026-12-14
+A079,79,TREND50,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
+A080,80,TSMOM,EWG,Germany (EWG),intl,queued,,2026-12-14
+A081,81,RSI2,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
+A082,82,TREND50,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
+A083,83,GOLDEN,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
+A084,84,RSI2,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+A085,85,TREND200,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+dup-TREND200-QQQ,,TREND200,QQQ,Nasdaq-100 (QQQ),us,duplicate,already tested as T1,2026-12-14
+A086,86,TREND200,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
+A087,87,TREND200,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
+A088,88,RSI2,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
+A089,89,TREND50,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
+A090,90,TSMOM,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A091,91,RSI2,EWC,Canada (EWC),intl,queued,,2026-12-14
+A092,92,GOLDEN,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A093,93,RSI2,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
+A094,94,GOLDEN,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+A095,95,TREND50,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A096,96,TREND50,SPY,S&P 500 (SPY),us,queued,,2026-12-14
+A097,97,TSMOM,EWC,Canada (EWC),intl,queued,,2026-12-14
+A098,98,TREND50,EWY,South Korea (EWY),intl,queued,,2026-12-14
+A099,99,TREND50,DBC,Commodities (DBC),commodity,queued,,2026-12-14
+A100,100,TREND200,DBC,Commodities (DBC),commodity,queued,,2026-12-14
+A101,101,TREND50,USO,Oil (USO),commodity,queued,,2026-12-14
+A102,102,TSMOM,DIA,Dow 30 (DIA),us,queued,,2026-12-14
+A103,103,RSI2,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A104,104,GOLDEN,EWU,UK (EWU),intl,queued,,2026-12-14
+A105,105,TREND50,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A106,106,RSI2,EWU,UK (EWU),intl,queued,,2026-12-14
+A107,107,RSI2,EWY,South Korea (EWY),intl,queued,,2026-12-14
+A108,108,TREND200,EWC,Canada (EWC),intl,queued,,2026-12-14
+A109,109,TSMOM,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+A110,110,RSI2,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A111,111,TSMOM,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A112,112,RSI2,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+dup-TREND200-^NSEI,,TREND200,^NSEI,Nifty 50,india,duplicate,already tested as B (round 2),2026-12-14
+A113,113,TREND50,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+A114,114,TREND50,EWC,Canada (EWC),intl,queued,,2026-12-14
+A115,115,RSI2,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
+A116,116,RSI2,EWG,Germany (EWG),intl,queued,,2026-12-14
+A117,117,TREND200,EWT,Taiwan (EWT),intl,queued,,2026-12-14
+A118,118,GOLDEN,EWG,Germany (EWG),intl,queued,,2026-12-14
+A119,119,GOLDEN,HYG,US high yield (HYG),bond,queued,,2026-12-14
+A120,120,TSMOM,^NSEI,Nifty 50,india,queued,,2026-12-14
+A121,121,GOLDEN,EWY,South Korea (EWY),intl,queued,,2026-12-14
+A122,122,TSMOM,EWJ,Japan (EWJ),intl,queued,,2026-12-14
+A123,123,TREND200,EWY,South Korea (EWY),intl,queued,,2026-12-14
+A124,124,TREND200,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
+A125,125,RSI2,DBC,Commodities (DBC),commodity,queued,,2026-12-14
+A126,126,TSMOM,DBC,Commodities (DBC),commodity,queued,,2026-12-14
+A127,127,RSI2,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
+A128,128,TSMOM,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
+A129,129,RSI2,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A130,130,TREND50,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A131,131,TSMOM,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A132,132,RSI2,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A133,133,RSI2,EWT,Taiwan (EWT),intl,queued,,2026-12-14
+A134,134,TSMOM,EWY,South Korea (EWY),intl,queued,,2026-12-14
+A135,135,TSMOM,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A136,136,TREND200,SLV,Silver (SLV),commodity,queued,,2026-12-14
+A137,137,TSMOM,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A138,138,TSMOM,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
+A139,139,GOLDEN,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
+A140,140,TREND200,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
+A141,141,GOLDEN,USO,Oil (USO),commodity,queued,,2026-12-14
+A142,142,TSMOM,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
+A143,143,GOLDEN,EWC,Canada (EWC),intl,queued,,2026-12-14
+A144,144,GOLDEN,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
+A145,145,TREND200,EWJ,Japan (EWJ),intl,queued,,2026-12-14
+A146,146,GOLDEN,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
+A147,147,TSMOM,USO,Oil (USO),commodity,queued,,2026-12-14
+A148,148,TREND200,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
+A149,149,TSMOM,SPY,S&P 500 (SPY),us,queued,,2026-12-14
+A150,150,RSI2,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A151,151,TREND50,HYG,US high yield (HYG),bond,queued,,2026-12-14
+A152,152,TSMOM,^CNXIT,Nifty IT,india,queued,,2026-12-14
+A153,153,RSI2,SLV,Silver (SLV),commodity,queued,,2026-12-14
+A154,154,TREND200,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+A155,155,GOLDEN,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A156,156,TREND200,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A157,157,RSI2,HYG,US high yield (HYG),bond,queued,,2026-12-14
+A158,158,GOLDEN,^NSEI,Nifty 50,india,queued,,2026-12-14
+A159,159,GOLDEN,EWT,Taiwan (EWT),intl,queued,,2026-12-14
+A160,160,GOLDEN,INDA,India MSCI (INDA),intl,queued,,2026-12-14
+A161,161,TREND50,^CNXENERGY,Nifty Energy,india,queued,,2026-12-14
+A162,162,GOLDEN,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
+A163,163,TREND50,EWA,Australia (EWA),intl,queued,,2026-12-14
+A164,164,GOLDEN,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
+A165,165,RSI2,^CNXENERGY,Nifty Energy,india,queued,,2026-12-14
+A166,166,TREND200,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
+A167,167,GOLDEN,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
+A168,168,TREND200,^CNXENERGY,Nifty Energy,india,queued,,2026-12-14
+A169,169,TREND50,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
+A170,170,TREND200,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A171,171,TREND200,^CNXIT,Nifty IT,india,queued,,2026-12-14
+A172,172,RSI2,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
+A173,173,TREND200,SPY,S&P 500 (SPY),us,queued,,2026-12-14
+A174,174,TREND50,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+A175,175,GOLDEN,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
+A176,176,TSMOM,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
+A177,177,TSMOM,EWU,UK (EWU),intl,queued,,2026-12-14
+A178,178,TSMOM,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
+A179,179,TSMOM,SLV,Silver (SLV),commodity,queued,,2026-12-14
+A180,180,GOLDEN,SLV,Silver (SLV),commodity,queued,,2026-12-14
+A181,181,TSMOM,^CNXENERGY,Nifty Energy,india,queued,,2026-12-14
+A182,182,RSI2,DIA,Dow 30 (DIA),us,queued,,2026-12-14
+A183,183,TSMOM,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
+A184,184,TREND50,^NSEI,Nifty 50,india,queued,,2026-12-14
+A185,185,TREND200,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A186,186,RSI2,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A187,187,TSMOM,EWA,Australia (EWA),intl,queued,,2026-12-14
+A188,188,TSMOM,INDA,India MSCI (INDA),intl,queued,,2026-12-14
+A189,189,GOLDEN,DIA,Dow 30 (DIA),us,queued,,2026-12-14
+A190,190,TREND200,USO,Oil (USO),commodity,queued,,2026-12-14
