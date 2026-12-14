@@ -1,9 +1,12 @@
 name: Daily paper-trading update
 
-# 13:00 UTC = 18:30 IST, every day. GitHub may start scheduled runs a few minutes late.
+# 13:00 UTC = 18:30 IST, every day. GitHub sometimes delays or drops scheduled runs, so two backup
+# times follow; a backup run exits at once if the day's update already happened.
 on:
   schedule:
     - cron: "0 13 * * *"
+    - cron: "0 15 * * *"
+    - cron: "30 17 * * *"
   workflow_dispatch:        # "Run workflow" button for a manual run
 
 permissions:

@@ -42,6 +42,10 @@ def run(dry_run=False) -> int:
         print("Paper trading not started; nothing to do.")
         return 0
     now = datetime.now(IST)
+    today = f"{now:%Y-%m-%d}"
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and paper.load().get("last_job") == today:
+        print(f"Already ran today ({today} IST); this was a backup schedule. Nothing to do.")
+        return 0
     data, events = assistant.paper_run()
     print("\n".join(events) or "no new fills or signals")
     msgs = list(assistant._chunks(events))
@@ -66,6 +70,9 @@ def run(dry_run=False) -> int:
         send_all(msgs)
     except Exception as e:                                    # never lose the ledger update over Telegram
         print("Telegram failed:", e)
+    led = paper.load()
+    led["last_job"] = today                                   # so the backup schedules skip
+    paper.save(led)
     result = publish.publish()
     print(result)
     return 1 if "BLOCKED" in result else 0

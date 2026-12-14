@@ -4,6 +4,7 @@ name: Weekly automated research
 on:
   schedule:
     - cron: "30 3 * * 6"
+    - cron: "30 7 * * 6"      # backup; skipped if a batch already ran in the last 2 days
   workflow_dispatch:
     inputs:
       batch:

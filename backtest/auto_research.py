@@ -225,6 +225,12 @@ def main():
     if a.init:
         init_queue()
         return
+    import os
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if a batch just ran
+        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] == "auto"]
+        if dates and (date.today() - date.fromisoformat(max(dates))).days < 2:
+            print(f"A batch already ran on {max(dates)}; this was a backup schedule. Nothing to do.")
+            return
     summary, _ = run_batch(a.batch or 15, dry_run=a.dry_run)
     print("\n" + summary)
     if a.dry_run:
