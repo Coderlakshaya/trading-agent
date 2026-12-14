@@ -1,41 +1,77 @@
 {
  "start": "2026-12-11",
- "last": "2026-12-11",
+ "last": "2026-12-14",
  "U1": {
-  "cash": 100000.0,
-  "units": {},
-  "pending": {
-   "SPY": 0.0,
-   "EFA": 0.0,
-   "IEF": 0.2,
-   "VNQ": 0.2,
-   "DBC": 0.0
+  "cash": 59990.103773537136,
+  "units": {
+   "IEF": 217.6763673568021,
+   "VNQ": 209.3716648089045
   },
-  "trades": [],
-  "equity": [],
-  "pending_why": {
-   "SPY": "SPY month-end 705.29 below its 10-month avg 732.66",
-   "EFA": "EFA month-end 98.44 below its 10-month avg 102.26",
-   "IEF": "IEF month-end 91.73 above its 10-month avg 91.55",
-   "VNQ": "VNQ month-end 94.86 above its 10-month avg 93.88",
-   "DBC": "DBC month-end 28.73 below its 10-month avg 30.10"
+  "pending": null,
+  "trades": [
+   {
+    "date": "2026-12-14",
+    "target": {
+     "SPY": 0.0,
+     "EFA": 0.0,
+     "IEF": 0.2,
+     "VNQ": 0.2,
+     "DBC": 0.0
+    },
+    "cost": 20.0
+   }
+  ],
+  "equity": [
+   [
+    "2026-12-14",
+    99875.48
+   ]
+  ],
+  "pending_why": {},
+  "lots": {
+   "IEF": {
+    "asset": "IEF",
+    "entry_date": "2026-12-14",
+    "entry_px": 91.8949966430664,
+    "signal_px": 91.7300033569336,
+    "cash_out": 20013.370732051982,
+    "cash_in": 0.0,
+    "mae": 0.0,
+    "mfe": 0.0014690912580892501,
+    "entry_reason": "IEF month-end 91.73 above its 10-month avg 91.55"
+   },
+   "VNQ": {
+    "asset": "VNQ",
+    "entry_date": "2026-12-14",
+    "entry_px": 95.54000091552734,
+    "signal_px": 94.86000061035156,
+    "cash_out": 20013.370732051982,
+    "cash_in": 0.0,
+    "mae": -0.007536123234285097,
+    "mfe": 0.0,
+    "entry_reason": "VNQ month-end 94.86 above its 10-month avg 93.88"
+   }
   },
-  "lots": {},
   "closed": [],
   "paused": false,
-  "interest": 0.0
+  "interest": 16.84523764110747
  },
  "U4": {
-  "cash": 100000.0,
+  "cash": 100016.8452376411,
   "units": {},
   "pending": null,
   "trades": [],
-  "equity": [],
+  "equity": [
+   [
+    "2026-12-14",
+    100016.85
+   ]
+  ],
   "pending_why": {},
   "lots": {},
   "closed": [],
   "paused": false,
-  "interest": 0.0
+  "interest": 16.84523764110747
  },
  "bench_spy_units": 141.78565287386382,
  "C1": {
@@ -80,18 +116,22 @@
  },
  "D2": {
   "start": "2026-12-11",
-  "last": "2026-12-11",
+  "last": "2026-12-14",
   "paused": false,
   "units": {
    "SPY": 35.42869001185672,
    "TLT": 305.54537017583993,
    "GLD": 73.32227874487765
   },
-  "cash": 25000.0,
+  "cash": 25004.229166678022,
   "equity": [
    [
     "2026-12-11",
     99962.5
+   ],
+   [
+    "2026-12-14",
+    99457.68
    ]
   ],
   "rebalances": [],
@@ -103,18 +143,22 @@
  },
  "P1": {
   "start": "2026-12-11",
-  "last": "2026-12-11",
+  "last": "2026-12-14",
   "paused": false,
   "units": {
    "NIFTY": 0.9634747296594128,
    "GSEC": 835.2842915931662,
    "GOLD": 239.29289396150654
   },
-  "cash": 25000.0,
+  "cash": 25011.00394847821,
   "equity": [
    [
     "2026-12-11",
     99925.0
+   ],
+   [
+    "2026-12-14",
+    99919.3
    ]
   ],
   "rebalances": [],
