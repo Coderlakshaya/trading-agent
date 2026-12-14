@@ -1,0 +1,19 @@
+A015: GOLDEN on China large caps (FXI) (FXI), 2005-07-26 -> 2026-12-11
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 57%; switches/yr 1.2
+                  CAGR   MaxDD  xSharpe
+strategy          6.0%  -42.9%     0.30
+buy & hold        4.4%  -72.7%     0.24
+strat 2022+       4.2%  -23.5%     0.10
+B&H 2022+        -0.9%  -46.1%    -0.00
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +28.3% / +20.2%
+  2010-2014: -3.8% / +2.1%
+  2015-2019: +4.5% / +3.6%
+  2020-2024: -2.5% / -4.8%
+  2025-2029: +12.3% / +3.4%
+timing t 0.52 > 3.68 -> FAIL
+excess Sharpe 0.30 > B&H 0.24 -> PASS
+hold-out excess Sharpe 0.10 > B&H -0.00 -> PASS
+MaxDD -42.9% at least 30% smaller than B&H -72.7% -> PASS
+VERDICT: FAIL

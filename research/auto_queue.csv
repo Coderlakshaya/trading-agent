@@ -1,19 +1,19 @@
 id,order,template,symbol,label,asset_class,status,note,registered
-A001,1,GOLDEN,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
-A002,2,GOLDEN,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
-A003,3,RSI2,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
-A004,4,TREND200,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
-A005,5,TREND200,EWU,UK (EWU),intl,queued,,2026-12-14
-A006,6,TREND200,EWA,Australia (EWA),intl,queued,,2026-12-14
-A007,7,TREND200,DIA,Dow 30 (DIA),us,queued,,2026-12-14
-A008,8,TSMOM,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
-A009,9,RSI2,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
-A010,10,TSMOM,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
-A011,11,GOLDEN,GLD,Gold (GLD),commodity,queued,,2026-12-14
-A012,12,GOLDEN,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
-A013,13,GOLDEN,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
-A014,14,TREND50,INDA,India MSCI (INDA),intl,queued,,2026-12-14
-A015,15,GOLDEN,FXI,China large caps (FXI),intl,queued,,2026-12-14
+A001,1,GOLDEN,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
+A002,2,GOLDEN,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-14
+A003,3,RSI2,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-14
+A004,4,TREND200,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-14
+A005,5,TREND200,EWU,UK (EWU),intl,done,FAIL,2026-12-14
+A006,6,TREND200,EWA,Australia (EWA),intl,done,FAIL,2026-12-14
+A007,7,TREND200,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-14
+A008,8,TSMOM,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-14
+A009,9,RSI2,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
+A010,10,TSMOM,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
+A011,11,GOLDEN,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
+A012,12,GOLDEN,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
+A013,13,GOLDEN,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-14
+A014,14,TREND50,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-14
+A015,15,GOLDEN,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
 A016,16,TREND50,EWT,Taiwan (EWT),intl,queued,,2026-12-14
 A017,17,TREND200,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
 A018,18,TSMOM,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14

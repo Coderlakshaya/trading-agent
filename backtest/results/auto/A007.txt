@@ -1,0 +1,21 @@
+A007: TREND200 on Dow 30 (DIA) (DIA), 1998-11-03 -> 2026-12-11
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 77%; switches/yr 10.6
+                  CAGR   MaxDD  xSharpe
+strategy          3.1%  -51.8%     0.14
+buy & hold        8.6%  -51.9%     0.43
+strat 2022+       2.9%  -17.8%    -0.05
+B&H 2022+         8.1%  -20.8%     0.33
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +21.2% / +28.7%
+  2000-2004: -9.6% / +0.5%
+  2005-2009: +4.2% / +1.8%
+  2010-2014: +5.0% / +14.0%
+  2015-2019: +8.4% / +12.4%
+  2020-2024: +5.0% / +10.4%
+  2025-2029: +1.2% / +9.1%
+timing t -1.81 > 3.68 -> FAIL
+excess Sharpe 0.14 > B&H 0.43 -> FAIL
+hold-out excess Sharpe -0.05 > B&H 0.33 -> FAIL
+MaxDD -51.8% at least 30% smaller than B&H -51.9% -> FAIL
+VERDICT: FAIL

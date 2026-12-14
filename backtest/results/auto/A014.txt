@@ -1,0 +1,18 @@
+A014: TREND50 on India MSCI (INDA) (INDA), 2012-04-17 -> 2026-12-11
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 61%; switches/yr 19.8
+                  CAGR   MaxDD  xSharpe
+strategy          2.7%  -27.7%     0.14
+buy & hold        6.6%  -45.1%     0.33
+strat 2022+       2.1%  -19.5%    -0.13
+B&H 2022+         3.3%  -22.7%     0.03
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +2.0% / +9.0%
+  2015-2019: -1.2% / +4.3%
+  2020-2024: +9.5% / +10.1%
+  2025-2029: -2.4% / +0.7%
+timing t -0.46 > 3.68 -> FAIL
+excess Sharpe 0.14 > B&H 0.33 -> FAIL
+hold-out excess Sharpe -0.13 > B&H 0.03 -> FAIL
+MaxDD -27.7% at least 30% smaller than B&H -45.1% -> PASS
+VERDICT: FAIL

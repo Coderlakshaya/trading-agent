@@ -1,0 +1,18 @@
+A001: GOLDEN on Nifty Realty (^CNXREALTY), 2011-05-06 -> 2026-12-11
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 52%; switches/yr 1.6
+                  CAGR   MaxDD  xSharpe
+strategy          8.1%  -49.0%     0.21
+buy & hold        8.6%  -58.6%     0.24
+strat 2022+       9.5%  -40.4%     0.28
+B&H 2022+        14.9%  -43.4%     0.45
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +3.1% / -7.9%
+  2015-2019: +8.4% / +8.2%
+  2020-2024: +20.8% / +29.6%
+  2025-2029: -11.9% / -5.4%
+timing t 0.22 > 3.68 -> FAIL
+excess Sharpe 0.21 > B&H 0.24 -> FAIL
+hold-out excess Sharpe 0.28 > B&H 0.45 -> FAIL
+MaxDD -49.0% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

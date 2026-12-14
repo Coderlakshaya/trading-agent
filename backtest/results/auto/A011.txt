@@ -1,0 +1,19 @@
+A011: GOLDEN on Gold (GLD) (GLD), 2005-09-06 -> 2026-12-11
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 68%; switches/yr 1.3
+                  CAGR   MaxDD  xSharpe
+strategy          8.7%  -35.1%     0.52
+buy & hold       10.1%  -45.6%     0.52
+strat 2022+      12.7%  -26.2%     0.56
+B&H 2022+        15.0%  -34.9%     0.61
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +17.9% / +22.8%
+  2010-2014: +3.4% / +1.1%
+  2015-2019: +3.2% / +4.7%
+  2020-2024: +6.3% / +11.1%
+  2025-2029: +25.3% / +19.3%
+timing t 0.76 > 3.68 -> FAIL
+excess Sharpe 0.52 > B&H 0.52 -> FAIL
+hold-out excess Sharpe 0.56 > B&H 0.61 -> FAIL
+MaxDD -35.1% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

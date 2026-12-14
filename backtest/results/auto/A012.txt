@@ -1,0 +1,18 @@
+A012: GOLDEN on Nifty Pharma (^CNXPHARMA), 2011-11-23 -> 2026-12-11
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 64%; switches/yr 1.2
+                  CAGR   MaxDD  xSharpe
+strategy         12.9%  -36.2%     0.53
+buy & hold       13.7%  -53.5%     0.49
+strat 2022+      17.4%  -17.3%     0.94
+B&H 2022+        16.9%  -18.1%     0.75
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +31.5% / +33.4%
+  2015-2019: +1.4% / -6.1%
+  2020-2024: +15.8% / +24.3%
+  2025-2029: +9.4% / +14.4%
+timing t 0.90 > 3.68 -> FAIL
+excess Sharpe 0.53 > B&H 0.49 -> PASS
+hold-out excess Sharpe 0.94 > B&H 0.75 -> PASS
+MaxDD -36.2% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

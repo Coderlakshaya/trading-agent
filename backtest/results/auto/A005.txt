@@ -1,0 +1,21 @@
+A005: TREND200 on UK (EWU) (EWU), 1996-12-31 -> 2026-12-11
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 67%; switches/yr 8.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -42.4%     0.15
+buy & hold        5.3%  -64.0%     0.24
+strat 2022+       6.1%  -16.4%     0.22
+B&H 2022+        10.8%  -24.9%     0.46
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +4.0% / +17.6%
+  2000-2004: +4.9% / +0.1%
+  2005-2009: +7.6% / +1.4%
+  2010-2014: +0.7% / +6.2%
+  2015-2019: -3.4% / +3.0%
+  2020-2024: +3.4% / +3.6%
+  2025-2029: +13.8% / +20.8%
+timing t -0.47 > 3.68 -> FAIL
+excess Sharpe 0.15 > B&H 0.24 -> FAIL
+hold-out excess Sharpe 0.22 > B&H 0.46 -> FAIL
+MaxDD -42.4% at least 30% smaller than B&H -64.0% -> PASS
+VERDICT: FAIL

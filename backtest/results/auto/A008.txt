@@ -1,0 +1,20 @@
+A008: TSMOM on Developed ex-US (EFA) (EFA), 2002-09-04 -> 2026-12-11
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 6.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -35.6%     0.27
+buy & hold        7.4%  -61.0%     0.37
+strat 2022+       4.9%  -20.3%     0.13
+B&H 2022+         7.6%  -28.7%     0.29
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +17.4% / +24.0%
+  2005-2009: +6.2% / +3.3%
+  2010-2014: -0.5% / +5.1%
+  2015-2019: +4.6% / +5.7%
+  2020-2024: -1.5% / +4.7%
+  2025-2029: +14.8% / +17.6%
+timing t -0.49 > 3.68 -> FAIL
+excess Sharpe 0.27 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.29 -> FAIL
+MaxDD -35.6% at least 30% smaller than B&H -61.0% -> PASS
+VERDICT: FAIL
