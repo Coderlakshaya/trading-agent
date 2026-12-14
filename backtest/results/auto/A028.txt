@@ -1,0 +1,18 @@
+A028: TREND200 on Nifty Pharma (^CNXPHARMA), 2011-11-23 -> 2026-12-11
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 64%; switches/yr 7.3
+                  CAGR   MaxDD  xSharpe
+strategy         12.0%  -35.2%     0.49
+buy & hold       13.7%  -53.5%     0.49
+strat 2022+      12.1%  -26.5%     0.57
+B&H 2022+        16.9%  -18.1%     0.75
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +29.7% / +33.4%
+  2015-2019: -2.3% / -6.1%
+  2020-2024: +22.2% / +24.3%
+  2025-2029: +0.3% / +14.4%
+timing t 0.72 > 3.68 -> FAIL
+excess Sharpe 0.49 > B&H 0.49 -> FAIL
+hold-out excess Sharpe 0.57 > B&H 0.75 -> FAIL
+MaxDD -35.2% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

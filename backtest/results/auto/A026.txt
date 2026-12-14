@@ -1,0 +1,18 @@
+A026: TREND200 on Nifty Metal (^CNXMETAL), 2012-05-08 -> 2026-12-11
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 58%; switches/yr 5.1
+                  CAGR   MaxDD  xSharpe
+strategy         16.8%  -24.9%     0.62
+buy & hold       10.4%  -64.3%     0.30
+strat 2022+      13.4%  -20.8%     0.45
+B&H 2022+        16.7%  -33.7%     0.52
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +4.1% / -2.9%
+  2015-2019: +15.1% / +1.1%
+  2020-2024: +26.1% / +26.1%
+  2025-2029: +16.8% / +17.0%
+timing t 2.11 > 3.68 -> FAIL
+excess Sharpe 0.62 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.45 > B&H 0.52 -> FAIL
+MaxDD -24.9% at least 30% smaller than B&H -64.3% -> PASS
+VERDICT: FAIL

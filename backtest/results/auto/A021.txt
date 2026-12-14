@@ -1,0 +1,19 @@
+A021: TREND200 on US high yield (HYG) (HYG), 2008-01-25 -> 2026-12-14
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 77%; switches/yr 7.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.0%  -10.6%     0.47
+buy & hold        5.0%  -34.2%     0.37
+strat 2022+       3.3%   -6.1%    -0.13
+B&H 2022+         3.1%  -15.5%    -0.09
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +11.6% / +4.2%
+  2010-2014: +4.0% / +7.4%
+  2015-2019: +3.2% / +5.0%
+  2020-2024: +2.6% / +3.1%
+  2025-2029: +2.8% / +4.2%
+timing t 0.03 > 3.68 -> FAIL
+excess Sharpe 0.47 > B&H 0.37 -> PASS
+hold-out excess Sharpe -0.13 > B&H -0.09 -> FAIL
+MaxDD -10.6% at least 30% smaller than B&H -34.2% -> PASS
+VERDICT: FAIL

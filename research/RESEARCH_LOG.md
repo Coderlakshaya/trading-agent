@@ -2,24 +2,24 @@
 
 ## Scoreboard
 
-- **Tests run:** 41 pre-registered tests in 9 rounds
-- **Passed:** 6 (15%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash)
+- **Tests run:** 56 pre-registered tests in 9 rounds
+- **Passed:** 6 (11%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash)
 - **Watch list (post-hoc or near miss, NOT passes):** A Low-volatility 30, U6 Turn-of-month (India), C3 Ethereum 50-day trend, D1 Risk parity SPY/TLT/GLD
-- **Bar for the next test:** with 41 tests done, a new single test should clear t > 3.24 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
+- **Bar for the next test:** with 56 tests done, a new single test should clear t > 3.33 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
   Testing more ideas is fine, but the bar must rise. Otherwise luck starts producing "winners".
 
 ## What worked and what didn't, by idea family
 
 | Family | Pass | Fail |
 |---|---|---|
-| trend | 3 | 15 |
+| trend | 3 | 25 |
 | allocation | 2 | 2 |
-| mean reversion | 1 | 2 |
+| mean reversion | 1 | 3 |
 | calendar | 0 | 2 |
 | low-vol | 0 | 1 |
 | low-vol+timing | 0 | 1 |
 | machine learning | 0 | 3 |
-| momentum | 0 | 6 |
+| momentum | 0 | 10 |
 | risk management | 0 | 1 |
 | timing | 0 | 1 |
 | trend/breakout | 0 | 1 |
@@ -69,6 +69,21 @@
 | A013 | auto | 2026-12-14 | GOLDEN on US corporate bonds (LQD) | US corporate bonds (LQD) | t -0.73; xSharpe 0.18 vs 0.29; hold-out -0.57 vs -0.51; DD -22% vs -25%; CAGR 2.7% vs 3.9% | FAIL | rejected |  |
 | A014 | auto | 2026-12-14 | TREND50 on India MSCI (INDA) | India MSCI (INDA) | t -0.46; xSharpe 0.14 vs 0.33; hold-out -0.13 vs 0.03; DD -28% vs -45%; CAGR 2.7% vs 6.6% | FAIL | rejected |  |
 | A015 | auto | 2026-12-14 | GOLDEN on China large caps (FXI) | China large caps (FXI) | t 0.52; xSharpe 0.30 vs 0.24; hold-out 0.10 vs -0.00; DD -43% vs -73%; CAGR 6.0% vs 4.4% | FAIL | rejected |  |
+| A016 | auto | 2026-12-14 | TREND50 on Taiwan (EWT) | Taiwan (EWT) | t 0.41; xSharpe 0.32 vs 0.31; hold-out 0.56 vs 0.40; DD -37% vs -63%; CAGR 6.1% vs 6.8% | FAIL | rejected |  |
+| A017 | auto | 2026-12-14 | TREND200 on Hong Kong (EWH) | Hong Kong (EWH) | t 0.06; xSharpe 0.20 vs 0.21; hold-out -0.12 vs 0.02; DD -41% vs -66%; CAGR 4.2% vs 4.3% | FAIL | rejected |  |
+| A018 | auto | 2026-12-14 | TSMOM on US 7-10y Treasuries (IEF) | US 7-10y Treasuries (IEF) | t 1.36; xSharpe 0.36 vs 0.26; hold-out -0.52 vs -0.64; DD -10% vs -24%; CAGR 3.7% vs 3.4% | FAIL | rejected |  |
+| A019 | auto | 2026-12-14 | TREND50 on Brazil (EWZ) | Brazil (EWZ) | t 0.84; xSharpe 0.34 vs 0.29; hold-out -0.10 vs 0.27; DD -48% vs -77%; CAGR 7.4% vs 5.7% | FAIL | rejected |  |
+| A020 | auto | 2026-12-14 | TSMOM on Russell 2000 (IWM) | Russell 2000 (IWM) | t -0.21; xSharpe 0.33 vs 0.37; hold-out 0.01 vs 0.13; DD -27% vs -59%; CAGR 6.0% vs 8.1% | FAIL | rejected |  |
+| A021 | auto | 2026-12-14 | TREND200 on US high yield (HYG) | US high yield (HYG) | t 0.03; xSharpe 0.47 vs 0.37; hold-out -0.13 vs -0.09; DD -11% vs -34%; CAGR 4.0% vs 5.0% | FAIL | rejected |  |
+| A022 | auto | 2026-12-14 | RSI2 on Japan (EWJ) | Japan (EWJ) | t 1.70; xSharpe 0.25 vs 0.16; hold-out 0.19 vs 0.27; DD -17% vs -59%; CAGR 3.8% vs 3.2% | FAIL | rejected |  |
+| A023 | auto | 2026-12-14 | TSMOM on US real estate (VNQ) | US real estate (VNQ) | t -0.72; xSharpe 0.21 vs 0.31; hold-out -0.15 vs -0.13; DD -42% vs -73%; CAGR 3.9% vs 6.7% | FAIL | rejected |  |
+| A024 | auto | 2026-12-14 | GOLDEN on Nifty Energy | Nifty Energy | t -0.66; xSharpe 0.18 vs 0.36; hold-out 0.36 vs 0.33; DD -33% vs -41%; CAGR 7.4% vs 11.5% | FAIL | rejected |  |
+| A025 | auto | 2026-12-14 | TSMOM on US high yield (HYG) | US high yield (HYG) | t -0.06; xSharpe 0.49 vs 0.37; hold-out 0.03 vs -0.09; DD -9% vs -34%; CAGR 4.2% vs 5.0% | FAIL | rejected |  |
+| A026 | auto | 2026-12-14 | TREND200 on Nifty Metal | Nifty Metal | t 2.11; xSharpe 0.62 vs 0.30; hold-out 0.45 vs 0.52; DD -25% vs -64%; CAGR 16.8% vs 10.4% | FAIL | rejected |  |
+| A027 | auto | 2026-12-14 | GOLDEN on Bitcoin | Bitcoin | t 1.42; xSharpe 0.93 vs 0.98; hold-out 0.10 vs 0.18; DD -68% vs -83%; CAGR 46.5% vs 56.1% | FAIL | rejected |  |
+| A028 | auto | 2026-12-14 | TREND200 on Nifty Pharma | Nifty Pharma | t 0.72; xSharpe 0.49 vs 0.49; hold-out 0.57 vs 0.75; DD -35% vs -53%; CAGR 12.0% vs 13.7% | FAIL | rejected |  |
+| A029 | auto | 2026-12-14 | TREND200 on China large caps (FXI) | China large caps (FXI) | t -0.04; xSharpe 0.19 vs 0.24; hold-out -0.02 vs -0.01; DD -62% vs -73%; CAGR 3.5% vs 4.3% | FAIL | rejected |  |
+| A030 | auto | 2026-12-14 | TREND50 on Dow 30 (DIA) | Dow 30 (DIA) | t -1.01; xSharpe 0.21 vs 0.41; hold-out 0.02 vs 0.31; DD -33% vs -52%; CAGR 3.9% vs 8.4% | FAIL | rejected |  |
 
 ## Rules of each test
 
@@ -113,6 +128,21 @@
 - **A013 GOLDEN on US corporate bonds (LQD):** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A014 TREND50 on India MSCI (INDA):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A015 GOLDEN on China large caps (FXI):** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A016 TREND50 on Taiwan (EWT):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A017 TREND200 on Hong Kong (EWH):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A018 TSMOM on US 7-10y Treasuries (IEF):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A019 TREND50 on Brazil (EWZ):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A020 TSMOM on Russell 2000 (IWM):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A021 TREND200 on US high yield (HYG):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A022 RSI2 on Japan (EWJ):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A023 TSMOM on US real estate (VNQ):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A024 GOLDEN on Nifty Energy:** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A025 TSMOM on US high yield (HYG):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A026 TREND200 on Nifty Metal:** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A027 GOLDEN on Bitcoin:** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A028 TREND200 on Nifty Pharma:** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A029 TREND200 on China large caps (FXI):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A030 TREND50 on Dow 30 (DIA):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 
 ## Mistakes we made and the rule each one created
 

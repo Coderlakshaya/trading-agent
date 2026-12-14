@@ -1,0 +1,20 @@
+A019: TREND50 on Brazil (EWZ) (EWZ), 2000-09-25 -> 2026-12-14
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 54%; switches/yr 18.1
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -47.7%     0.34
+buy & hold        5.7%  -77.2%     0.29
+strat 2022+      -0.7%  -42.5%    -0.10
+B&H 2022+         8.0%  -34.5%     0.27
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +28.0% / +7.7%
+  2005-2009: +20.5% / +31.2%
+  2010-2014: -5.8% / -10.6%
+  2015-2019: +3.3% / +8.1%
+  2020-2024: -1.2% / -7.4%
+  2025-2029: +4.2% / +19.4%
+timing t 0.84 > 3.68 -> FAIL
+excess Sharpe 0.34 > B&H 0.29 -> PASS
+hold-out excess Sharpe -0.10 > B&H 0.27 -> FAIL
+MaxDD -47.7% at least 30% smaller than B&H -77.2% -> PASS
+VERDICT: FAIL

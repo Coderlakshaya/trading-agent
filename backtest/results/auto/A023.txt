@@ -1,0 +1,19 @@
+A023: TSMOM on US real estate (VNQ) (VNQ), 2005-09-29 -> 2026-12-14
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 72%; switches/yr 7.2
+                  CAGR   MaxDD  xSharpe
+strategy          3.9%  -41.9%     0.21
+buy & hold        6.7%  -73.1%     0.31
+strat 2022+       1.0%  -19.4%    -0.15
+B&H 2022+        -0.3%  -34.0%    -0.13
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +1.6% / -0.7%
+  2010-2014: +9.4% / +17.0%
+  2015-2019: +1.7% / +7.2%
+  2020-2024: +2.0% / +3.0%
+  2025-2029: +5.6% / +6.9%
+timing t -0.72 > 3.68 -> FAIL
+excess Sharpe 0.21 > B&H 0.31 -> FAIL
+hold-out excess Sharpe -0.15 > B&H -0.13 -> FAIL
+MaxDD -41.9% at least 30% smaller than B&H -73.1% -> PASS
+VERDICT: FAIL

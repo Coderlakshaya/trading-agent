@@ -1,0 +1,21 @@
+A030: TREND50 on Dow 30 (DIA) (DIA), 1998-04-01 -> 2026-12-14
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 67%; switches/yr 16.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.9%  -33.4%     0.21
+buy & hold        8.4%  -51.9%     0.41
+strat 2022+       3.7%  -16.5%     0.02
+B&H 2022+         7.9%  -20.8%     0.31
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +12.5% / +18.3%
+  2000-2004: -2.8% / +0.5%
+  2005-2009: +0.7% / +1.8%
+  2010-2014: +6.2% / +14.0%
+  2015-2019: +4.5% / +12.4%
+  2020-2024: +6.2% / +10.4%
+  2025-2029: +8.7% / +8.6%
+timing t -1.01 > 3.68 -> FAIL
+excess Sharpe 0.21 > B&H 0.41 -> FAIL
+hold-out excess Sharpe 0.02 > B&H 0.31 -> FAIL
+MaxDD -33.4% at least 30% smaller than B&H -51.9% -> PASS
+VERDICT: FAIL

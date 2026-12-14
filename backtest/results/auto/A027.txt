@@ -1,0 +1,17 @@
+A027: GOLDEN on Bitcoin (BTC-USD), 2015-04-05 -> 2026-12-14
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.15%/side; cash T-bills
+in market 61%; switches/yr 1.9
+                  CAGR   MaxDD  xSharpe
+strategy         46.5%  -68.5%     0.93
+buy & hold       56.1%  -83.4%     0.98
+strat 2022+       1.4%  -62.6%     0.10
+B&H 2022+         0.0%  -66.9%     0.18
+regime table (CAGR strategy / buy & hold), reported only:
+  2015-2019: +106.5% / +102.4%
+  2020-2024: +45.6% / +66.9%
+  2025-2029: -35.4% / -30.1%
+timing t 1.42 > 3.68 -> FAIL
+excess Sharpe 0.93 > B&H 0.98 -> FAIL
+hold-out excess Sharpe 0.10 > B&H 0.18 -> FAIL
+MaxDD -68.5% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

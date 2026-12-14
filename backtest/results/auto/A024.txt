@@ -1,0 +1,18 @@
+A024: GOLDEN on Nifty Energy (^CNXENERGY), 2011-11-23 -> 2026-12-11
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 65%; switches/yr 1.9
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -33.2%     0.18
+buy & hold       11.5%  -41.2%     0.36
+strat 2022+      10.6%  -24.6%     0.36
+B&H 2022+        10.6%  -33.3%     0.33
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +1.7% / +4.9%
+  2015-2019: +4.2% / +13.3%
+  2020-2024: +18.7% / +17.8%
+  2025-2029: -1.8% / +2.2%
+timing t -0.66 > 3.68 -> FAIL
+excess Sharpe 0.18 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.36 > B&H 0.33 -> PASS
+MaxDD -33.2% at least 30% smaller than B&H -41.2% -> FAIL
+VERDICT: FAIL
