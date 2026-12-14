@@ -120,8 +120,12 @@ def build(data=None) -> Path:
         cap = paper.CAPITAL_INR if b["cls"] == "india" else paper.CAPITAL
         c = data[b["symbol"]].Close if b["symbol"] in data else None
         ser = []
-        for d, v in b["equity"]:
-            bv = b["bench_units"] * float(c[c.index <= pd.Timestamp(d)].iloc[-1]) if c is not None else cap
+        for row in b["equity"]:
+            d, v = row[0], row[1]
+            if b.get("kind") == "portfolio":
+                bv = row[2] if len(row) > 2 else cap
+            else:
+                bv = b["bench_units"] * float(c[c.index <= pd.Timestamp(d)].iloc[-1]) if c is not None else cap
             ser.append({"d": d, "s": round(v / cap * 100, 3), "b": round(bv / cap * 100, 3)})
         peak, dd = 0.0, 0.0
         for p_ in ser:
@@ -133,8 +137,10 @@ def build(data=None) -> Path:
         closed = b.get("closed", [])
         cards.append({"id": sid, "name": f"{b['template']} · {b['label']}", "cur": "₹" if b["cls"] == "india" else "$",
                       "value": b["value"], "ret": ser[-1]["s"] / 100 - 1, "bret": ser[-1]["b"] / 100 - 1,
-                      "blabel": "Buy & hold", "expect": f"Automated research pass ({b['template']}); backtest MaxDD {ref:.0%}",
-                      "status": status, "why": why, "position": b["label"] if b["pos"] else "Cash",
+                      "blabel": "Equal-weight universe" if b.get("kind") == "portfolio" else "Buy & hold", "expect": f"Automated research pass ({b['template']}); backtest MaxDD {ref:.0%}",
+                      "status": status, "why": why,
+                      "position": (", ".join(sorted(b.get("weights", {}))) if b.get("kind") == "portfolio"
+                                   else b["label"] if b["pos"] else (b.get("alt") or "Cash")),
                       "trades": len(closed), "wins": sum(1 for x in closed if x["ret"] > 0), "since": b["start"],
                       "paused": bool(b.get("paused")), "watch": False, "auto": True, "series": ser})
     STATUS.clear()

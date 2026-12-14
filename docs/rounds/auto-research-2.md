@@ -64,3 +64,7 @@ All three rebalance at the last close of each month, equal weight and fully inve
   - portfolios rebalance monthly at the last close.
 - **Daily:** RED strategies are auto-paused, as before.
 - **New ideas** need a new queue and a new document. This one is never edited.
+
+## Disclosure (added after the pre-registration commit)
+
+After the queue was committed, one test of each kind (VOLFILT, FASTBACK, SAFE200 and the three portfolios) was **smoke-tested** on real data. The script printed only "OK" or an error, never a result, and saved nothing. No rule, market or criterion changed afterwards. The smoke test showed that 14 old Nifty 100 members (for example HDFC Ltd, Mindtree and Cairn India) have no Yahoo prices. This is the known bias listed above.

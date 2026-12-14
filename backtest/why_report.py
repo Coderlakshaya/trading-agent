@@ -54,9 +54,14 @@ def series(q):
     pos = signals.TEMPLATES[q["template"]][0](c).shift(1)
     r = c.pct_change()
     ok = pos.notna() & r.notna()
+    alt_sym = signals.ALT.get(q["template"])
+    if alt_sym:
+        alt = bt.load_full(alt_sym).Close.pct_change().reindex(r.index)
+        ok &= alt.notna()
     r, pos = r[ok], pos[ok]
     rf = ar.cash_rate(cls, r.index)
-    strat = pos * r + (1 - pos) * rf - pos.diff().abs().fillna(pos.iloc[0]) * ar.COST[cls]
+    out_r = alt[ok] if alt_sym else rf
+    strat = pos * r + (1 - pos) * out_r - pos.diff().abs().fillna(pos.iloc[0]) * ar.COST[cls] * (2 if alt_sym else 1)
     return strat, r, pos, (365 if cls == "crypto" else 252)
 
 
@@ -145,15 +150,16 @@ def med(xs):
 
 
 def build():
-    queue = ar.read_queue()
+    import auto_research2
+    queue = ar.read_queue() + [q for q in auto_research2.read_queue() if q["symbol"] != "-"]   # portfolios: see their result files
     done = [q for q in queue if q["status"] == "done"]
     if not done:
         return "Why report: no automated tests yet."
     reg = {r["id"]: r for r in csv.DictReader(open(ar.REGISTRY))}
     latest = max(reg[q["id"]]["date"] for q in done if q["id"] in reg)
     events = load_events()
-    rows = []
-    for q in sorted(done, key=lambda q: int(q["order"])):
+    rows = []  # noqa
+    for q in sorted(done, key=lambda q: (q["id"][0], int(q["order"]))):
         try:
             rows.append(analyse(q, events))
         except Exception as e:
@@ -179,7 +185,7 @@ def build():
     obs = []
     if by_t:
         best_t = max(by_t, key=lambda k: med(by_t[k]) if med(by_t[k]) == med(by_t[k]) else -99)
-        obs.append(f"Strongest template so far: {best_t} (median t {med(by_t[best_t]):.2f}; the bar is {bar:.2f}).")
+        obs.append(f"Strongest template so far: {best_t} (median t {med(by_t[best_t]):.2f}; the bars are {bar:.2f} for queue 1 and 3.78 for queue 2).")
     if len(by_c) > 1:
         ranked = sorted(by_c, key=lambda k: med(by_c[k]) if med(by_c[k]) == med(by_c[k]) else -99)
         obs.append(f"Asset class where timing works best: {ranked[-1]} (median t {med(by_c[ranked[-1]]):.2f}); "

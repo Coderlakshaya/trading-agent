@@ -45,7 +45,7 @@ Most backtests online are overfitted: someone tries many variations and shows th
 
 ## Automated research
 
-`backtest/auto_research.py` runs the pre-registered queue in `research/auto_queue.csv`, 15 tests each Saturday (`.github/workflows/research.yml`). The queue, the templates (`agent/signals.py`) and the PASS bar were fixed and committed before the first run. A pass enters paper trading through the same signal code. Full rules: [rounds/auto-research.md](rounds/auto-research.md).
+`backtest/auto_research.py` runs the pre-registered queue in `research/auto_queue.csv`, 15 tests each Saturday (`.github/workflows/research.yml`). The queue, the templates (`agent/signals.py`) and the PASS bar were fixed and committed before the first run. A pass enters paper trading through the same signal code. Full rules: [rounds/auto-research.md](rounds/auto-research.md). New ideas never edit a queue: they get a new, separately pre-registered queue with its own higher bar, as [queue 2](rounds/auto-research-2.md) did.
 
 ## Reproducing a round
 

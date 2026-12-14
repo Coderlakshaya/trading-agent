@@ -232,7 +232,12 @@ def main():
             print(f"A batch already ran on {max(dates)}; this was a backup schedule. Nothing to do.")
             return
     summary, _ = run_batch(a.batch or 15, dry_run=a.dry_run)
-    print("\n" + summary)
+    try:                                         # queue 2 (docs/rounds/auto-research-2.md): 12 more each week
+        import auto_research2
+        s2, _ = auto_research2.run_batch(12, dry_run=a.dry_run)
+        summary += "\n\n" + s2
+    except Exception as e:
+        summary += f"\n\nQueue 2 failed: {e}"[:300]
     if a.dry_run:
         return
     import daily_job

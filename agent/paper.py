@@ -42,7 +42,17 @@ def download(start="2004-01-01") -> dict:
     import yfinance as yf
     out = {}
     led = load() or {}
-    extra = sorted({a["symbol"] for a in led.get("AUTO", {}).values()})
+    extra = set()
+    for a in led.get("AUTO", {}).values():
+        if a.get("kind") == "portfolio":
+            import portfolios
+            extra |= set(portfolios.universe(a["template"]))
+            if portfolios.PORTFOLIOS[a["template"]]["universe"] == "PIT_NIFTY100":
+                al = portfolios.pit_members()[1]
+                extra = {f"{al.get(x, x)}.NS" if x in al else x for x in extra}
+        else:
+            extra |= {a["symbol"]} | ({a["alt"]} if a.get("alt") else set())
+    extra = sorted(extra)
     for s in dict.fromkeys(ASSETS5 + ["^IRX", "BTC-USD", "INR=X", "^NSEI", "GLD", "TLT", "GOLDBEES.NS", "LTGILTBEES.NS"] + extra):
         df = yf.download(s, start=start, auto_adjust=True, progress=False, multi_level_index=False)
         out[s] = df[["Open", "High", "Low", "Close"]].dropna()
@@ -430,7 +440,7 @@ def update_p1(led, data, events, start=None):
 AUTO_COST = {"india": 0.0010, "crypto": 0.0015}
 
 
-def add_auto(sid, template, symbol, label, asset_class, bt_dd):
+def add_auto(sid, template, symbol, label, asset_class, bt_dd, alt=None, kind="single"):
     """Called by backtest/auto_research.py for a PASS. It starts trading at the next daily update."""
     led = load()
     if not led:
@@ -438,6 +448,7 @@ def add_auto(sid, template, symbol, label, asset_class, bt_dd):
     auto = led.setdefault("AUTO", {})
     if sid not in auto:
         auto[sid] = {"template": template, "symbol": symbol, "label": label, "cls": asset_class, "bt_dd": bt_dd,
+                     "alt": alt, "kind": kind, "weights": {}, "bench_weights": {}, "bench_value": None,
                      "start": None, "last": None, "paused": False, "pos": 0.0, "value": None, "equity": [],
                      "closed": [], "lot": None, "bench_units": None}
         save(led)
@@ -446,6 +457,9 @@ def add_auto(sid, template, symbol, label, asset_class, bt_dd):
 def update_auto(led, data, events):
     import signals
     for sid, b in led.get("AUTO", {}).items():
+        if b.get("kind") == "portfolio":
+            update_auto_portfolio(sid, b, data, events)
+            continue
         sym = b["symbol"]
         if sym not in data or data[sym].empty:
             continue
@@ -467,17 +481,24 @@ def update_auto(led, data, events):
                 b["pos"], b["value"] = 1.0, cap * (1 - cost)
                 b["lot"] = {"entry_date": str(t0.date()), "entry_value": cap}
             events.append(f"[PAPER {sid}] Started (automated research pass): {b['template']} on {b['label']}, "
-                          f"{'holding' if b['pos'] else 'in cash'} from {t0.date()}.")
+                          f"{'holding' if b['pos'] else 'in ' + (b.get('alt') or 'cash')} from {t0.date()}.")
             continue
         prev = pd.Timestamp(b["last"])
         for t in c.index[c.index > prev]:
             r = float(c[t] / c[c.index < t].iloc[-1] - 1)
-            b["value"] *= 1 + (r if b["pos"] else float(rf[t]))
+            if b["pos"]:
+                out_r = r
+            elif b.get("alt") and b["alt"] in data:
+                a_ = data[b["alt"]].Close
+                out_r = float(a_[a_.index <= t].iloc[-1] / a_[a_.index < t].iloc[-1] - 1)
+            else:
+                out_r = float(rf[t])
+            b["value"] *= 1 + out_r
             want = float(sig[t]) if sig[t] == sig[t] else b["pos"]
             if b["paused"] and not b["pos"]:
                 want = 0.0                            # paused: exits only
             if want != b["pos"]:
-                b["value"] *= 1 - cost
+                b["value"] *= 1 - cost * (2 if b.get("alt") else 1)
                 if want:
                     b["lot"] = {"entry_date": str(t.date()), "entry_value": b["value"]}
                     events.append(f"[PAPER {sid}] {t.date()}: BUY {b['label']} at the close ({b['template']} signal).")
@@ -492,6 +513,50 @@ def update_auto(led, data, events):
                 b["pos"] = want
             b["equity"].append([str(t.date()), round(b["value"], 2)])
             b["last"] = str(t.date())
+
+
+def update_auto_portfolio(sid, b, data, events):
+    """Monthly-rebalanced portfolio promoted from queue 2 (agent/portfolios.py); benchmark = equal weight of all eligible."""
+    import portfolios
+    name = b["template"]
+    p = portfolios.PORTFOLIOS[name]
+    if p["universe"] == "PIT_NIFTY100":
+        members, alias = portfolios.pit_members()
+        cols = {s: data[f"{alias.get(s, s)}.NS"].Close for s in members if f"{alias.get(s, s)}.NS" in data}
+    else:
+        cols = {s: data[s].Close for s in p["universe"] if s in data}
+    closes = pd.DataFrame(cols).sort_index()
+    if closes.empty:
+        return
+    cap = CAPITAL_INR if b["cls"] == "india" else CAPITAL
+    cost = AUTO_COST.get(b["cls"], COST)
+    ends = portfolios.month_ends(closes.index)
+    if b["start"] is None:
+        t0 = closes.index[-1]
+        b.update(start=str(t0.date()), last=str(t0.date()), value=cap, bench_value=cap, equity=[[str(t0.date()), cap, cap]])
+        ws, wb = portfolios.pick(name, closes, t0)
+        b["weights"], b["bench_weights"] = ws or {}, wb or {}
+        b["value"] *= 1 - cost
+        events.append(f"[PAPER {sid}] Started (automated research pass): {p['label']}, holding {', '.join(sorted(ws or {}))}.")
+        return
+    rets = closes.pct_change()
+    for t in closes.index[closes.index > pd.Timestamp(b["last"])]:
+        r = rets.loc[t].fillna(0.0)
+        for key, vkey in (("weights", "value"), ("bench_weights", "bench_value")):
+            w = b[key]
+            g = sum(wt * float(r.get(s, 0.0)) for s, wt in w.items())
+            b[vkey] *= 1 + g
+            b[key] = {s: wt * (1 + float(r.get(s, 0.0))) / (1 + g) for s, wt in w.items()} if w else {}
+        if t in ends and not b.get("paused"):
+            ws, wb = portfolios.pick(name, closes, t)
+            if ws:
+                turn = sum(abs(ws.get(s, 0) - b["weights"].get(s, 0)) for s in set(ws) | set(b["weights"]))
+                b["value"] *= 1 - turn * cost
+                if set(ws) != set(b["weights"]):
+                    events.append(f"[PAPER {sid}] {t.date()}: monthly rebalance -> {', '.join(sorted(ws))}.")
+                b["weights"], b["bench_weights"] = ws, wb
+        b["equity"].append([str(t.date()), round(b["value"], 2), round(b["bench_value"], 2)])
+        b["last"] = str(t.date())
 
 
 def set_paused(name: str, paused: bool) -> str:
@@ -561,11 +626,12 @@ def status(data) -> str:
                      f"rebalances {len(d['rebalances'])} | 60/40 benchmark ${b64:,.0f} ({b64 / CAPITAL - 1:+.1%})")
     for sid, b in led.get("AUTO", {}).items():
         if b.get("value") is None:
-            lines.append(f"{sid} {b['template']} on {b['label']} (automated pass): starts at the next update")
+            lines.append(f"{sid} {b['template']} {b['label']} (automated pass): starts at the next update")
             continue
         cur, cap = ("Rs ", CAPITAL_INR) if b["cls"] == "india" else ("$", CAPITAL)
         lines.append(f"{sid} {b['template']} on {b['label']} (auto{', PAUSED' if b.get('paused') else ''}, since {b['start']}): "
-                     f"{cur}{b['value']:,.0f} ({b['value'] / cap - 1:+.1%}) | {'holding' if b['pos'] else 'cash'} | "
+                     f"{cur}{b['value']:,.0f} ({b['value'] / cap - 1:+.1%}) | "
+                     f"{('holds ' + ', '.join(sorted(b['weights']))) if b.get('kind') == 'portfolio' else ('holding' if b['pos'] else (b.get('alt') or 'cash'))} | "
                      f"booked {len(b['closed'])} trades")
     if "P1" in led:
         d = led["P1"]

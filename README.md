@@ -15,7 +15,7 @@ The project tests trading ideas the way a scientist would. Rules are written dow
 - **27 pre-registered strategy tests** across Indian stocks, US ETFs, crypto, gold, bonds and machine learning. Every result is kept, including the 21 failures.
 - **Paper trading of six strategies**, with every trade booked and reviewed against its backtest, plus a health report (GREEN / AMBER / RED).
 - **Runs in the cloud** on GitHub Actions, so the daily update doesn't need your computer.
-- **Automated research:** every Saturday, 15 more pre-registered tests run across 39 markets (US, international, Indian sectors, commodities, bonds, crypto). Passes join paper trading automatically, and RED strategies are paused automatically ([rules](docs/rounds/auto-research.md)). A weekly [why report](research/WHY_REPORT.md) explains the patterns: which markets and strategies work, what their worst periods looked like, and which events were happening then.
+- **Automated research:** every Saturday, 15 more pre-registered tests run across 39 markets, plus 12 tests of newer ideas ([queue 2](docs/rounds/auto-research-2.md): volatility filter, fast re-entry, country and sector rotation, low-volatility stocks) (US, international, Indian sectors, commodities, bonds, crypto). Passes join paper trading automatically, and RED strategies are paused automatically ([rules](docs/rounds/auto-research.md)). A weekly [why report](research/WHY_REPORT.md) explains the patterns: which markets and strategies work, what their worst periods looked like, and which events were happening then.
 - **Telegram assistant** that sends a daily update at 18:30 IST and a weekly report, and answers commands such as `/paper`, `/trades` and `/report`.
 - **Honest statistics:**
   - a 2022+ hold-out period;

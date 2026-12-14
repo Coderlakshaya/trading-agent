@@ -14,5 +14,6 @@ Each file holds the pre-registered rules, written before the run, followed by th
 | 7 | [round-7.md](round-7.md) | T1 Nasdaq trend, T2 oil + silver trend, D1 risk parity, D2 Permanent Portfolio | T1 (fragile), D2 |
 | 8 | [round-8.md](round-8.md) | P1 India Permanent Portfolio | — (watch list) |
 | auto | [auto-research.md](auto-research.md) | 190 pre-registered tests (5 templates × 39 markets), 15 every Saturday on GitHub Actions; passes go to paper trading automatically | see the registry |
+| auto 2 | [auto-research-2.md](auto-research-2.md) | 106 pre-registered tests of new ideas: volatility filter, fast re-entry, Treasuries instead of cash, country and sector rotation, low-volatility Nifty 100; 12 every Saturday | see the registry |
 
 The code for each round is in `backtest/` (`backtest.py`, `momentum.py`, `round2.py` … `round8.py`), and the saved outputs are in `backtest/results/`.
