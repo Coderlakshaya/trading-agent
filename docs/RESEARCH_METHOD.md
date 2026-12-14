@@ -43,6 +43,10 @@ Most backtests online are overfitted: someone tries many variations and shows th
 6. Fill in the RESULT section, add one row per test to `research/registry.csv` and any mistakes to `research/mistakes.csv`, then run `python3 research/log.py`.
 7. A pass may be added to paper trading (`agent/paper.py`). First replay it over history, and confirm that it reproduces the backtest.
 
+## Automated research
+
+`backtest/auto_research.py` runs the pre-registered queue in `research/auto_queue.csv`, 15 tests each Saturday (`.github/workflows/research.yml`). The queue, the templates (`agent/signals.py`) and the PASS bar were fixed and committed before the first run. A pass enters paper trading through the same signal code. Full rules: [rounds/auto-research.md](rounds/auto-research.md).
+
 ## Reproducing a round
 
 Price data isn't stored in git. Each script downloads what it needs into `backtest/data/` the first time it runs (Yahoo Finance and FRED, both free). Yahoo sometimes revises old prices, so a rerun may differ slightly in the last decimal from the saved output in `backtest/results/`. The saved outputs are the official results.

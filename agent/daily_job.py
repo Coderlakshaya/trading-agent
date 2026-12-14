@@ -49,6 +49,13 @@ def run(dry_run=False) -> int:
         review.write_lessons()
         msgs.append(review.report_text(data))
     print("dashboard:", dashboard.build(data).relative_to(paper.ROOT))
+    for sid, (status, why, paused) in dashboard.STATUS.items():        # automatic protection, no permission needed
+        if status == "RED" and not paused:
+            print(paper.set_paused(sid, True))
+            msgs.append(f"AUTO-PAUSE {sid}: {why[0] if why else 'RED health'}. It will exit positions but take no new "
+                        f"entries. Review it, then /resume {sid} if you want it back.")
+    if any(m.startswith("AUTO-PAUSE") for m in msgs):
+        dashboard.build(data)                                  # show the pause on the dashboard today
     if not msgs and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":   # manual run: confirm it works
         msgs.append(f"Cloud check OK ({now:%Y-%m-%d %H:%M} IST): paper trading updated, no new fills or signals. "
                     "Dashboard: https://coderlakshaya.github.io/trading-agent/")

@@ -1,0 +1,40 @@
+name: Weekly automated research
+
+# 03:30 UTC Saturday = 09:00 IST. Runs the next 15 pre-registered tests (docs/rounds/auto-research.md).
+on:
+  schedule:
+    - cron: "30 3 * * 6"
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "How many queued tests to run"
+        default: "15"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes          # never at the same time as the daily update
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Set the commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Run the next tests, promote passes, report and push
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '15' }}"

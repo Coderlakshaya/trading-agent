@@ -18,6 +18,7 @@ import review  # noqa: E402
 
 ROOT = paper.ROOT
 OUT = ROOT / "dashboard" / "index.html"
+STATUS = {}          # sid -> (status, reasons, paused) from the last build; daily_job uses it to auto-pause RED
 
 # id -> (name, currency, capital, benchmark label, backtest expectation, backtest max drawdown used for the health check)
 STRATS = {
@@ -113,9 +114,36 @@ def build(data=None) -> Path:
                       "wins": sum(1 for c in closed if c.get("ret", 0) > 0),
                       "since": led[sid].get("start", led["start"]), "paused": bool(led[sid].get("paused")),
                       "watch": sid == "P1", "series": ser})
+    for sid, b in led.get("AUTO", {}).items():
+        if not b.get("equity"):
+            continue
+        cap = paper.CAPITAL_INR if b["cls"] == "india" else paper.CAPITAL
+        c = data[b["symbol"]].Close if b["symbol"] in data else None
+        ser = []
+        for d, v in b["equity"]:
+            bv = b["bench_units"] * float(c[c.index <= pd.Timestamp(d)].iloc[-1]) if c is not None else cap
+            ser.append({"d": d, "s": round(v / cap * 100, 3), "b": round(bv / cap * 100, 3)})
+        peak, dd = 0.0, 0.0
+        for p_ in ser:
+            peak = max(peak, p_["s"])
+            dd = min(dd, p_["s"] / peak - 1)
+        ref = b["bt_dd"]
+        status = "RED" if dd < 1.25 * ref else "GREEN"
+        why = [f"drawdown {dd:.1%}, backtest worst {ref:.0%}" + ("; beyond 1.25x the backtest" if status == "RED" else "")]
+        closed = b.get("closed", [])
+        cards.append({"id": sid, "name": f"{b['template']} · {b['label']}", "cur": "₹" if b["cls"] == "india" else "$",
+                      "value": b["value"], "ret": ser[-1]["s"] / 100 - 1, "bret": ser[-1]["b"] / 100 - 1,
+                      "blabel": "Buy & hold", "expect": f"Automated research pass ({b['template']}); backtest MaxDD {ref:.0%}",
+                      "status": status, "why": why, "position": b["label"] if b["pos"] else "Cash",
+                      "trades": len(closed), "wins": sum(1 for x in closed if x["ret"] > 0), "since": b["start"],
+                      "paused": bool(b.get("paused")), "watch": False, "auto": True, "series": ser})
+    STATUS.clear()
+    for cd in cards:
+        STATUS[cd["id"]] = (cd["status"], cd["why"], cd["paused"])
     trades = []
-    for sid in STRATS:
-        for c in led.get(sid, {}).get("closed", []) if sid in led else []:
+    for sid in list(STRATS) + list(led.get("AUTO", {})):
+        book = led.get(sid) or led.get("AUTO", {}).get(sid) or {}
+        for c in book.get("closed", []):
             trades.append({"id": sid, "asset": c.get("asset", sid), "entry": c.get("entry_date", c.get("entry", "")),
                            "exit": c.get("exit_date", c.get("exit", "")), "ret": c.get("ret", 0.0), "pnl": c.get("pnl", 0.0),
                            "review": c.get("review", "")})
@@ -252,7 +280,7 @@ function chart(el, ser) {
 
 $("#cards").innerHTML = D.cards.map((c, n) => `
  <article class="card">
-  <div class="top"><div><div class="id">${esc(c.id)}${c.watch ? " · WATCH LIST" : ""}${c.paused ? " · PAUSED" : ""}</div><div class="nm">${esc(c.name)}</div></div>${badge(c.status)}</div>
+  <div class="top"><div><div class="id">${esc(c.id)}${c.watch ? " · WATCH LIST" : ""}${c.auto ? " · AUTOMATED" : ""}${c.paused ? " · PAUSED" : ""}</div><div class="nm">${esc(c.name)}</div></div>${badge(c.status)}</div>
   <div><div class="big">${money(c.cur, c.value)}</div>
    <div class="cmp"><span>Strategy <b>${pct(c.ret, 2)}</b></span><span>${esc(c.blabel)} <b>${pct(c.bret, 2)}</b></span></div></div>
   <div class="chart" id="ch${n}"></div>

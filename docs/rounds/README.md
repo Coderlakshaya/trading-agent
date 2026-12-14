@@ -15,3 +15,4 @@ Each file holds the pre-registered rules, written before the run, followed by th
 | 8 | [round-8.md](round-8.md) | P1 India Permanent Portfolio | — (watch list) |
 
 The code for each round is in `backtest/` (`backtest.py`, `momentum.py`, `round2.py` … `round8.py`), and the saved outputs are in `backtest/results/`.
+| auto | [auto-research.md](auto-research.md) | 190 pre-registered tests (5 templates × 39 markets), 15 every Saturday on GitHub Actions; passes go to paper trading automatically | see the registry |

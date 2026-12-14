@@ -10,7 +10,7 @@ permissions:
   contents: write           # to push the updated ledger and dashboard
 
 concurrency:
-  group: daily-update
+  group: repo-writes          # never at the same time as the weekly research
   cancel-in-progress: false
 
 jobs:

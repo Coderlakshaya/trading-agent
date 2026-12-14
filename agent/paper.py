@@ -41,7 +41,9 @@ REVIEW = True             # switched off while building the backtest reference
 def download(start="2004-01-01") -> dict:
     import yfinance as yf
     out = {}
-    for s in ASSETS5 + ["^IRX", "BTC-USD", "INR=X", "^NSEI", "GLD", "TLT", "GOLDBEES.NS", "LTGILTBEES.NS"]:
+    led = load() or {}
+    extra = sorted({a["symbol"] for a in led.get("AUTO", {}).values()})
+    for s in dict.fromkeys(ASSETS5 + ["^IRX", "BTC-USD", "INR=X", "^NSEI", "GLD", "TLT", "GOLDBEES.NS", "LTGILTBEES.NS"] + extra):
         df = yf.download(s, start=start, auto_adjust=True, progress=False, multi_level_index=False)
         out[s] = df[["Open", "High", "Low", "Close"]].dropna()
     return out
@@ -217,6 +219,7 @@ def update(data=None, start: str | None = None) -> list:
     update_g2(led, data, events, start)
     update_d2(led, data, events, start)
     update_p1(led, data, events, start)
+    update_auto(led, data, events)
     save(led)
     return events
 
@@ -423,12 +426,81 @@ def update_p1(led, data, events, start=None):
         prev = t
 
 
+# ---------- AUTO: strategies promoted by the automated research (docs/rounds/auto-research.md) ----
+AUTO_COST = {"india": 0.0010, "crypto": 0.0015}
+
+
+def add_auto(sid, template, symbol, label, asset_class, bt_dd):
+    """Called by backtest/auto_research.py for a PASS. It starts trading at the next daily update."""
+    led = load()
+    if not led:
+        return
+    auto = led.setdefault("AUTO", {})
+    if sid not in auto:
+        auto[sid] = {"template": template, "symbol": symbol, "label": label, "cls": asset_class, "bt_dd": bt_dd,
+                     "start": None, "last": None, "paused": False, "pos": 0.0, "value": None, "equity": [],
+                     "closed": [], "lot": None, "bench_units": None}
+        save(led)
+
+
+def update_auto(led, data, events):
+    import signals
+    for sid, b in led.get("AUTO", {}).items():
+        sym = b["symbol"]
+        if sym not in data or data[sym].empty:
+            continue
+        c = data[sym].Close.dropna()
+        cap = CAPITAL_INR if b["cls"] == "india" else CAPITAL
+        cost = AUTO_COST.get(b["cls"], COST)
+        per = 365 if b["cls"] == "crypto" else 252
+        if b["cls"] == "india":
+            rf = pd.Series(0.055 / per, index=c.index)
+        else:
+            rf = (data["^IRX"].Close / 100 / per).clip(lower=0).reindex(c.index).ffill().bfill()
+        sig = signals.TEMPLATES[b["template"]][0](c)
+        if b["start"] is None:                       # start at the latest close; first position from the next day
+            t0 = c.index[-1]
+            b.update(start=str(t0.date()), last=str(t0.date()), value=cap, bench_units=cap / float(c.iloc[-1]),
+                     equity=[[str(t0.date()), cap]])
+            want = float(sig.iloc[-1]) if sig.iloc[-1] == sig.iloc[-1] else 0.0
+            if want and not b["paused"]:
+                b["pos"], b["value"] = 1.0, cap * (1 - cost)
+                b["lot"] = {"entry_date": str(t0.date()), "entry_value": cap}
+            events.append(f"[PAPER {sid}] Started (automated research pass): {b['template']} on {b['label']}, "
+                          f"{'holding' if b['pos'] else 'in cash'} from {t0.date()}.")
+            continue
+        prev = pd.Timestamp(b["last"])
+        for t in c.index[c.index > prev]:
+            r = float(c[t] / c[c.index < t].iloc[-1] - 1)
+            b["value"] *= 1 + (r if b["pos"] else float(rf[t]))
+            want = float(sig[t]) if sig[t] == sig[t] else b["pos"]
+            if b["paused"] and not b["pos"]:
+                want = 0.0                            # paused: exits only
+            if want != b["pos"]:
+                b["value"] *= 1 - cost
+                if want:
+                    b["lot"] = {"entry_date": str(t.date()), "entry_value": b["value"]}
+                    events.append(f"[PAPER {sid}] {t.date()}: BUY {b['label']} at the close ({b['template']} signal).")
+                else:
+                    lot = b["lot"] or {"entry_date": b["start"], "entry_value": cap}
+                    ret = b["value"] / lot["entry_value"] - 1
+                    b["closed"].append({"strategy": sid, "asset": sym, "entry_date": lot["entry_date"],
+                                        "exit_date": str(t.date()), "ret": round(ret, 5),
+                                        "pnl": round(b["value"] - lot["entry_value"], 2), "review": ""})
+                    b["lot"] = None
+                    events.append(f"[PAPER {sid}] {t.date()}: SELL {b['label']} at the close, trade {ret:+.2%}.")
+                b["pos"] = want
+            b["equity"].append([str(t.date()), round(b["value"], 2)])
+            b["last"] = str(t.date())
+
+
 def set_paused(name: str, paused: bool) -> str:
     led = load()
     name = name.upper()
-    if not led or name not in led:
-        return f"Unknown strategy '{name}'. Use U1, U4, C1, G2, D2 or P1."
-    led[name]["paused"] = paused
+    book = (led or {}).get(name) or (led or {}).get("AUTO", {}).get(name)
+    if not led or not isinstance(book, dict):
+        return f"Unknown strategy '{name}'. Use U1, U4, C1, G2, D2, P1 or an automated id like A012."
+    book["paused"] = paused
     save(led)
     return (f"{name} PAUSED: it will still exit open positions but take no new trades. /resume {name} to undo."
             if paused else f"{name} resumed: it will take new signals again.")
@@ -487,6 +559,14 @@ def status(data) -> str:
         b64 = d["bench_6040"]["SPY"] * float(data["SPY"].Close.iloc[-1]) + d["bench_6040"]["TLT"] * float(data["TLT"].Close.iloc[-1])
         lines.append(f"D2 {NAMES['D2']}{' [PAUSED]' if d.get('paused') else ''} (since {d['start']}): ${eq:,.0f} ({eq / CAPITAL - 1:+.1%}) | "
                      f"rebalances {len(d['rebalances'])} | 60/40 benchmark ${b64:,.0f} ({b64 / CAPITAL - 1:+.1%})")
+    for sid, b in led.get("AUTO", {}).items():
+        if b.get("value") is None:
+            lines.append(f"{sid} {b['template']} on {b['label']} (automated pass): starts at the next update")
+            continue
+        cur, cap = ("Rs ", CAPITAL_INR) if b["cls"] == "india" else ("$", CAPITAL)
+        lines.append(f"{sid} {b['template']} on {b['label']} (auto{', PAUSED' if b.get('paused') else ''}, since {b['start']}): "
+                     f"{cur}{b['value']:,.0f} ({b['value'] / cap - 1:+.1%}) | {'holding' if b['pos'] else 'cash'} | "
+                     f"booked {len(b['closed'])} trades")
     if "P1" in led:
         d = led["P1"]
         eq = d["equity"][-1][1]

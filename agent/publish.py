@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISH = ["journal/paper_ledger.json", "journal/backtest_reference.json", "dashboard/index.html",
            "knowledge/12_paper_trading_lessons.md"]
+RESEARCH = PUBLISH + ["research/registry.csv", "research/RESEARCH_LOG.md", "research/auto_queue.csv", "backtest/results/auto"]
 SECRET = re.compile(r"[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}"
                     r"|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/Users/[^/\s]+")
 
@@ -36,19 +37,19 @@ def _secret_values():
     return vals
 
 
-def publish() -> str:
+def publish(paths=None) -> str:
     if os.environ.get("AUTO_PUBLISH", "1") == "0":
         return "auto-publish off (AUTO_PUBLISH=0)"
     if not (ROOT / ".git").exists():
         return "auto-publish skipped: not a git repository"
-    files = [f for f in PUBLISH if (ROOT / f).exists()]
+    files = [f for f in (paths or PUBLISH) if (ROOT / f).exists()]
     _git("add", "--", *files)
     diff = _git("diff", "--cached", "--", *files).stdout
     if diff.strip():
         if SECRET.search(diff) or any(v in diff for v in _secret_values()):
             _git("reset", "-q", "--", *files)
             return "auto-publish BLOCKED: the changes look like they contain a secret or a local path; nothing was pushed"
-        _git("commit", "-q", "-m", f"Daily update: paper ledger and dashboard ({date.today()})", "--", *files)
+        _git("commit", "-q", "-m", ("Automated research" if paths else "Daily update: paper ledger and dashboard") + f" ({date.today()})", "--", *files)
     _git("fetch", "-q", "origin", "main", check=False)
     ahead = _git("rev-list", "--count", "origin/main..HEAD", check=False).stdout.strip()
     if ahead in ("", "0"):

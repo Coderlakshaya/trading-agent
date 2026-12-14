@@ -87,3 +87,7 @@ Skipped tests are listed in the queue with the reason. They don't enter the regi
 - **Telegram:** a weekly summary of what was tested, what passed, and the bar.
 - **Every day:** a paper strategy whose drawdown goes beyond 1.25× its backtest max drawdown (RED) is **paused automatically**. It still exits positions but takes no new entries, and you get a Telegram message. Only you can resume it.
 - **When it ends:** after about 13 weeks the queue is empty and the job reports that. A new queue needs a new pre-registration document.
+
+## Disclosure
+
+Before the first official run, the runner was code-tested with `--dry-run` on the first three queue entries (A001–A003). That run saves nothing. No rule, template, market or criterion was changed afterwards. The official results for A001–A003 come from the first scheduled or manual run, like every other test.
