@@ -59,7 +59,27 @@ Leave this terminal open. The assistant:
 
 The computer must be awake for messages to arrive. If it was off, missed days are caught up automatically the next time the assistant runs.
 
-## 5. (Optional) Your own mutual-fund portfolio
+## 5. (Recommended) Run the daily update in the cloud
+
+The daily update can run on **GitHub Actions** for free, so it continues when your computer is off. Every day at 18:30 IST, `.github/workflows/daily.yml`:
+- updates paper trading;
+- sends Telegram messages;
+- rebuilds the dashboard and pushes it.
+
+1. Push the project to your own GitHub repository.
+2. Add two **repository secrets**. GitHub encrypts them, and they never appear in code or logs.
+   - **Option A, on github.com:** go to **Settings → Secrets and variables → Actions → New repository secret**, and add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+   - **Option B, in a terminal in the project folder,** which reads the values straight from your `.env`:
+     ```bash
+     grep '^TELEGRAM_BOT_TOKEN=' .env | cut -d= -f2- | gh secret set TELEGRAM_BOT_TOKEN
+     ```
+     ```bash
+     grep '^TELEGRAM_CHAT_ID=' .env | cut -d= -f2- | gh secret set TELEGRAM_CHAT_ID
+     ```
+3. Test it from the **Actions** tab: **Daily paper-trading update → Run workflow**.
+4. In `.env`, set `DAILY_IN_CLOUD=1` and restart `./run.sh`. Your computer then only answers Telegram commands. It fetches the latest ledger from GitHub first, and it pushes `/pause` and `/resume` so the cloud job sees them. Telegram commands still need `./run.sh` running somewhere.
+
+## 6. (Optional) Your own mutual-fund portfolio
 
 The assistant can also track a long-term index-fund portfolio: SIP split, rebalancing, and calm-down alerts during falls.
 
@@ -72,7 +92,7 @@ cp portfolio.example.json portfolio.json                    # example funds only
 
 `portfolio.json` is personal. Keep it out of public repositories.
 
-## 6. (Optional) Start your own paper-trading record
+## 7. (Optional) Start your own paper-trading record
 
 The repository includes the author's paper ledger, which started on 2026-12-11. To start fresh from today:
 

@@ -14,6 +14,7 @@ The project tests trading ideas the way a scientist would. Rules are written dow
 
 - **27 pre-registered strategy tests** across Indian stocks, US ETFs, crypto, gold, bonds and machine learning. Every result is kept, including the 21 failures.
 - **Paper trading of six strategies**, with every trade booked and reviewed against its backtest, plus a health report (GREEN / AMBER / RED).
+- **Runs in the cloud** on GitHub Actions, so the daily update doesn't need your computer.
 - **Telegram assistant** that sends a daily update at 18:30 IST and a weekly report, and answers commands such as `/paper`, `/trades` and `/report`.
 - **Honest statistics:**
   - a 2022+ hold-out period;
@@ -71,6 +72,7 @@ trading-agent/
 ├── journal/          Paper-trading ledger and assistant state (created and updated automatically)
 ├── dashboard/        index.html, the self-contained dashboard (rebuilt daily)
 ├── tradingview/      Pine scripts and a trade-comparison tool
+├── .github/          GitHub Actions: the daily update runs in the cloud at 18:30 IST
 ├── setup.sh          One-time setup
 ├── run.sh            Starts the assistant (Telegram + daily check)
 └── check_setup.sh    Checks keys, Telegram and data access without printing secrets
