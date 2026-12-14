@@ -1,0 +1,107 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+B001,1,FASTBACK,^CNXAUTO,Nifty Auto,india,queued,,2026-12-15
+B002,2,VOLFILT,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-15
+B003,3,FASTBACK,SLV,Silver (SLV),commodity,queued,,2026-12-15
+B004,4,FASTBACK,BTC-USD,Bitcoin,crypto,queued,,2026-12-15
+B005,5,SAFE200,EWA,Australia (EWA),intl,queued,,2026-12-15
+B006,6,FASTBACK,HYG,US high yield (HYG),bond,queued,,2026-12-15
+B007,7,SAFE200,EFA,Developed ex-US (EFA),intl,queued,,2026-12-15
+B008,8,FASTBACK,FXI,China large caps (FXI),intl,queued,,2026-12-15
+B009,9,FASTBACK,EWA,Australia (EWA),intl,queued,,2026-12-15
+B010,10,FASTBACK,^CNXREALTY,Nifty Realty,india,queued,,2026-12-15
+B011,11,FASTBACK,DBC,Commodities (DBC),commodity,queued,,2026-12-15
+B012,12,FASTBACK,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-15
+B013,13,SAFE200,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-15
+B014,14,FASTBACK,LQD,US corporate bonds (LQD),bond,queued,,2026-12-15
+B015,15,SAFE200,GLD,Gold (GLD),commodity,queued,,2026-12-15
+B016,16,VOLFILT,EWY,South Korea (EWY),intl,queued,,2026-12-15
+B017,17,SAFE200,INDA,India MSCI (INDA),intl,queued,,2026-12-15
+B018,18,FASTBACK,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-15
+B019,19,FASTBACK,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-15
+B020,20,VOLFILT,^CNXENERGY,Nifty Energy,india,queued,,2026-12-15
+B021,21,VOLFILT,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-15
+B022,22,SAFE200,EWW,Mexico (EWW),intl,queued,,2026-12-15
+B023,23,FASTBACK,EWJ,Japan (EWJ),intl,queued,,2026-12-15
+B024,24,VOLFILT,SPY,S&P 500 (SPY),us,queued,,2026-12-15
+B025,25,SAFE200,VNQ,US real estate (VNQ),reit,queued,,2026-12-15
+B026,26,ROT_COUNTRY,-,Top-3 country rotation (13 country ETFs),intl,queued,,2026-12-15
+B027,27,FASTBACK,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-15
+B028,28,VOLFILT,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-15
+B029,29,VOLFILT,DIA,Dow 30 (DIA),us,queued,,2026-12-15
+B030,30,FASTBACK,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-15
+B031,31,VOLFILT,^NSEI,Nifty 50,india,queued,,2026-12-15
+B032,32,SAFE200,BTC-USD,Bitcoin,crypto,queued,,2026-12-15
+B033,33,FASTBACK,EWG,Germany (EWG),intl,queued,,2026-12-15
+B034,34,FASTBACK,DIA,Dow 30 (DIA),us,queued,,2026-12-15
+B035,35,VOLFILT,^NSEBANK,Nifty Bank,india,queued,,2026-12-15
+B036,36,FASTBACK,^CNXMETAL,Nifty Metal,india,queued,,2026-12-15
+B037,37,VOLFILT,IWM,Russell 2000 (IWM),us,queued,,2026-12-15
+B038,38,LOWVOL_N100,-,Low-volatility 20 of the Nifty 100 (point-in-time),india,queued,,2026-12-15
+B039,39,VOLFILT,EWA,Australia (EWA),intl,queued,,2026-12-15
+B040,40,VOLFILT,DBA,Agriculture (DBA),commodity,queued,,2026-12-15
+B041,41,FASTBACK,GLD,Gold (GLD),commodity,queued,,2026-12-15
+B042,42,FASTBACK,EWH,Hong Kong (EWH),intl,queued,,2026-12-15
+B043,43,SAFE200,USO,Oil (USO),commodity,queued,,2026-12-15
+B044,44,SAFE200,EWT,Taiwan (EWT),intl,queued,,2026-12-15
+B045,45,FASTBACK,SPY,S&P 500 (SPY),us,queued,,2026-12-15
+B046,46,SAFE200,DBC,Commodities (DBC),commodity,queued,,2026-12-15
+B047,47,FASTBACK,EWT,Taiwan (EWT),intl,queued,,2026-12-15
+B048,48,VOLFILT,EFA,Developed ex-US (EFA),intl,queued,,2026-12-15
+B049,49,VOLFILT,VNQ,US real estate (VNQ),reit,queued,,2026-12-15
+B050,50,FASTBACK,^NSEI,Nifty 50,india,queued,,2026-12-15
+B051,51,VOLFILT,INDA,India MSCI (INDA),intl,queued,,2026-12-15
+B052,52,FASTBACK,EWW,Mexico (EWW),intl,queued,,2026-12-15
+B053,53,VOLFILT,EEM,Emerging markets (EEM),intl,queued,,2026-12-15
+B054,54,SAFE200,EWY,South Korea (EWY),intl,queued,,2026-12-15
+B055,55,SAFE200,FXI,China large caps (FXI),intl,queued,,2026-12-15
+B056,56,VOLFILT,^CNXREALTY,Nifty Realty,india,queued,,2026-12-15
+B057,57,FASTBACK,DBA,Agriculture (DBA),commodity,queued,,2026-12-15
+B058,58,VOLFILT,EWW,Mexico (EWW),intl,queued,,2026-12-15
+B059,59,VOLFILT,EWJ,Japan (EWJ),intl,queued,,2026-12-15
+B060,60,VOLFILT,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-15
+B061,61,VOLFILT,EWH,Hong Kong (EWH),intl,queued,,2026-12-15
+B062,62,VOLFILT,USO,Oil (USO),commodity,queued,,2026-12-15
+B063,63,FASTBACK,USO,Oil (USO),commodity,queued,,2026-12-15
+B064,64,VOLFILT,EWG,Germany (EWG),intl,queued,,2026-12-15
+B065,65,VOLFILT,^CNXMETAL,Nifty Metal,india,queued,,2026-12-15
+B066,66,VOLFILT,EWC,Canada (EWC),intl,queued,,2026-12-15
+B067,67,FASTBACK,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-15
+B068,68,FASTBACK,EWU,UK (EWU),intl,queued,,2026-12-15
+B069,69,ROT_INDIA_SECTOR,-,Top-3 Indian sector rotation (8 Nifty sectors),india,queued,,2026-12-15
+B070,70,SAFE200,EWC,Canada (EWC),intl,queued,,2026-12-15
+B071,71,FASTBACK,EWZ,Brazil (EWZ),intl,queued,,2026-12-15
+B072,72,FASTBACK,^NSEBANK,Nifty Bank,india,queued,,2026-12-15
+B073,73,FASTBACK,INDA,India MSCI (INDA),intl,queued,,2026-12-15
+B074,74,VOLFILT,GLD,Gold (GLD),commodity,queued,,2026-12-15
+B075,75,SAFE200,EWH,Hong Kong (EWH),intl,queued,,2026-12-15
+B076,76,SAFE200,EWG,Germany (EWG),intl,queued,,2026-12-15
+B077,77,VOLFILT,^CNXIT,Nifty IT,india,queued,,2026-12-15
+B078,78,VOLFILT,SLV,Silver (SLV),commodity,queued,,2026-12-15
+B079,79,FASTBACK,^CNXENERGY,Nifty Energy,india,queued,,2026-12-15
+B080,80,FASTBACK,EWC,Canada (EWC),intl,queued,,2026-12-15
+B081,81,SAFE200,EWU,UK (EWU),intl,queued,,2026-12-15
+B082,82,VOLFILT,DBC,Commodities (DBC),commodity,queued,,2026-12-15
+B083,83,VOLFILT,EWU,UK (EWU),intl,queued,,2026-12-15
+B084,84,VOLFILT,BTC-USD,Bitcoin,crypto,queued,,2026-12-15
+B085,85,FASTBACK,EFA,Developed ex-US (EFA),intl,queued,,2026-12-15
+B086,86,SAFE200,EWJ,Japan (EWJ),intl,queued,,2026-12-15
+B087,87,SAFE200,DIA,Dow 30 (DIA),us,queued,,2026-12-15
+B088,88,VOLFILT,EWZ,Brazil (EWZ),intl,queued,,2026-12-15
+B089,89,SAFE200,SPY,S&P 500 (SPY),us,queued,,2026-12-15
+B090,90,SAFE200,EWZ,Brazil (EWZ),intl,queued,,2026-12-15
+B091,91,VOLFILT,LQD,US corporate bonds (LQD),bond,queued,,2026-12-15
+B092,92,VOLFILT,HYG,US high yield (HYG),bond,queued,,2026-12-15
+B093,93,VOLFILT,^CNXAUTO,Nifty Auto,india,queued,,2026-12-15
+B094,94,FASTBACK,VNQ,US real estate (VNQ),reit,queued,,2026-12-15
+B095,95,FASTBACK,EEM,Emerging markets (EEM),intl,queued,,2026-12-15
+B096,96,SAFE200,SLV,Silver (SLV),commodity,queued,,2026-12-15
+B097,97,SAFE200,DBA,Agriculture (DBA),commodity,queued,,2026-12-15
+B098,98,VOLFILT,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-15
+B099,99,SAFE200,IWM,Russell 2000 (IWM),us,queued,,2026-12-15
+B100,100,FASTBACK,EWY,South Korea (EWY),intl,queued,,2026-12-15
+B101,101,FASTBACK,IWM,Russell 2000 (IWM),us,queued,,2026-12-15
+B102,102,SAFE200,EEM,Emerging markets (EEM),intl,queued,,2026-12-15
+B103,103,VOLFILT,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-15
+B104,104,VOLFILT,FXI,China large caps (FXI),intl,queued,,2026-12-15
+B105,105,FASTBACK,^CNXIT,Nifty IT,india,queued,,2026-12-15
+B106,106,VOLFILT,EWT,Taiwan (EWT),intl,queued,,2026-12-15

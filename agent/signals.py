@@ -47,10 +47,31 @@ def rsi2_dip(c):
     return pd.Series(out, index=c.index)
 
 
+def volfilt(c):
+    """Queue 2. Hold while close > SMA200 AND 20-day volatility is below its 80th percentile of the previous 252 days."""
+    vol = c.pct_change().rolling(20).std()
+    cap = vol.shift(1).rolling(252).quantile(0.8)
+    ok = c.rolling(200).count().eq(200) & cap.notna()
+    return ((c > c.rolling(200).mean()) & (vol < cap)).astype(float).where(ok)
+
+
+def fastback(c):
+    """Queue 2. Hold while close > min(SMA50, SMA200): stays in like TREND200, but re-enters as soon as the price
+    is back above its 50-day average instead of waiting for the 200-day."""
+    s200, s50 = c.rolling(200).mean(), c.rolling(50).mean()
+    return (c > np.minimum(s50, s200)).astype(float).where(c.rolling(200).count() == 200)
+
+
 TEMPLATES = {
     "TREND200": (trend200, "trend", "Hold while the close is above its 200-day SMA, else cash"),
     "TREND50": (trend50, "trend", "Hold while the close is above its 50-day SMA, else cash"),
     "GOLDEN": (golden, "trend", "Hold while the 50-day SMA is above the 200-day SMA, else cash"),
     "TSMOM": (tsmom, "momentum", "Hold while the close is above its level 252 trading days ago, else cash"),
     "RSI2": (rsi2_dip, "mean reversion", "Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5"),
+    # ---- queue 2 (docs/rounds/auto-research-2.md) ----
+    "VOLFILT": (volfilt, "trend + volatility", "Hold while close > SMA200 and 20-day volatility is below its 80th "
+                                                "percentile of the past year, else cash"),
+    "FASTBACK": (fastback, "trend", "Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash"),
+    "SAFE200": (trend200, "trend + safe haven", "Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash"),
 }
+ALT = {"SAFE200": "IEF"}          # what a template holds when out of the market (default: cash)
