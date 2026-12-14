@@ -49,6 +49,9 @@ def run(dry_run=False) -> int:
         review.write_lessons()
         msgs.append(review.report_text(data))
     print("dashboard:", dashboard.build(data).relative_to(paper.ROOT))
+    if not msgs and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":   # manual run: confirm it works
+        msgs.append(f"Cloud check OK ({now:%Y-%m-%d %H:%M} IST): paper trading updated, no new fills or signals. "
+                    "Dashboard: https://coderlakshaya.github.io/trading-agent/")
     if dry_run:
         print(f"dry run: {len(msgs)} message(s) and the push skipped")
         return 0
