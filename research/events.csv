@@ -1,0 +1,30 @@
+start,end,event,tags
+1997-07-01,1998-01-31,Asian financial crisis,em asia hongkong korea
+1998-08-01,1998-10-15,Russia default and LTCM collapse,global em
+2000-03-10,2002-10-09,Dot-com crash,global us us-tech
+2001-09-11,2001-09-21,September 11 attacks,us global
+2007-10-09,2009-03-09,Global financial crisis,global credit reit
+2008-09-15,2008-11-30,Lehman Brothers collapse,global credit
+2010-04-23,2010-07-02,Euro debt crisis (Greece) and US flash crash,europe global
+2011-07-01,2011-10-04,US credit downgrade and euro debt crisis,global europe
+2013-05-22,2013-09-05,Taper tantrum (Fed hints at slower bond buying),em india bond gold
+2014-06-20,2016-02-11,Oil price collapse,oil commodity em
+2015-06-12,2016-02-11,China stock crash and yuan devaluation,china em global
+2016-06-23,2016-07-08,Brexit vote,uk europe
+2016-11-08,2016-12-31,India demonetisation,india
+2018-01-26,2018-02-09,US volatility shock (Volmageddon),us
+2017-12-17,2018-12-15,Crypto winter after the 2017 bubble,crypto
+2018-09-01,2018-10-31,IL&FS default (India credit scare),india
+2018-10-03,2018-12-24,Fed tightening and US-China trade war sell-off,global us china
+2020-02-20,2020-04-30,COVID-19 crash,global oil commodity reit credit crypto
+2020-04-20,2020-04-21,US oil futures turn negative,oil
+2021-02-17,2022-10-31,China tech crackdown,china hongkong
+2022-01-03,2022-10-13,Fed rate hikes and inflation shock,global bond us-tech reit
+2022-02-24,2022-06-30,Russia invades Ukraine; commodity spike,europe commodity oil
+2022-05-07,2022-06-30,Terra/Luna crypto collapse,crypto
+2022-11-06,2022-11-21,FTX collapse,crypto
+2023-01-24,2023-02-28,Adani-Hindenburg report,india
+2023-03-08,2023-03-31,US regional bank failures (SVB),us credit
+2024-06-04,2024-06-05,India election result shock,india
+2024-08-01,2024-08-07,Yen carry-trade unwind,japan global
+2025-04-02,2025-04-30,US tariff shock,global us china

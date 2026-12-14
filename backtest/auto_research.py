@@ -231,8 +231,14 @@ def main():
         return
     import daily_job
     import publish
+    msgs = [summary]
     try:
-        daily_job.send_all([summary])
+        import why_report
+        msgs.append(why_report.build())
+    except Exception as e:                       # the report is descriptive; never block the research run
+        print("why report failed:", e)
+    try:
+        daily_job.send_all(msgs)
     except Exception as e:
         print("Telegram failed:", e)
     print(publish.publish(publish.RESEARCH))

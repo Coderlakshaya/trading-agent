@@ -91,3 +91,14 @@ Skipped tests are listed in the queue with the reason. They don't enter the regi
 ## Disclosure
 
 Before the first official run, the runner was code-tested with `--dry-run` on the first three queue entries (A001–A003). That run saves nothing. No rule, template, market or criterion was changed afterwards. The official results for A001–A003 come from the first scheduled or manual run, like every other test.
+
+## Why report (added 2026-12-14, after the first batch; descriptive only)
+
+After each Saturday batch, `backtest/why_report.py` writes `research/WHY_REPORT.md` and sends a short Telegram summary. It covers:
+- pass rates and median timing t by template and asset class;
+- which criteria tests failed on;
+- each strategy's worst drawdown: whether it was a crash, a whipsaw, high volatility or a slow grind, and whether the strategy lost more or less than just holding;
+- its worst 12 months against buy-and-hold: whether it missed a rally in cash, got whipsawed, or was partly in cash;
+- the major events from the fixed list in `research/events.csv` during which it lost more than 5%.
+
+The report changes no verdict, rule, template or queue entry. Events that overlap a loss are hypotheses about the cause, not proof. An idea the report suggests can only be tested as a new, separately pre-registered queue.
