@@ -1,25 +1,25 @@
-# Research log (auto-generated 2026-12-14 from registry.csv and mistakes.csv; edit those, not this file)
+# Research log (auto-generated 2026-12-15 from registry.csv and mistakes.csv; edit those, not this file)
 
 ## Scoreboard
 
-- **Tests run:** 56 pre-registered tests in 9 rounds
-- **Passed:** 6 (11%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash)
+- **Tests run:** 61 pre-registered tests in 9 rounds
+- **Passed:** 6 (10%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash)
 - **Watch list (post-hoc or near miss, NOT passes):** A Low-volatility 30, U6 Turn-of-month (India), C3 Ethereum 50-day trend, D1 Risk parity SPY/TLT/GLD
-- **Bar for the next test:** with 56 tests done, a new single test should clear t > 3.33 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
+- **Bar for the next test:** with 61 tests done, a new single test should clear t > 3.35 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
   Testing more ideas is fine, but the bar must rise. Otherwise luck starts producing "winners".
 
 ## What worked and what didn't, by idea family
 
 | Family | Pass | Fail |
 |---|---|---|
-| trend | 3 | 25 |
+| trend | 3 | 27 |
 | allocation | 2 | 2 |
-| mean reversion | 1 | 3 |
+| mean reversion | 1 | 5 |
 | calendar | 0 | 2 |
 | low-vol | 0 | 1 |
 | low-vol+timing | 0 | 1 |
 | machine learning | 0 | 3 |
-| momentum | 0 | 10 |
+| momentum | 0 | 11 |
 | risk management | 0 | 1 |
 | timing | 0 | 1 |
 | trend/breakout | 0 | 1 |
@@ -84,6 +84,11 @@
 | A028 | auto | 2026-12-14 | TREND200 on Nifty Pharma | Nifty Pharma | t 0.72; xSharpe 0.49 vs 0.49; hold-out 0.57 vs 0.75; DD -35% vs -53%; CAGR 12.0% vs 13.7% | FAIL | rejected |  |
 | A029 | auto | 2026-12-14 | TREND200 on China large caps (FXI) | China large caps (FXI) | t -0.04; xSharpe 0.19 vs 0.24; hold-out -0.02 vs -0.01; DD -62% vs -73%; CAGR 3.5% vs 4.3% | FAIL | rejected |  |
 | A030 | auto | 2026-12-14 | TREND50 on Dow 30 (DIA) | Dow 30 (DIA) | t -1.01; xSharpe 0.21 vs 0.41; hold-out 0.02 vs 0.31; DD -33% vs -52%; CAGR 3.9% vs 8.4% | FAIL | rejected |  |
+| A031 | auto | 2026-12-15 | TSMOM on Bitcoin | Bitcoin | t 2.27; xSharpe 1.16 vs 0.99; hold-out 0.57 vs 0.17; DD -70% vs -83%; CAGR 67.5% vs 57.4% | FAIL | rejected |  |
+| A032 | auto | 2026-12-15 | RSI2 on Russell 2000 (IWM) | Russell 2000 (IWM) | t 1.52; xSharpe 0.32 vs 0.38; hold-out 0.25 vs 0.12; DD -19% vs -59%; CAGR 4.0% vs 8.3% | FAIL | rejected |  |
+| A033 | auto | 2026-12-15 | TREND50 on Silver (SLV) | Silver (SLV) | t 1.01; xSharpe 0.32 vs 0.30; hold-out 0.32 vs 0.41; DD -54% vs -76%; CAGR 6.7% vs 6.3% | FAIL | rejected |  |
+| A034 | auto | 2026-12-15 | RSI2 on Australia (EWA) | Australia (EWA) | t 1.55; xSharpe 0.29 vs 0.31; hold-out 0.19 vs 0.12; DD -21% vs -67%; CAGR 4.4% vs 7.1% | FAIL | rejected |  |
+| A035 | auto | 2026-12-15 | TREND200 on Germany (EWG) | Germany (EWG) | t 0.26; xSharpe 0.29 vs 0.27; hold-out 0.30 vs 0.20; DD -50% vs -68%; CAGR 5.7% vs 5.9% | FAIL | rejected |  |
 
 ## Rules of each test
 
@@ -143,6 +148,11 @@
 - **A028 TREND200 on Nifty Pharma:** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A029 TREND200 on China large caps (FXI):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A030 TREND50 on Dow 30 (DIA):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A031 TSMOM on Bitcoin:** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A032 RSI2 on Russell 2000 (IWM):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A033 TREND50 on Silver (SLV):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A034 RSI2 on Australia (EWA):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A035 TREND200 on Germany (EWG):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 
 ## Mistakes we made and the rule each one created
 

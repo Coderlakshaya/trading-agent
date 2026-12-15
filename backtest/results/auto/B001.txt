@@ -1,0 +1,13 @@
+B001: FASTBACK on Nifty Auto (^CNXAUTO), 2012-05-08 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 78%; switches/yr 9.3
+                  CAGR   MaxDD  xSharpe
+strategy         12.7%  -27.2%     0.48
+buy & hold       14.5%  -62.4%     0.48
+strat 2022+      15.0%  -22.1%     0.61
+B&H 2022+        22.3%  -28.2%     0.85
+timing t 0.22 > 3.78 -> FAIL
+excess Sharpe 0.48 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.61 > B&H 0.85 -> FAIL
+MaxDD -27.2% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+B004: FASTBACK on Bitcoin (BTC-USD), 2015-04-05 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.15%/switch
+in market 72%; switches/yr 12.1
+                  CAGR   MaxDD  xSharpe
+strategy         62.4%  -79.4%     1.12
+buy & hold       55.6%  -83.4%     0.97
+strat 2022+      15.6%  -50.0%     0.47
+B&H 2022+        -0.6%  -66.9%     0.17
+timing t 2.00 > 3.78 -> FAIL
+excess Sharpe 1.12 > B&H 0.97 -> PASS
+hold-out excess Sharpe 0.47 > B&H 0.17 -> PASS
+MaxDD -79.4% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

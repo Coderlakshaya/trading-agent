@@ -1,0 +1,19 @@
+A033: TREND50 on Silver (SLV) (SLV), 2006-07-11 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 49%; switches/yr 17.3
+                  CAGR   MaxDD  xSharpe
+strategy          6.7%  -54.1%     0.32
+buy & hold        6.3%  -76.3%     0.30
+strat 2022+       9.4%  -54.1%     0.32
+B&H 2022+        12.7%  -65.1%     0.41
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +9.9% / +12.2%
+  2010-2014: +6.9% / -1.9%
+  2015-2019: -2.8% / +2.1%
+  2020-2024: +9.3% / +9.6%
+  2025-2029: +20.2% / +22.0%
+timing t 1.01 > 3.68 -> FAIL
+excess Sharpe 0.32 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.32 > B&H 0.41 -> FAIL
+MaxDD -54.1% at least 30% smaller than B&H -76.3% -> FAIL
+VERDICT: FAIL

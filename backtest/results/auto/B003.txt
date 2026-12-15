@@ -1,0 +1,13 @@
+B003: FASTBACK on Silver (SLV) (SLV), 2007-02-14 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 65%; switches/yr 11.8
+                  CAGR   MaxDD  xSharpe
+strategy          9.9%  -49.4%     0.43
+buy & hold        5.4%  -76.3%     0.28
+strat 2022+      13.2%  -47.0%     0.42
+B&H 2022+        12.7%  -65.1%     0.41
+timing t 1.77 > 3.78 -> FAIL
+excess Sharpe 0.43 > B&H 0.28 -> PASS
+hold-out excess Sharpe 0.42 > B&H 0.41 -> PASS
+MaxDD -49.4% at least 30% smaller than B&H -76.3% -> PASS
+VERDICT: FAIL

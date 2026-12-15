@@ -1,0 +1,17 @@
+A031: TSMOM on Bitcoin (BTC-USD), 2015-05-28 -> 2026-12-15
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.15%/side; cash T-bills
+in market 71%; switches/yr 3.8
+                  CAGR   MaxDD  xSharpe
+strategy         67.5%  -70.4%     1.16
+buy & hold       57.4%  -83.4%     0.99
+strat 2022+      20.2%  -47.8%     0.57
+B&H 2022+        -0.6%  -66.9%     0.17
+regime table (CAGR strategy / buy & hold), reported only:
+  2015-2019: +104.0% / +109.9%
+  2020-2024: +83.8% / +66.9%
+  2025-2029: -16.7% / -31.2%
+timing t 2.27 > 3.68 -> FAIL
+excess Sharpe 1.16 > B&H 0.99 -> PASS
+hold-out excess Sharpe 0.57 > B&H 0.17 -> PASS
+MaxDD -70.4% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

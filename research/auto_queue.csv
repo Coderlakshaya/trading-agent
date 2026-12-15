@@ -30,11 +30,11 @@ A027,27,GOLDEN,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-14
 A028,28,TREND200,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
 A029,29,TREND200,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
 A030,30,TREND50,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-14
-A031,31,TSMOM,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
-A032,32,RSI2,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
-A033,33,TREND50,SLV,Silver (SLV),commodity,queued,,2026-12-14
-A034,34,RSI2,EWA,Australia (EWA),intl,queued,,2026-12-14
-A035,35,TREND200,EWG,Germany (EWG),intl,queued,,2026-12-14
+A031,31,TSMOM,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-14
+A032,32,RSI2,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-14
+A033,33,TREND50,SLV,Silver (SLV),commodity,done,FAIL,2026-12-14
+A034,34,RSI2,EWA,Australia (EWA),intl,done,FAIL,2026-12-14
+A035,35,TREND200,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
 A036,36,GOLDEN,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
 A037,37,TREND50,FXI,China large caps (FXI),intl,queued,,2026-12-14
 A038,38,TREND50,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14

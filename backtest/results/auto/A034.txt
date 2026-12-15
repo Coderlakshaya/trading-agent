@@ -1,0 +1,21 @@
+A034: RSI2 on Australia (EWA) (EWA), 1996-12-31 -> 2026-12-15
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/side; cash T-bills
+in market 11%; switches/yr 13.9
+                  CAGR   MaxDD  xSharpe
+strategy          4.4%  -20.9%     0.29
+buy & hold        7.1%  -67.0%     0.31
+strat 2022+       5.0%   -7.1%     0.19
+B&H 2022+         4.5%  -24.9%     0.12
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +9.3% / +3.2%
+  2000-2004: +6.0% / +12.3%
+  2005-2009: +5.9% / +11.4%
+  2010-2014: -2.1% / +4.2%
+  2015-2019: +2.9% / +5.3%
+  2020-2024: +3.9% / +5.1%
+  2025-2029: +11.1% / +7.2%
+timing t 1.55 > 3.68 -> FAIL
+excess Sharpe 0.29 > B&H 0.31 -> FAIL
+hold-out excess Sharpe 0.19 > B&H 0.12 -> PASS
+MaxDD -20.9% at least 30% smaller than B&H -67.0% -> PASS
+VERDICT: FAIL

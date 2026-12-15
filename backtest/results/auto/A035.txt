@@ -1,0 +1,21 @@
+A035: TREND200 on Germany (EWG) (EWG), 1996-12-31 -> 2026-12-15
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 66%; switches/yr 7.5
+                  CAGR   MaxDD  xSharpe
+strategy          5.7%  -49.8%     0.29
+buy & hold        5.9%  -67.6%     0.27
+strat 2022+       7.5%  -23.9%     0.30
+B&H 2022+         6.1%  -40.0%     0.20
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +1.4% / +25.1%
+  2000-2004: +5.2% / -3.9%
+  2005-2009: +13.4% / +6.2%
+  2010-2014: +6.1% / +6.3%
+  2015-2019: -0.8% / +3.8%
+  2020-2024: +8.7% / +4.3%
+  2025-2029: +3.5% / +13.3%
+timing t 0.26 > 3.68 -> FAIL
+excess Sharpe 0.29 > B&H 0.27 -> PASS
+hold-out excess Sharpe 0.30 > B&H 0.20 -> PASS
+MaxDD -49.8% at least 30% smaller than B&H -67.6% -> FAIL
+VERDICT: FAIL
