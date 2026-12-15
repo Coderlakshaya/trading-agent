@@ -240,7 +240,7 @@ a{color:var(--series-1)}
 <div style="height:14px"></div>
 <div class="filters" id="filters"></div>
 <div id="tests" class="scroll"></div>
-<footer>Rules for every test are written before the run, each test runs once, and 2022+ is a hold-out. Source: <a href="https://github.com/Coderlakshaya/trading-agent">github.com/Coderlakshaya/trading-agent</a>. Why strategies pass or fail: <a href="https://github.com/Coderlakshaya/trading-agent/blob/main/research/WHY_REPORT.md">weekly why report</a>.</footer>
+<footer>Rules for every test are written before the run, each test runs once, and 2022+ is a hold-out. Source: <a href="https://github.com/Coderlakshaya/trading-agent">github.com/Coderlakshaya/trading-agent</a>. Why strategies pass or fail: <a href="https://github.com/Coderlakshaya/trading-agent/blob/main/research/WHY_REPORT.md">daily why report</a>.</footer>
 </div></div>
 <script>
 const D = /*DATA*/null;
