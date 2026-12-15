@@ -39,23 +39,56 @@ PIT = HERE / "pit" / "broad_intervals_NIFTY100.csv"
 MODEL = os.environ.get("JOURNAL_MODEL", "claude-opus-5-5")
 
 WATCH = [  # symbol, name, group, kind ("pct" price, "pts" level change)
+    # India
     ("^NSEI", "Nifty 50", "India", "pct"), ("^BSESN", "Sensex", "India", "pct"), ("^NSEBANK", "Nifty Bank", "India", "pct"),
+    ("^NSMIDCP", "Nifty Next 50", "India", "pct"), ("^CRSLDX", "Nifty 500", "India", "pct"),
     ("^NSEMDCP50", "Nifty Midcap 50", "India", "pct"), ("^INDIAVIX", "India VIX", "India", "pts"),
-    ("^CNXIT", "Nifty IT", "India sectors", "pct"), ("^CNXPHARMA", "Nifty Pharma", "India sectors", "pct"),
-    ("^CNXAUTO", "Nifty Auto", "India sectors", "pct"), ("^CNXFMCG", "Nifty FMCG", "India sectors", "pct"),
-    ("^CNXMETAL", "Nifty Metal", "India sectors", "pct"), ("^CNXENERGY", "Nifty Energy", "India sectors", "pct"),
-    ("^CNXREALTY", "Nifty Realty", "India sectors", "pct"),
+    ("^CNXIT", "IT", "India sectors", "pct"), ("^CNXPHARMA", "Pharma", "India sectors", "pct"),
+    ("^CNXAUTO", "Auto", "India sectors", "pct"), ("^CNXFMCG", "FMCG", "India sectors", "pct"),
+    ("^CNXMETAL", "Metal", "India sectors", "pct"), ("^CNXENERGY", "Energy", "India sectors", "pct"),
+    ("^CNXREALTY", "Realty", "India sectors", "pct"), ("^CNXPSUBANK", "PSU Bank", "India sectors", "pct"),
+    ("NIFTY_FIN_SERVICE.NS", "Financial services", "India sectors", "pct"), ("^CNXINFRA", "Infrastructure", "India sectors", "pct"),
+    ("^CNXMEDIA", "Media", "India sectors", "pct"), ("^CNXPSE", "PSU companies", "India sectors", "pct"),
+    ("^CNXCONSUM", "Consumption", "India sectors", "pct"), ("^CNXMNC", "MNC", "India sectors", "pct"),
+    # United States
     ("^GSPC", "S&P 500", "US", "pct"), ("^IXIC", "Nasdaq", "US", "pct"), ("^DJI", "Dow Jones", "US", "pct"),
-    ("^RUT", "Russell 2000", "US", "pct"), ("^VIX", "VIX", "US", "pts"), ("^TNX", "US 10y yield", "US", "pts"),
+    ("^RUT", "Russell 2000 (small caps)", "US", "pct"), ("RSP", "S&P 500 equal weight", "US", "pct"), ("^VIX", "VIX", "US", "pts"),
     ("XLK", "Tech", "US sectors", "pct"), ("XLF", "Financials", "US sectors", "pct"), ("XLE", "Energy", "US sectors", "pct"),
     ("XLV", "Health care", "US sectors", "pct"), ("XLY", "Consumer discretionary", "US sectors", "pct"),
     ("XLP", "Consumer staples", "US sectors", "pct"), ("XLI", "Industrials", "US sectors", "pct"),
     ("XLB", "Materials", "US sectors", "pct"), ("XLU", "Utilities", "US sectors", "pct"),
     ("XLRE", "Real estate", "US sectors", "pct"), ("XLC", "Communication", "US sectors", "pct"),
-    ("INR=X", "USD/INR", "Global", "pct"), ("GC=F", "Gold", "Global", "pct"), ("CL=F", "Crude oil (WTI)", "Global", "pct"),
-    ("BTC-USD", "Bitcoin", "Global", "pct"), ("^N225", "Japan Nikkei", "Global", "pct"),
-    ("^HSI", "Hong Kong Hang Seng", "Global", "pct"), ("^FTSE", "UK FTSE 100", "Global", "pct"),
+    # Rest of the world
+    ("^STOXX50E", "Euro Stoxx 50", "Europe", "pct"), ("^GDAXI", "Germany DAX", "Europe", "pct"),
+    ("^FCHI", "France CAC 40", "Europe", "pct"), ("^FTSE", "UK FTSE 100", "Europe", "pct"), ("^SSMI", "Switzerland SMI", "Europe", "pct"),
+    ("^N225", "Japan Nikkei 225", "Asia-Pacific", "pct"), ("000001.SS", "China Shanghai", "Asia-Pacific", "pct"),
+    ("^HSI", "Hong Kong Hang Seng", "Asia-Pacific", "pct"), ("^KS11", "South Korea Kospi", "Asia-Pacific", "pct"),
+    ("^TWII", "Taiwan", "Asia-Pacific", "pct"), ("^AXJO", "Australia ASX 200", "Asia-Pacific", "pct"),
+    ("^STI", "Singapore", "Asia-Pacific", "pct"), ("^JKSE", "Indonesia", "Asia-Pacific", "pct"),
+    ("^GSPTSE", "Canada TSX", "Americas", "pct"), ("^BVSP", "Brazil Bovespa", "Americas", "pct"), ("^MXX", "Mexico IPC", "Americas", "pct"),
+    ("^TA125.TA", "Israel TA-125", "Middle East", "pct"), ("EEM", "Emerging markets (EEM)", "Global funds", "pct"),
+    ("EFA", "Developed ex-US (EFA)", "Global funds", "pct"),
+    # Bonds and rates (yields in percentage points)
+    ("^IRX", "US 3-month yield", "Bonds", "pts"), ("^FVX", "US 5-year yield", "Bonds", "pts"), ("^TNX", "US 10-year yield", "Bonds", "pts"),
+    ("^TYX", "US 30-year yield", "Bonds", "pts"), ("TLT", "Long Treasuries (TLT)", "Bonds", "pct"),
+    ("HYG", "High-yield bonds (HYG)", "Bonds", "pct"), ("^MOVE", "Bond volatility (MOVE)", "Bonds", "pts"),
+    # Currencies
+    ("DX-Y.NYB", "US dollar index", "Currencies", "pct"), ("INR=X", "USD/INR", "Currencies", "pct"),
+    ("EURUSD=X", "EUR/USD", "Currencies", "pct"), ("JPY=X", "USD/JPY", "Currencies", "pct"),
+    ("CNY=X", "USD/CNY", "Currencies", "pct"), ("GBPUSD=X", "GBP/USD", "Currencies", "pct"),
+    # Commodities
+    ("GC=F", "Gold", "Commodities", "pct"), ("SI=F", "Silver", "Commodities", "pct"), ("HG=F", "Copper", "Commodities", "pct"),
+    ("CL=F", "Crude oil WTI", "Commodities", "pct"), ("BZ=F", "Crude oil Brent", "Commodities", "pct"),
+    ("NG=F", "Natural gas", "Commodities", "pct"), ("ZW=F", "Wheat", "Commodities", "pct"), ("ZC=F", "Corn", "Commodities", "pct"),
+    # Crypto
+    ("BTC-USD", "Bitcoin", "Crypto", "pct"), ("ETH-USD", "Ethereum", "Crypto", "pct"), ("SOL-USD", "Solana", "Crypto", "pct"),
 ]
+GROUPS = ["India", "India sectors", "US", "US sectors", "Europe", "Asia-Pacific", "Americas", "Middle East", "Global funds",
+          "Bonds", "Currencies", "Commodities", "Crypto"]
+REGION_INDEX = {"India": ["^NSEI", "^CRSLDX"], "US": ["^GSPC", "^IXIC", "^RUT"], "Europe": ["^STOXX50E", "^FTSE"],
+                "Asia": ["^N225", "000001.SS", "^HSI", "^KS11", "^TWII", "^AXJO"], "Americas": ["^GSPTSE", "^BVSP", "^MXX"]}
+TREND_WATCH = ["^NSEI", "^NSEBANK", "^CRSLDX", "^GSPC", "^IXIC", "^STOXX50E", "^N225", "000001.SS", "^BVSP", "GC=F",
+               "CL=F", "DX-Y.NYB", "BTC-USD"]
 US_NAMES = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "Nvidia", "AMZN": "Amazon", "GOOGL": "Alphabet Google",
             "META": "Meta", "TSLA": "Tesla", "AVGO": "Broadcom", "BRK-B": "Berkshire", "JPM": "JPMorgan", "LLY": "Eli Lilly",
             "V": "Visa", "UNH": "UnitedHealth", "XOM": "Exxon", "WMT": "Walmart", "MA": "Mastercard",
@@ -63,8 +96,11 @@ US_NAMES = {"AAPL": "Apple", "MSFT": "Microsoft", "NVDA": "Nvidia", "AMZN": "Ama
             "AMD": "AMD", "ORCL": "Oracle", "CRM": "Salesforce"}
 US_MEGA = list(US_NAMES)
 STOP = {"the", "of", "and", "ltd", "ltd.", "limited", "india", "(india)", "company", "corporation", "industries", "&"}
-NEWS_QUERIES = [("India market", "Sensex Nifty", "IN"), ("US market", "Wall Street stocks S&P 500", "US"),
-                ("India IPOs", "IPO listing NSE BSE", "IN"), ("US IPOs", "IPO debut Nasdaq NYSE", "US")]
+NEWS_QUERIES = [("India market", "Sensex Nifty", "IN"), ("India economy and RBI", "RBI rupee FII inflation India economy", "IN"),
+                ("India IPOs", "IPO listing NSE BSE", "IN"), ("US market", "Wall Street stocks S&P 500", "US"),
+                ("Fed and US economy", "Federal Reserve inflation jobs report Treasury yields", "US"),
+                ("US IPOs", "IPO debut Nasdaq NYSE", "US"), ("Europe and Asia", "European stocks Asian markets Nikkei", "US"),
+                ("Commodities", "oil prices gold prices OPEC", "US"), ("Crypto", "bitcoin crypto market", "US")]
 
 
 def india_members():
@@ -189,6 +225,18 @@ def us_to_india(nifty, spx):
     return corr, last_us, band
 
 
+def breadth(px, members):
+    """India market breadth from today's Nifty 100: how many rose, how many are above their 200-day average."""
+    rows = [(px[s].pct_change().iloc[-1], px[s].iloc[-1] > px[s].rolling(200).mean().iloc[-1],
+             px[s].iloc[-1] >= px[s].iloc[-252:].max(), px[s].iloc[-1] <= px[s].iloc[-252:].min())
+            for s in members if s in px and len(px[s]) > 252]
+    if not rows:
+        return None
+    n = len(rows)
+    return {"n": n, "up": sum(r[0] > 0 for r in rows) / n, "a200": sum(r[1] for r in rows) / n,
+            "hi": sum(r[2] for r in rows), "lo": sum(r[3] for r in rows)}
+
+
 def trend_status(c):
     s50, s200 = c.rolling(50).mean().iloc[-1], c.rolling(200).mean().iloc[-1]
     hi = c.iloc[-252:].max()
@@ -268,6 +316,7 @@ def build(use_ai=True):
                 f"{corr:.2f}. After a US day like the latest ({last_us:+.1%}, ±0.5%), Nifty's next session averaged "
                 f"{band.mean():+.2%} (up {(band > 0).mean():.0%} of {len(band)} times).")
 
+    br = breadth(px, members)
     unusual = [f"{names[s]} {fmt(v)}" for s, v in m.items() if abs(v["z"]) >= 2.5]
     unusual += [f"{lbl} {v['r1']:+.1%}" for lbl, s, v in in_up + in_dn + us_up + us_dn if abs(v["z"]) >= 3]
 
@@ -277,7 +326,16 @@ def build(use_ai=True):
           + ". Descriptive only: no forecasts, no advice.", ""]
     if unusual:
         md += ["**Unusual moves (beyond 2.5× their normal daily range):** " + "; ".join(unusual), ""]
-    for group in ("India", "India sectors", "US", "US sectors", "Global"):
+    world = []
+    for reg, ss in REGION_INDEX.items():
+        vals = [m[x]["r1"] for x in ss if x in m]
+        if vals:
+            world.append(f"{reg} {np.mean(vals):+.1%}")
+    below = [names[x] for x in TREND_WATCH if x in px and len(px[x]) > 200 and px[x].iloc[-1] < px[x].rolling(200).mean().iloc[-1]]
+    big = (f"**Big picture:** {len(below)} of {sum(1 for x in TREND_WATCH if x in px)} major markets are below their "
+           f"200-day average ({', '.join(below) if below else 'none'}).")
+    md[3:3] = ["", "**World today (average of main indices):** " + " | ".join(world), "", big]
+    for group in GROUPS:
         rows = [(names[s], v) for s, n, g, k in WATCH if g == group and s in m for v in [m[s]]]
         md += [f"## {group}", "", "| Market | Close date | Move | |", "|---|---|---|---|",
                *[f"| {n} | {v['date']} | {fmt(v)} |{flag(v)} |" for n, v in rows], ""]
@@ -285,8 +343,17 @@ def build(use_ai=True):
            "", "down: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in in_dn), "",
            f"**US mega caps ({us_date})** up: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in us_up), "",
            "down: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in us_dn), ""]
-    md += ["## Trend status (what our trend strategies see)", ""]
-    for s in ("^NSEI", "^NSEBANK", "^GSPC", "^IXIC", "GC=F", "BTC-USD"):
+    md += ["## Market breadth", ""]
+    if br:
+        md.append(f"- India (Nifty 100): {br['up']:.0%} of stocks rose today; {br['a200']:.0%} are above their 200-day "
+                  f"average; {br['hi']} at a 1-year high, {br['lo']} at a 1-year low.")
+    if "RSP" in m and "^GSPC" in m:
+        gap = m["RSP"]["r5"] - m["^GSPC"]["r5"]
+        md.append(f"- US: over 5 days the equal-weight S&P 500 did {m['RSP']['r5']:+.1%} vs the normal (size-weighted) "
+                  f"{m['^GSPC']['r5']:+.1%}: " + ("they moved together." if abs(gap) < 0.003 else
+                   "the average stock beat the giants." if gap > 0 else "the giants led the average stock."))
+    md += ["", "## Trend status (what our trend strategies see)", ""]
+    for s in TREND_WATCH:
         if s in px and len(px[s]) > 252:
             md.append(f"- {names[s]}: {trend_status(px[s])}")
     md += ["", "## Historical context (descriptive, not a forecast)", "", *[f"- {c}" for c in ctx]]
@@ -324,7 +391,10 @@ def build(use_ai=True):
     tg = [f"Market journal {today}",
           "India: " + ", ".join(x for x in (g("^NSEI"), g("^NSEBANK"), g("^INDIAVIX")) if x),
           "US: " + ", ".join(x for x in (g("^GSPC"), g("^IXIC"), g("^VIX")) if x),
-          "Global: " + ", ".join(x for x in (g("GC=F"), g("CL=F"), g("INR=X"), g("BTC-USD")) if x),
+          "World: " + " | ".join(world), big.replace("**", ""),
+          "Rates & FX: " + ", ".join(x for x in (g("^TNX"), g("DX-Y.NYB"), g("INR=X")) if x),
+          "Commodities & crypto: " + ", ".join(x for x in (g("GC=F"), g("BZ=F"), g("HG=F"), g("BTC-USD")) if x),
+          (f"India breadth: {br['up']:.0%} of Nifty 100 rose, {br['a200']:.0%} above 200-day" if br else ""),
           "India top: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in in_up[:3]) + " | bottom: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in in_dn[:3]),
           "US top: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in us_up[:3]) + " | bottom: " + ", ".join(f"{l} {v['r1']:+.1%}" for l, _, v in us_dn[:3])]
     if unusual:
@@ -333,6 +403,7 @@ def build(use_ai=True):
         tg += ["", why]
     elif news.get("India IPOs"):
         tg.append("IPO headlines: " + " | ".join(i["title"] for i in news["India IPOs"][:2]))
+    tg = [t for t in tg if t]
     tg.append(f"Full journal: https://github.com/Coderlakshaya/trading-agent/blob/main/journal/market/{today}.md")
     print(f"journal: {out.relative_to(ROOT)}; {added} rows added to {LOG.relative_to(ROOT)}")
     return "\n".join(tg)

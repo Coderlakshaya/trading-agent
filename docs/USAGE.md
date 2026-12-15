@@ -84,10 +84,19 @@ See [RESEARCH_METHOD.md](RESEARCH_METHOD.md) to add a new round.
 ## Daily market journal
 
 Every morning at 09:00 IST, before the research batch, `backtest/market_journal.py` writes `journal/market/<date>.md` and sends a short Telegram summary. It covers:
-- India (Nifty, Sensex, Bank Nifty, Midcap, India VIX, 7 sectors), the US (S&P 500, Nasdaq, Dow, Russell 2000, VIX, the 10-year yield, 11 sector ETFs) and global markets (gold, oil, USD/INR, Bitcoin, Nikkei, Hang Seng, FTSE);
+- about 85 markets worldwide:
+  - India: Nifty 50, Sensex, Bank, Next 50, Nifty 500, Midcap, VIX and 14 sectors;
+  - the US: S&P 500, equal-weight S&P, Nasdaq, Dow, Russell 2000, VIX and 11 sectors;
+  - Europe, Asia-Pacific, the Americas and Israel;
+  - US yields from 3 months to 30 years, bond funds and bond volatility;
+  - six currencies including the dollar index and USD/INR;
+  - eight commodities;
+  - three cryptocurrencies;
+- a world summary by region, and how many major markets are below their 200-day average;
+- breadth: the share of Nifty 100 stocks that rose and that are above their 200-day average, 1-year highs and lows, and equal-weight versus size-weighted US performance;
 - each market's 1-day and 5-day move, and whether the move was unusual (more than 2.5× its normal daily range);
 - the 5 biggest risers and fallers among today's Nifty 100 members and 24 US mega caps, with headlines that name the company;
-- market and IPO headlines (title, source and link only);
+- headlines (title, source and link only) on India, the RBI and the Indian economy, the US, the Fed and the US economy, Europe and Asia, commodities, crypto, and Indian and US IPOs;
 - trend status (above or below the 50- and 200-day averages), which is what the trend strategies react to;
 - what historically followed similar days, including how the US session relates to the next Nifty session.
 
