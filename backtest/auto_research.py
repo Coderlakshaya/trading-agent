@@ -222,7 +222,15 @@ def main():
     ap.add_argument("--init", action="store_true")
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--journal-only", action="store_true", help="write and send only the market journal")
     a = ap.parse_args()
+    if a.journal_only:
+        import daily_job
+        import market_journal
+        import publish
+        daily_job.send_all([market_journal.build()])
+        print(publish.publish(publish.RESEARCH))
+        return
     if a.init:
         init_queue()
         return
