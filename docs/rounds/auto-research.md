@@ -102,3 +102,7 @@ After each Saturday batch, `backtest/why_report.py` writes `research/WHY_REPORT.
 - the major events from the fixed list in `research/events.csv` during which it lost more than 5%.
 
 The report changes no verdict, rule, template or queue entry. Events that overlap a loss are hypotheses about the cause, not proof. An idea the report suggests can only be tested as a new, separately pre-registered queue.
+
+## Schedule change (2026-12-15)
+
+At the user's request, the research now runs **every day** instead of every Saturday: 5 queue-1 tests and 4 queue-2 tests a day (`.github/workflows/research.yml`). Only the pace changed. Every test, rule, bar and the queue order stay exactly as registered. Each day's Telegram summary includes a lesson of the day from the why report. When the queues are about a week from running out, it also asks for the next pre-registered queue, so the daily research doesn't stop.

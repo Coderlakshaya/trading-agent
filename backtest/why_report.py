@@ -245,7 +245,10 @@ def build():
                   f"({x['dd_win'][0].year}) | {x['dd_kind']} | {x['lag']:+.0%} ({x['lag_win'][1].year}) | {x['lag_kind']} |")
     OUT.write_text("\n".join(md) + "\n")
 
-    tg = [f"Why report ({len(rows)} automated tests so far):", *[f"- {o}" for o in obs[:5]]]
+    lesson = obs[date.today().toordinal() % len(obs)] if obs else ""
+    tg = [f"What we learned so far ({len(rows)} automated tests):", *[f"- {o}" for o in obs[:5]]]
+    if lesson:
+        tg.insert(0, f"Lesson of the day: {lesson}")
     for x in this_week[:15]:
         q = x["q"]
         ev_ = f" [{x['dd_events'][0]}]" if x["dd_events"] else ""

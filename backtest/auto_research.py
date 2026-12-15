@@ -28,6 +28,7 @@ REGISTRY = ROOT / "research" / "registry.csv"
 OUTDIR = HERE / "results" / "auto"
 HOLDOUT = pd.Timestamp("2022-01-01")
 PRIOR_TESTS = 27
+DAILY_Q1, DAILY_Q2 = 5, 4          # tests per day from each queue (schedule only; the rules are unchanged)
 SEED = 2026
 
 MARKETS = [  # symbol, label, class
@@ -207,7 +208,7 @@ def run_batch(n, dry_run=False):
         for q, res in passes:
             paper.add_auto(q["id"], q["template"], q["symbol"], q["label"], q["asset_class"], res["bt_dd"])
     total_auto = sum(1 for r in rows if r["status"] == "done")
-    summary = [f"Automated research, week of {date.today()}: {len(done)} tests, {len(passes)} passed, {len(skipped)} skipped.",
+    summary = [f"Daily research {date.today()}: queue 1 {len(done)} tests, {len(passes)} passed, {len(skipped)} skipped.",
                f"Bar: timing t > {t_bar():.2f}. Queue: {total_auto} done, {left} left."]
     summary += [f"PASS {q['id']} {q['template']} on {q['label']}: {res['key']} -> added to paper trading" for q, res in passes]
     best = sorted(done, key=lambda x: -(x[1]["t"] if x[1]["t"] == x[1]["t"] else -99))[:3]
@@ -226,18 +227,25 @@ def main():
         init_queue()
         return
     import os
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if a batch just ran
-        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] == "auto"]
-        if dates and (date.today() - date.fromisoformat(max(dates))).days < 2:
-            print(f"A batch already ran on {max(dates)}; this was a backup schedule. Nothing to do.")
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if today's batch ran
+        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2")]
+        if dates and max(dates) == str(date.today()):
+            print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
-    summary, _ = run_batch(a.batch or 15, dry_run=a.dry_run)
-    try:                                         # queue 2 (docs/rounds/auto-research-2.md): 12 more each week
-        import auto_research2
-        s2, _ = auto_research2.run_batch(12, dry_run=a.dry_run)
+    n1 = a.batch or DAILY_Q1
+    summary, _ = run_batch(n1, dry_run=a.dry_run)
+    import auto_research2
+    try:                                         # queue 2 (docs/rounds/auto-research-2.md)
+        s2, _ = auto_research2.run_batch(DAILY_Q2, dry_run=a.dry_run)
         summary += "\n\n" + s2
     except Exception as e:
         summary += f"\n\nQueue 2 failed: {e}"[:300]
+    left1 = sum(1 for r in read_queue() if r["status"] == "queued")
+    left2 = sum(1 for r in auto_research2.read_queue() if r["status"] == "queued")
+    days = max(math.ceil(left1 / DAILY_Q1), math.ceil(left2 / DAILY_Q2))
+    if days <= 7:                                # keep the daily research going: ask for the next queue in time
+        summary += (f"\n\nHEADS-UP: the test queues run out in about {days} day(s). Ask Claude for queue 3 "
+                    "(new pre-registered ideas) so the daily research doesn't stop.")
     if a.dry_run:
         return
     import daily_job

@@ -68,3 +68,7 @@ All three rebalance at the last close of each month, equal weight and fully inve
 ## Disclosure (added after the pre-registration commit)
 
 After the queue was committed, one test of each kind (VOLFILT, FASTBACK, SAFE200 and the three portfolios) was **smoke-tested** on real data. The script printed only "OK" or an error, never a result, and saved nothing. No rule, market or criterion changed afterwards. The smoke test showed that 14 old Nifty 100 members (for example HDFC Ltd, Mindtree and Cairn India) have no Yahoo prices. This is the known bias listed above.
+
+## Schedule change (2026-12-15)
+
+At the user's request, the research now runs **every day** instead of every Saturday: 5 queue-1 tests and 4 queue-2 tests a day (`.github/workflows/research.yml`). Only the pace changed. Every test, rule, bar and the queue order stay exactly as registered. Each day's Telegram summary includes a lesson of the day from the why report. When the queues are about a week from running out, it also asks for the next pre-registered queue, so the daily research doesn't stop.

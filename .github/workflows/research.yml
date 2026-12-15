@@ -1,15 +1,17 @@
-name: Weekly automated research
+name: Daily automated research
 
-# 03:30 UTC Saturday = 09:00 IST. Runs the next 15 pre-registered tests (docs/rounds/auto-research.md).
+# 03:30 UTC = 09:00 IST, every day. Runs the next 5 queue-1 and 4 queue-2 pre-registered tests
+# (docs/rounds/auto-research.md, auto-research-2.md). Backup times exit at once if today's batch ran.
 on:
   schedule:
-    - cron: "30 3 * * 6"
-    - cron: "30 7 * * 6"      # backup; skipped if a batch already ran in the last 2 days
+    - cron: "30 3 * * *"
+    - cron: "30 7 * * *"
+    - cron: "30 11 * * *"
   workflow_dispatch:
     inputs:
       batch:
-        description: "How many queued tests to run"
-        default: "15"
+        description: "How many queue-1 tests to run (queue 2 always runs 4)"
+        default: "5"
 
 permissions:
   contents: write
@@ -38,4 +40,4 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '15' }}"
+        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}"
