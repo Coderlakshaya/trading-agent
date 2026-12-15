@@ -1,0 +1,13 @@
+B028: VOLFILT on US 7-10y Treasuries (IEF) (IEF), 2003-08-28 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 55%; switches/yr 13.1
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -14.3%    -0.05
+buy & hold        3.4%  -23.9%     0.27
+strat 2022+      -0.6%   -9.5%    -1.01
+B&H 2022+        -1.3%  -18.8%    -0.64
+timing t -0.82 > 3.78 -> FAIL
+excess Sharpe -0.05 > B&H 0.27 -> FAIL
+hold-out excess Sharpe -1.01 > B&H -0.64 -> FAIL
+MaxDD -14.3% at least 30% smaller than B&H -23.9% -> PASS
+VERDICT: FAIL

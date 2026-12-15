@@ -1,0 +1,13 @@
+B026: Top-3 country rotation (13 country ETFs), 1997-04-01 -> 2026-12-15
+rule: Each month hold the 3 country ETFs with the best 12-1 month return, equal weight; benchmark: equal weight of all eligible members; cost 0.05%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-15): EWT, EWU, EWY
+                  CAGR   MaxDD  xSharpe
+strategy          8.8%  -69.5%     0.38
+benchmark         8.0%  -61.5%     0.36
+strat 2022+       7.1%  -30.3%     0.24
+bench 2022+       8.1%  -24.0%     0.31
+monthly excess-return t 0.82 > 3.78 -> FAIL
+excess Sharpe 0.38 > benchmark 0.36 -> PASS
+hold-out excess Sharpe 0.24 > benchmark 0.31 -> FAIL
+MaxDD -69.5% no more than 10% deeper than benchmark -61.5% -> FAIL
+VERDICT: FAIL

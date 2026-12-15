@@ -1,0 +1,13 @@
+B043: SAFE200 on Oil (USO) (USO), 2007-01-26 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 51%; switches/yr 10.1
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -68.6%     0.11
+buy & hold       -5.1%  -98.2%     0.01
+strat 2022+       2.1%  -63.6%     0.11
+B&H 2022+        18.9%  -36.2%     0.54
+timing t 0.56 > 3.78 -> FAIL
+excess Sharpe 0.11 > B&H 0.01 -> PASS
+hold-out excess Sharpe 0.11 > B&H 0.54 -> FAIL
+MaxDD -68.6% at least 30% smaller than B&H -98.2% -> PASS
+VERDICT: FAIL

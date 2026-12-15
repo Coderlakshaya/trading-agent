@@ -1,0 +1,13 @@
+B041: FASTBACK on Gold (GLD) (GLD), 2005-09-06 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 75%; switches/yr 10.3
+                  CAGR   MaxDD  xSharpe
+strategy          8.7%  -48.6%     0.49
+buy & hold       10.1%  -45.6%     0.52
+strat 2022+      17.3%  -20.5%     0.78
+B&H 2022+        14.9%  -34.9%     0.61
+timing t 0.74 > 3.78 -> FAIL
+excess Sharpe 0.49 > B&H 0.52 -> FAIL
+hold-out excess Sharpe 0.78 > B&H 0.61 -> PASS
+MaxDD -48.6% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

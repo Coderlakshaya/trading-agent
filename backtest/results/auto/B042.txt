@@ -1,0 +1,13 @@
+B042: FASTBACK on Hong Kong (EWH) (EWH), 1996-12-31 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 71%; switches/yr 11.2
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -45.6%     0.15
+buy & hold        4.2%  -66.4%     0.21
+strat 2022+       0.8%  -30.3%    -0.13
+B&H 2022+         1.9%  -36.3%     0.00
+timing t -0.27 > 3.78 -> FAIL
+excess Sharpe 0.15 > B&H 0.21 -> FAIL
+hold-out excess Sharpe -0.13 > B&H 0.00 -> FAIL
+MaxDD -45.6% at least 30% smaller than B&H -66.4% -> PASS
+VERDICT: FAIL

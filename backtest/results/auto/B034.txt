@@ -1,0 +1,13 @@
+B034: FASTBACK on Dow 30 (DIA) (DIA), 1998-11-03 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 83%; switches/yr 10.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -46.9%     0.27
+buy & hold        8.5%  -51.9%     0.42
+strat 2022+       3.9%  -18.1%     0.05
+B&H 2022+         7.6%  -20.8%     0.30
+timing t -1.20 > 3.78 -> FAIL
+excess Sharpe 0.27 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.05 > B&H 0.30 -> FAIL
+MaxDD -46.9% at least 30% smaller than B&H -51.9% -> FAIL
+VERDICT: FAIL

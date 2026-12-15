@@ -1,0 +1,22 @@
+A063: GOLDEN on S&P 500 (SPY) (SPY), 1993-11-12 -> 2026-12-15
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 77%; switches/yr 0.9
+                  CAGR   MaxDD  xSharpe
+strategy         10.0%  -33.7%     0.58
+buy & hold       10.5%  -55.2%     0.49
+strat 2022+       7.7%  -18.8%     0.32
+B&H 2022+         9.3%  -24.5%     0.37
+regime table (CAGR strategy / buy & hold), reported only:
+  1990-1994: -2.6% / +1.4%
+  1995-1999: +24.0% / +28.4%
+  2000-2004: +5.7% / -2.4%
+  2005-2009: +9.3% / +0.4%
+  2010-2014: +10.4% / +15.4%
+  2015-2019: +6.5% / +11.6%
+  2020-2024: +11.5% / +14.5%
+  2025-2029: +1.8% / +10.1%
+timing t 0.60 > 3.68 -> FAIL
+excess Sharpe 0.58 > B&H 0.49 -> PASS
+hold-out excess Sharpe 0.32 > B&H 0.37 -> FAIL
+MaxDD -33.7% at least 30% smaller than B&H -55.2% -> PASS
+VERDICT: FAIL

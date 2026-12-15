@@ -1,0 +1,13 @@
+B044: SAFE200 on Taiwan (EWT) (EWT), 2002-07-31 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 71%; switches/yr 8.2
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -31.2%     0.38
+buy & hold        9.4%  -62.9%     0.40
+strat 2022+      10.5%  -31.2%     0.38
+B&H 2022+         9.1%  -39.4%     0.31
+timing t -0.10 > 3.78 -> FAIL
+excess Sharpe 0.38 > B&H 0.40 -> FAIL
+hold-out excess Sharpe 0.38 > B&H 0.31 -> PASS
+MaxDD -31.2% at least 30% smaller than B&H -62.9% -> PASS
+VERDICT: FAIL

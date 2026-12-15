@@ -1,0 +1,13 @@
+B039: VOLFILT on Australia (EWA) (EWA), 1997-04-16 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 60%; switches/yr 9.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.7%  -43.1%     0.17
+buy & hold        7.3%  -67.0%     0.32
+strat 2022+      -2.7%  -22.1%    -0.47
+B&H 2022+         4.5%  -24.9%     0.12
+timing t -0.77 > 3.78 -> FAIL
+excess Sharpe 0.17 > B&H 0.32 -> FAIL
+hold-out excess Sharpe -0.47 > B&H 0.12 -> FAIL
+MaxDD -43.1% at least 30% smaller than B&H -67.0% -> PASS
+VERDICT: FAIL

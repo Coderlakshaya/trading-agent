@@ -1,0 +1,13 @@
+B036: FASTBACK on Nifty Metal (^CNXMETAL), 2012-05-08 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 70%; switches/yr 7.9
+                  CAGR   MaxDD  xSharpe
+strategy         19.6%  -42.3%     0.70
+buy & hold       10.3%  -64.3%     0.30
+strat 2022+      15.3%  -18.3%     0.51
+B&H 2022+        16.7%  -33.7%     0.52
+timing t 2.70 > 3.78 -> FAIL
+excess Sharpe 0.70 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.51 > B&H 0.52 -> FAIL
+MaxDD -42.3% at least 30% smaller than B&H -64.3% -> PASS
+VERDICT: FAIL

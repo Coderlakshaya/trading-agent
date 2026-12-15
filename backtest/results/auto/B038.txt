@@ -1,0 +1,13 @@
+B038: Low-volatility 20 of the Nifty 100 (point-in-time), 2015-02-02 -> 2026-12-15
+rule: Each month hold the 20 Nifty 100 members (as of that date) with the lowest 1-year daily volatility, equal weight; benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 17; latest holdings (2026-12-15): APOLLOHOSP, ASIANPAINT, BHARTIARTL, BRITANNIA, CIPLA, COALINDIA, GRASIM, HDFCBANK, HINDUNILVR, ICICIBANK, ITC, KOTAKBANK, NESTLEIND, NTPC, ONGC, POWERGRID, SBILIFE, SUNPHARMA, TATAPOWER, TORNTPHARM
+                  CAGR   MaxDD  xSharpe
+strategy         13.4%  -26.3%     0.62
+benchmark        12.4%  -40.6%     0.46
+strat 2022+      10.8%  -18.3%     0.46
+bench 2022+      13.3%  -21.6%     0.54
+monthly excess-return t 0.07 > 3.78 -> FAIL
+excess Sharpe 0.62 > benchmark 0.46 -> PASS
+hold-out excess Sharpe 0.46 > benchmark 0.54 -> FAIL
+MaxDD -26.3% no more than 10% deeper than benchmark -40.6% -> PASS
+VERDICT: FAIL

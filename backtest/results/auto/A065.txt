@@ -1,0 +1,21 @@
+A065: TREND50 on Mexico (EWW) (EWW), 1996-05-29 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 60%; switches/yr 19.4
+                  CAGR   MaxDD  xSharpe
+strategy          4.3%  -48.7%     0.20
+buy & hold        8.2%  -64.9%     0.34
+strat 2022+       1.6%  -25.9%    -0.07
+B&H 2022+         9.6%  -31.2%     0.34
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +12.0% / +14.5%
+  2000-2004: +4.7% / +9.9%
+  2005-2009: +21.0% / +16.0%
+  2010-2014: -2.9% / +5.4%
+  2015-2019: -5.7% / -3.3%
+  2020-2024: +1.0% / +3.5%
+  2025-2029: +5.1% / +24.8%
+timing t -0.46 > 3.68 -> FAIL
+excess Sharpe 0.20 > B&H 0.34 -> FAIL
+hold-out excess Sharpe -0.07 > B&H 0.34 -> FAIL
+MaxDD -48.7% at least 30% smaller than B&H -64.9% -> FAIL
+VERDICT: FAIL

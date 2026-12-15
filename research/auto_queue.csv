@@ -61,11 +61,11 @@ A057,57,RSI2,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-14
 A058,58,TREND200,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
 A059,59,TREND200,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-14
 A060,60,TSMOM,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
-A061,61,GOLDEN,EWJ,Japan (EWJ),intl,queued,,2026-12-14
-A062,62,TSMOM,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
-A063,63,GOLDEN,SPY,S&P 500 (SPY),us,queued,,2026-12-14
-A064,64,TREND50,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
-A065,65,TREND50,EWW,Mexico (EWW),intl,queued,,2026-12-14
+A061,61,GOLDEN,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-14
+A062,62,TSMOM,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
+A063,63,GOLDEN,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-14
+A064,64,TREND50,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-14
+A065,65,TREND50,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
 A066,66,RSI2,^CNXIT,Nifty IT,india,queued,,2026-12-14
 A067,67,GOLDEN,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
 A068,68,TREND50,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14

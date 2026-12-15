@@ -1,0 +1,13 @@
+B033: FASTBACK on Germany (EWG) (EWG), 1996-12-31 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 75%; switches/yr 9.9
+                  CAGR   MaxDD  xSharpe
+strategy          7.7%  -46.0%     0.38
+buy & hold        5.9%  -67.6%     0.27
+strat 2022+       7.4%  -20.3%     0.28
+B&H 2022+         6.1%  -40.0%     0.20
+timing t 0.91 > 3.78 -> FAIL
+excess Sharpe 0.38 > B&H 0.27 -> PASS
+hold-out excess Sharpe 0.28 > B&H 0.20 -> PASS
+MaxDD -46.0% at least 30% smaller than B&H -67.6% -> PASS
+VERDICT: FAIL

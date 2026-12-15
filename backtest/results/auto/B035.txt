@@ -1,0 +1,13 @@
+B035: VOLFILT on Nifty Bank (^NSEBANK), 2008-10-23 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 62%; switches/yr 11.2
+                  CAGR   MaxDD  xSharpe
+strategy         12.4%  -21.0%     0.47
+buy & hold       15.4%  -47.9%     0.48
+strat 2022+       2.5%  -14.9%    -0.20
+B&H 2022+        13.0%  -18.3%     0.48
+timing t 0.35 > 3.78 -> FAIL
+excess Sharpe 0.47 > B&H 0.48 -> FAIL
+hold-out excess Sharpe -0.20 > B&H 0.48 -> FAIL
+MaxDD -21.0% at least 30% smaller than B&H -47.9% -> PASS
+VERDICT: FAIL

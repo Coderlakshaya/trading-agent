@@ -1,0 +1,13 @@
+B032: SAFE200 on Bitcoin (BTC-USD), 2015-04-06 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.30%/switch
+in market 61%; switches/yr 8.4
+                  CAGR   MaxDD  xSharpe
+strategy         53.1%  -72.2%     1.00
+buy & hold       58.5%  -79.9%     0.98
+strat 2022+      10.7%  -37.2%     0.35
+B&H 2022+       -10.9%  -68.1%     0.02
+timing t 1.36 > 3.78 -> FAIL
+excess Sharpe 1.00 > B&H 0.98 -> PASS
+hold-out excess Sharpe 0.35 > B&H 0.02 -> PASS
+MaxDD -72.2% at least 30% smaller than B&H -79.9% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,18 @@
+A062: TSMOM on Nifty Pharma (^CNXPHARMA), 2012-02-08 -> 2026-12-15
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 65%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy         15.3%  -22.7%     0.69
+buy & hold       13.6%  -53.5%     0.48
+strat 2022+      18.0%  -16.7%     0.91
+B&H 2022+        17.5%  -18.1%     0.78
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +33.0% / +33.1%
+  2015-2019: +0.7% / -6.1%
+  2020-2024: +21.5% / +24.3%
+  2025-2029: +15.1% / +15.8%
+timing t 1.79 > 3.68 -> FAIL
+excess Sharpe 0.69 > B&H 0.48 -> PASS
+hold-out excess Sharpe 0.91 > B&H 0.78 -> PASS
+MaxDD -22.7% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

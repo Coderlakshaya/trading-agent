@@ -1,0 +1,13 @@
+B040: VOLFILT on Agriculture (DBA) (DBA), 2008-02-06 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 34%; switches/yr 11.6
+                  CAGR   MaxDD  xSharpe
+strategy          1.6%  -38.9%     0.06
+buy & hold       -1.1%  -68.0%    -0.08
+strat 2022+       6.9%  -16.1%     0.32
+B&H 2022+         8.4%  -15.9%     0.36
+timing t 0.99 > 3.78 -> FAIL
+excess Sharpe 0.06 > B&H -0.08 -> PASS
+hold-out excess Sharpe 0.32 > B&H 0.36 -> FAIL
+MaxDD -38.9% at least 30% smaller than B&H -68.0% -> PASS
+VERDICT: FAIL

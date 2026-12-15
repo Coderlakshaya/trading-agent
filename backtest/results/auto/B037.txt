@@ -1,0 +1,13 @@
+B037: VOLFILT on Russell 2000 (IWM) (IWM), 2001-06-27 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 62%; switches/yr 10.7
+                  CAGR   MaxDD  xSharpe
+strategy          3.1%  -30.2%     0.17
+buy & hold        8.2%  -58.6%     0.38
+strat 2022+      -0.7%  -19.5%    -0.27
+B&H 2022+         4.3%  -27.5%     0.12
+timing t -1.05 > 3.78 -> FAIL
+excess Sharpe 0.17 > B&H 0.38 -> FAIL
+hold-out excess Sharpe -0.27 > B&H 0.12 -> FAIL
+MaxDD -30.2% at least 30% smaller than B&H -58.6% -> PASS
+VERDICT: FAIL

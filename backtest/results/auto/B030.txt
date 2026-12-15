@@ -1,0 +1,13 @@
+B030: FASTBACK on Nifty FMCG (^CNXFMCG), 2011-11-23 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 79%; switches/yr 12.3
+                  CAGR   MaxDD  xSharpe
+strategy          5.8%  -32.0%     0.08
+buy & hold       11.3%  -35.6%     0.40
+strat 2022+       3.9%  -31.5%    -0.09
+B&H 2022+         5.5%  -35.6%     0.06
+timing t -1.41 > 3.78 -> FAIL
+excess Sharpe 0.08 > B&H 0.40 -> FAIL
+hold-out excess Sharpe -0.09 > B&H 0.06 -> FAIL
+MaxDD -32.0% at least 30% smaller than B&H -35.6% -> FAIL
+VERDICT: FAIL
