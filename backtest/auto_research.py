@@ -223,6 +223,8 @@ def main():
     ap.add_argument("--batch", type=int, default=0)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--journal-only", action="store_true", help="write and send only the market journal")
+    ap.add_argument("--batch2", type=int, default=0, help="queue-2 tests to run (default: the daily number)")
+    ap.add_argument("--no-journal", action="store_true", help="skip the market journal (extra manual batches)")
     a = ap.parse_args()
     if a.journal_only:
         import daily_job
@@ -241,7 +243,7 @@ def main():
             print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
     journal_msg = None
-    if not a.dry_run:                            # daily market journal first (India + US + global, news, IPOs)
+    if not a.dry_run and not a.no_journal:       # daily market journal first (India + US + global, news, IPOs)
         try:
             import market_journal
             journal_msg = market_journal.build()
@@ -251,7 +253,7 @@ def main():
     summary, _ = run_batch(n1, dry_run=a.dry_run)
     import auto_research2
     try:                                         # queue 2 (docs/rounds/auto-research-2.md)
-        s2, _ = auto_research2.run_batch(DAILY_Q2, dry_run=a.dry_run)
+        s2, _ = auto_research2.run_batch(a.batch2 or DAILY_Q2, dry_run=a.dry_run)
         summary += "\n\n" + s2
     except Exception as e:
         summary += f"\n\nQueue 2 failed: {e}"[:300]

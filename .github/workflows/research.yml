@@ -12,6 +12,13 @@ on:
       batch:
         description: "How many queue-1 tests to run (queue 2 always runs 4)"
         default: "5"
+      batch2:
+        description: "How many queue-2 tests to run"
+        default: "4"
+      extra:
+        description: "Extra batch: skip the market journal"
+        type: boolean
+        default: false
       journal_only:
         description: "Only write and send the market journal (no tests)"
         type: boolean
@@ -45,4 +52,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: the journal's "why it moved" section
-        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}" ${{ github.event.inputs.journal_only == 'true' && '--journal-only' || '' }}
+        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}" ${{ github.event.inputs.journal_only == 'true' && '--journal-only' || '' }} --batch2 "${{ github.event.inputs.batch2 || '4' }}" ${{ github.event.inputs.extra == 'true' && '--no-journal' || '' }}
