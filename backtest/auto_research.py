@@ -232,6 +232,13 @@ def main():
         if dates and max(dates) == str(date.today()):
             print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
+    journal_msg = None
+    if not a.dry_run:                            # daily market journal first (India + US + global, news, IPOs)
+        try:
+            import market_journal
+            journal_msg = market_journal.build()
+        except Exception as e:                   # descriptive; never block the research run
+            print("market journal failed:", e)
     n1 = a.batch or DAILY_Q1
     summary, _ = run_batch(n1, dry_run=a.dry_run)
     import auto_research2
@@ -250,7 +257,7 @@ def main():
         return
     import daily_job
     import publish
-    msgs = [summary]
+    msgs = ([journal_msg] if journal_msg else []) + [summary]
     try:
         import why_report
         msgs.append(why_report.build())

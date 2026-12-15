@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLISH = ["journal/paper_ledger.json", "journal/backtest_reference.json", "dashboard/index.html",
            "knowledge/12_paper_trading_lessons.md"]
 RESEARCH = PUBLISH + ["research/registry.csv", "research/RESEARCH_LOG.md", "research/auto_queue.csv", "research/auto_queue2.csv", "research/WHY_REPORT.md",
+                      "journal/market", "research/market_log.csv",
                       "backtest/results/auto"]
 SECRET = re.compile(r"[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}"
                     r"|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/Users/[^/\s]+")

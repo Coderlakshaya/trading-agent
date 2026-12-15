@@ -80,3 +80,19 @@ See [RESEARCH_METHOD.md](RESEARCH_METHOD.md) to add a new round.
 ```bash
 .venv/bin/uvicorn agent.server:app --port 8000
 ```
+
+## Daily market journal
+
+Every morning at 09:00 IST, before the research batch, `backtest/market_journal.py` writes `journal/market/<date>.md` and sends a short Telegram summary. It covers:
+- India (Nifty, Sensex, Bank Nifty, Midcap, India VIX, 7 sectors), the US (S&P 500, Nasdaq, Dow, Russell 2000, VIX, the 10-year yield, 11 sector ETFs) and global markets (gold, oil, USD/INR, Bitcoin, Nikkei, Hang Seng, FTSE);
+- each market's 1-day and 5-day move, and whether the move was unusual (more than 2.5× its normal daily range);
+- the 5 biggest risers and fallers among today's Nifty 100 members and 24 US mega caps, with headlines that name the company;
+- market and IPO headlines (title, source and link only);
+- trend status (above or below the 50- and 200-day averages), which is what the trend strategies react to;
+- what historically followed similar days, including how the US session relates to the next Nifty session.
+
+Every day's numbers are also appended to `research/market_log.csv`, so patterns can be studied over time.
+
+The optional "why it moved" section is written by Claude from the day's headlines only, and it marks causes as likely, not proven. To turn it on, add an Anthropic API key as the repository secret `ANTHROPIC_API_KEY`. Without it, the journal still runs.
+
+Run it by hand with `python backtest/market_journal.py`, or with `--no-ai` to skip the Claude section.

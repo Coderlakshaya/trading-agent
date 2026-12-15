@@ -1,6 +1,6 @@
 name: Daily automated research
 
-# 03:30 UTC = 09:00 IST, every day. Runs the next 5 queue-1 and 4 queue-2 pre-registered tests
+# 03:30 UTC = 09:00 IST, every day. Writes the market journal (India + US + global), then runs the next 5 queue-1 and 4 queue-2 pre-registered tests
 # (docs/rounds/auto-research.md, auto-research-2.md). Backup times exit at once if today's batch ran.
 on:
   schedule:
@@ -40,4 +40,5 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: the journal's "why it moved" section
         run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}"
