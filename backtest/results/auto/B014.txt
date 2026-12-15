@@ -1,0 +1,13 @@
+B014: FASTBACK on US corporate bonds (LQD) (LQD), 2003-05-15 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 80%; switches/yr 8.5
+                  CAGR   MaxDD  xSharpe
+strategy          3.9%  -10.3%     0.39
+buy & hold        3.9%  -25.0%     0.29
+strat 2022+       1.5%   -7.5%    -0.37
+B&H 2022+        -0.8%  -22.7%    -0.50
+timing t 0.64 > 3.78 -> FAIL
+excess Sharpe 0.39 > B&H 0.29 -> PASS
+hold-out excess Sharpe -0.37 > B&H -0.50 -> PASS
+MaxDD -10.3% at least 30% smaller than B&H -25.0% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+B013: SAFE200 on Nasdaq-100 (QQQ) (QQQ), 2002-07-31 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 79%; switches/yr 6.9
+                  CAGR   MaxDD  xSharpe
+strategy         10.7%  -30.6%     0.61
+buy & hold       15.1%  -53.4%     0.67
+strat 2022+       8.9%  -30.3%     0.36
+B&H 2022+        10.5%  -34.8%     0.37
+timing t -0.56 > 3.78 -> FAIL
+excess Sharpe 0.61 > B&H 0.67 -> FAIL
+hold-out excess Sharpe 0.36 > B&H 0.37 -> FAIL
+MaxDD -30.6% at least 30% smaller than B&H -53.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,20 @@
+A053: TREND50 on Russell 2000 (IWM) (IWM), 2000-08-08 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 63%; switches/yr 19.2
+                  CAGR   MaxDD  xSharpe
+strategy          2.9%  -40.7%     0.14
+buy & hold        7.7%  -58.6%     0.35
+strat 2022+       2.4%  -18.8%    -0.03
+B&H 2022+         4.3%  -27.5%     0.13
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +5.7% / +6.8%
+  2005-2009: -1.9% / +0.5%
+  2010-2014: +5.2% / +15.6%
+  2015-2019: +1.7% / +8.2%
+  2020-2024: +1.9% / +7.3%
+  2025-2029: +9.1% / +9.5%
+timing t -0.90 > 3.68 -> FAIL
+excess Sharpe 0.14 > B&H 0.35 -> FAIL
+hold-out excess Sharpe -0.03 > B&H 0.13 -> FAIL
+MaxDD -40.7% at least 30% smaller than B&H -58.6% -> PASS
+VERDICT: FAIL

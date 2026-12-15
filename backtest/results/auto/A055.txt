@@ -1,0 +1,17 @@
+A055: RSI2 on Bitcoin (BTC-USD), 2015-04-05 -> 2026-12-15
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.15%/side; cash T-bills
+in market 10%; switches/yr 19.6
+                  CAGR   MaxDD  xSharpe
+strategy         10.3%  -33.1%     0.42
+buy & hold       55.7%  -83.4%     0.97
+strat 2022+      14.9%  -23.1%     0.71
+B&H 2022+        -0.5%  -66.9%     0.17
+regime table (CAGR strategy / buy & hold), reported only:
+  2015-2019: +5.1% / +102.4%
+  2020-2024: +15.3% / +66.9%
+  2025-2029: +10.6% / -31.1%
+timing t 1.10 > 3.68 -> FAIL
+excess Sharpe 0.42 > B&H 0.97 -> FAIL
+hold-out excess Sharpe 0.71 > B&H 0.17 -> PASS
+MaxDD -33.1% at least 30% smaller than B&H -83.4% -> PASS
+VERDICT: FAIL

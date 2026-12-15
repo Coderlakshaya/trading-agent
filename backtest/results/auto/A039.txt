@@ -1,0 +1,21 @@
+A039: GOLDEN on Mexico (EWW) (EWW), 1996-12-31 -> 2026-12-15
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 61%; switches/yr 1.5
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -75.6%     0.15
+buy & hold        8.5%  -64.9%     0.35
+strat 2022+       3.4%  -31.7%     0.06
+B&H 2022+         9.6%  -31.2%     0.34
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +12.3% / +19.0%
+  2000-2004: +3.1% / +9.9%
+  2005-2009: +22.9% / +16.0%
+  2010-2014: -0.5% / +5.4%
+  2015-2019: -9.2% / -3.3%
+  2020-2024: -7.9% / +3.5%
+  2025-2029: +19.8% / +24.8%
+timing t -1.10 > 3.68 -> FAIL
+excess Sharpe 0.15 > B&H 0.35 -> FAIL
+hold-out excess Sharpe 0.06 > B&H 0.34 -> FAIL
+MaxDD -75.6% at least 30% smaller than B&H -64.9% -> FAIL
+VERDICT: FAIL

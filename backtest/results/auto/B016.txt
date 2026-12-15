@@ -1,0 +1,13 @@
+B016: VOLFILT on South Korea (EWY) (EWY), 2001-06-13 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 52%; switches/yr 9.1
+                  CAGR   MaxDD  xSharpe
+strategy          8.9%  -36.0%     0.46
+buy & hold       10.1%  -74.1%     0.40
+strat 2022+       5.3%  -24.6%     0.16
+B&H 2022+        11.0%  -45.4%     0.36
+timing t 0.59 > 3.78 -> FAIL
+excess Sharpe 0.46 > B&H 0.40 -> PASS
+hold-out excess Sharpe 0.16 > B&H 0.36 -> FAIL
+MaxDD -36.0% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

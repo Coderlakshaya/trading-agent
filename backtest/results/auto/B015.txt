@@ -1,0 +1,13 @@
+B015: SAFE200 on Gold (GLD) (GLD), 2005-09-06 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 68%; switches/yr 7.6
+                  CAGR   MaxDD  xSharpe
+strategy          9.2%  -34.5%     0.53
+buy & hold       10.1%  -45.6%     0.52
+strat 2022+      14.2%  -23.8%     0.62
+B&H 2022+        14.9%  -34.9%     0.61
+timing t 1.08 > 3.78 -> FAIL
+excess Sharpe 0.53 > B&H 0.52 -> PASS
+hold-out excess Sharpe 0.62 > B&H 0.61 -> PASS
+MaxDD -34.5% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

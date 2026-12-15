@@ -1,0 +1,19 @@
+A048: TREND50 on Gold (GLD) (GLD), 2005-02-01 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 56%; switches/yr 18.0
+                  CAGR   MaxDD  xSharpe
+strategy          5.9%  -41.4%     0.35
+buy & hold       10.0%  -45.6%     0.51
+strat 2022+      17.5%  -13.9%     0.85
+B&H 2022+        14.9%  -34.9%     0.61
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +7.2% / +20.9%
+  2010-2014: +0.6% / +1.1%
+  2015-2019: +0.6% / +4.7%
+  2020-2024: +6.0% / +11.1%
+  2025-2029: +32.7% / +19.0%
+timing t 0.29 > 3.68 -> FAIL
+excess Sharpe 0.35 > B&H 0.51 -> FAIL
+hold-out excess Sharpe 0.85 > B&H 0.61 -> PASS
+MaxDD -41.4% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

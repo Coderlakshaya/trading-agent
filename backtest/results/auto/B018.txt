@@ -1,0 +1,13 @@
+B018: FASTBACK on Nifty Pharma (^CNXPHARMA), 2011-11-23 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 76%; switches/yr 11.7
+                  CAGR   MaxDD  xSharpe
+strategy         10.3%  -46.0%     0.36
+buy & hold       13.9%  -53.5%     0.50
+strat 2022+      11.2%  -26.8%     0.46
+B&H 2022+        17.5%  -18.1%     0.78
+timing t -0.17 > 3.78 -> FAIL
+excess Sharpe 0.36 > B&H 0.50 -> FAIL
+hold-out excess Sharpe 0.46 > B&H 0.78 -> FAIL
+MaxDD -46.0% at least 30% smaller than B&H -53.5% -> FAIL
+VERDICT: FAIL

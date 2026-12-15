@@ -1,0 +1,18 @@
+A044: RSI2 on Nifty Pharma (^CNXPHARMA), 2011-11-23 -> 2026-12-15
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/side; cash 5.5%/yr
+in market 11%; switches/yr 14.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.9%  -13.0%    -0.10
+buy & hold       13.9%  -53.5%     0.50
+strat 2022+       5.1%   -4.4%    -0.09
+B&H 2022+        17.5%  -18.1%     0.78
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +4.6% / +33.4%
+  2015-2019: +4.2% / -6.1%
+  2020-2024: +5.5% / +24.3%
+  2025-2029: +5.1% / +15.8%
+timing t -0.10 > 3.68 -> FAIL
+excess Sharpe -0.10 > B&H 0.50 -> FAIL
+hold-out excess Sharpe -0.09 > B&H 0.78 -> FAIL
+MaxDD -13.0% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

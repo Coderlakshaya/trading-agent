@@ -1,0 +1,13 @@
+B009: FASTBACK on Australia (EWA) (EWA), 1996-12-31 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 77%; switches/yr 11.4
+                  CAGR   MaxDD  xSharpe
+strategy          6.0%  -40.8%     0.29
+buy & hold        7.1%  -67.0%     0.31
+strat 2022+       1.8%  -24.2%    -0.06
+B&H 2022+         4.5%  -24.9%     0.12
+timing t -0.14 > 3.78 -> FAIL
+excess Sharpe 0.29 > B&H 0.31 -> FAIL
+hold-out excess Sharpe -0.06 > B&H 0.12 -> FAIL
+MaxDD -40.8% at least 30% smaller than B&H -67.0% -> PASS
+VERDICT: FAIL

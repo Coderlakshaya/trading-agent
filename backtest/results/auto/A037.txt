@@ -1,0 +1,19 @@
+A037: TREND50 on China large caps (FXI) (FXI), 2004-12-20 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 54%; switches/yr 17.5
+                  CAGR   MaxDD  xSharpe
+strategy          4.1%  -41.4%     0.21
+buy & hold        4.6%  -72.7%     0.24
+strat 2022+      -0.7%  -26.5%    -0.13
+B&H 2022+        -1.6%  -46.1%    -0.03
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +21.9% / +19.9%
+  2010-2014: -3.0% / +2.1%
+  2015-2019: +2.9% / +3.6%
+  2020-2024: -1.1% / -4.8%
+  2025-2029: -2.6% / +1.5%
+timing t 0.23 > 3.68 -> FAIL
+excess Sharpe 0.21 > B&H 0.24 -> FAIL
+hold-out excess Sharpe -0.13 > B&H -0.03 -> FAIL
+MaxDD -41.4% at least 30% smaller than B&H -72.7% -> PASS
+VERDICT: FAIL

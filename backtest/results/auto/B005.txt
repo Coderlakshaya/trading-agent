@@ -1,0 +1,13 @@
+B005: SAFE200 on Australia (EWA) (EWA), 2002-07-31 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 70%; switches/yr 8.1
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -45.9%     0.41
+buy & hold        9.1%  -67.0%     0.40
+strat 2022+      -3.3%  -36.9%    -0.40
+B&H 2022+         4.5%  -24.9%     0.12
+timing t -0.10 > 3.78 -> FAIL
+excess Sharpe 0.41 > B&H 0.40 -> PASS
+hold-out excess Sharpe -0.40 > B&H 0.12 -> FAIL
+MaxDD -45.9% at least 30% smaller than B&H -67.0% -> PASS
+VERDICT: FAIL

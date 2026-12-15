@@ -1,0 +1,19 @@
+A056: GOLDEN on Commodities (DBC) (DBC), 2006-11-20 -> 2026-12-15
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 56%; switches/yr 1.4
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -44.5%     0.28
+buy & hold        1.9%  -76.4%     0.11
+strat 2022+       8.4%  -28.2%     0.33
+B&H 2022+         9.6%  -27.3%     0.37
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +17.4% / +2.2%
+  2010-2014: -6.2% / -5.6%
+  2015-2019: +0.2% / -2.3%
+  2020-2024: +9.8% / +8.3%
+  2025-2029: +14.2% / +17.8%
+timing t 1.33 > 3.68 -> FAIL
+excess Sharpe 0.28 > B&H 0.11 -> PASS
+hold-out excess Sharpe 0.33 > B&H 0.37 -> FAIL
+MaxDD -44.5% at least 30% smaller than B&H -76.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,20 @@
+A038: TREND50 on Developed ex-US (EFA) (EFA), 2001-11-12 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 64%; switches/yr 17.6
+                  CAGR   MaxDD  xSharpe
+strategy          4.1%  -27.7%     0.25
+buy & hold        6.4%  -61.0%     0.32
+strat 2022+       2.6%  -15.4%    -0.07
+B&H 2022+         7.1%  -28.7%     0.26
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +11.4% / +11.7%
+  2005-2009: +8.7% / +3.3%
+  2010-2014: -0.7% / +5.1%
+  2015-2019: +1.8% / +5.7%
+  2020-2024: +1.5% / +4.7%
+  2025-2029: +6.8% / +16.2%
+timing t -0.12 > 3.68 -> FAIL
+excess Sharpe 0.25 > B&H 0.32 -> FAIL
+hold-out excess Sharpe -0.07 > B&H 0.26 -> FAIL
+MaxDD -27.7% at least 30% smaller than B&H -61.0% -> PASS
+VERDICT: FAIL

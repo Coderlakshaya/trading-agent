@@ -1,0 +1,13 @@
+B007: SAFE200 on Developed ex-US (EFA) (EFA), 2002-07-31 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 71%; switches/yr 7.1
+                  CAGR   MaxDD  xSharpe
+strategy          7.0%  -26.0%     0.44
+buy & hold        7.0%  -61.0%     0.35
+strat 2022+       5.5%  -17.8%     0.17
+B&H 2022+         7.1%  -28.7%     0.26
+timing t 0.32 > 3.78 -> FAIL
+excess Sharpe 0.44 > B&H 0.35 -> PASS
+hold-out excess Sharpe 0.17 > B&H 0.26 -> FAIL
+MaxDD -26.0% at least 30% smaller than B&H -61.0% -> PASS
+VERDICT: FAIL

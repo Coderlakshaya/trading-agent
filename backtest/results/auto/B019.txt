@@ -1,0 +1,13 @@
+B019: FASTBACK on US 20y+ Treasuries (TLT) (TLT), 2003-05-15 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 70%; switches/yr 14.7
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -39.9%     0.03
+buy & hold        2.9%  -48.4%     0.15
+strat 2022+      -7.7%  -33.2%    -1.13
+B&H 2022+        -7.9%  -39.8%    -0.71
+timing t -0.37 > 3.78 -> FAIL
+excess Sharpe 0.03 > B&H 0.15 -> FAIL
+hold-out excess Sharpe -1.13 > B&H -0.71 -> FAIL
+MaxDD -39.9% at least 30% smaller than B&H -48.4% -> FAIL
+VERDICT: FAIL

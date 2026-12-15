@@ -1,0 +1,19 @@
+A060: TSMOM on Agriculture (DBA) (DBA), 2008-01-08 -> 2026-12-15
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 48%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy          0.7%  -44.5%     0.00
+buy & hold       -0.6%  -68.0%    -0.04
+strat 2022+       5.9%  -16.3%     0.20
+B&H 2022+         8.4%  -15.9%     0.36
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: -11.8% / -11.2%
+  2010-2014: -0.2% / -1.2%
+  2015-2019: -0.8% / -7.4%
+  2020-2024: +9.5% / +11.9%
+  2025-2029: -0.6% / +0.5%
+timing t 0.46 > 3.68 -> FAIL
+excess Sharpe 0.00 > B&H -0.04 -> PASS
+hold-out excess Sharpe 0.20 > B&H 0.36 -> FAIL
+MaxDD -44.5% at least 30% smaller than B&H -68.0% -> PASS
+VERDICT: FAIL

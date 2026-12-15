@@ -1,0 +1,13 @@
+B020: VOLFILT on Nifty Energy (^CNXENERGY), 2012-03-09 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 57%; switches/yr 12.7
+                  CAGR   MaxDD  xSharpe
+strategy          7.3%  -23.9%     0.18
+buy & hold       11.4%  -41.2%     0.36
+strat 2022+       5.8%  -23.9%     0.07
+B&H 2022+        10.3%  -33.3%     0.32
+timing t -0.18 > 3.78 -> FAIL
+excess Sharpe 0.18 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.07 > B&H 0.32 -> FAIL
+MaxDD -23.9% at least 30% smaller than B&H -41.2% -> PASS
+VERDICT: FAIL

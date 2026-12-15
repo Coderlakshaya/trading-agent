@@ -1,0 +1,21 @@
+A041: TREND50 on Japan (EWJ) (EWJ), 1996-05-29 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 55%; switches/yr 19.6
+                  CAGR   MaxDD  xSharpe
+strategy          1.5%  -34.3%     0.01
+buy & hold        2.5%  -58.9%     0.12
+strat 2022+       6.3%  -13.6%     0.22
+B&H 2022+         7.3%  -28.1%     0.26
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +10.5% / +1.6%
+  2000-2004: -4.0% / -6.1%
+  2005-2009: +0.8% / -1.3%
+  2010-2014: -1.9% / +4.6%
+  2015-2019: +0.8% / +7.4%
+  2020-2024: +2.0% / +4.3%
+  2025-2029: +11.4% / +16.1%
+timing t -0.21 > 3.68 -> FAIL
+excess Sharpe 0.01 > B&H 0.12 -> FAIL
+hold-out excess Sharpe 0.22 > B&H 0.26 -> FAIL
+MaxDD -34.3% at least 30% smaller than B&H -58.9% -> PASS
+VERDICT: FAIL

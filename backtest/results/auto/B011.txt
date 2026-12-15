@@ -1,0 +1,13 @@
+B011: FASTBACK on Commodities (DBC) (DBC), 2006-11-20 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 69%; switches/yr 12.0
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -39.6%     0.32
+buy & hold        1.9%  -76.4%     0.11
+strat 2022+       4.8%  -39.6%     0.13
+B&H 2022+         9.6%  -27.3%     0.37
+timing t 1.89 > 3.78 -> FAIL
+excess Sharpe 0.32 > B&H 0.11 -> PASS
+hold-out excess Sharpe 0.13 > B&H 0.37 -> FAIL
+MaxDD -39.6% at least 30% smaller than B&H -76.4% -> PASS
+VERDICT: FAIL

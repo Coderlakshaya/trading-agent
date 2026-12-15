@@ -1,0 +1,20 @@
+A042: TREND50 on Emerging markets (EEM) (EEM), 2003-06-25 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 60%; switches/yr 17.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -49.1%     0.23
+buy & hold        8.3%  -66.4%     0.37
+strat 2022+       4.5%  -16.4%     0.10
+B&H 2022+         4.6%  -32.7%     0.13
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +46.8% / +43.6%
+  2005-2009: +7.8% / +14.9%
+  2010-2014: -7.5% / +0.8%
+  2015-2019: +1.4% / +5.0%
+  2020-2024: +1.2% / +0.8%
+  2025-2029: +14.1% / +16.9%
+timing t -0.46 > 3.68 -> FAIL
+excess Sharpe 0.23 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.10 > B&H 0.13 -> FAIL
+MaxDD -49.1% at least 30% smaller than B&H -66.4% -> FAIL
+VERDICT: FAIL

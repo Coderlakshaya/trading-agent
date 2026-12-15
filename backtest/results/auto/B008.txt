@@ -1,0 +1,13 @@
+B008: FASTBACK on China large caps (FXI) (FXI), 2005-07-26 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 70%; switches/yr 12.7
+                  CAGR   MaxDD  xSharpe
+strategy          2.9%  -63.7%     0.16
+buy & hold        4.2%  -72.7%     0.24
+strat 2022+       0.4%  -39.7%    -0.05
+B&H 2022+        -1.6%  -46.1%    -0.03
+timing t -0.23 > 3.78 -> FAIL
+excess Sharpe 0.16 > B&H 0.24 -> FAIL
+hold-out excess Sharpe -0.05 > B&H -0.03 -> FAIL
+MaxDD -63.7% at least 30% smaller than B&H -72.7% -> FAIL
+VERDICT: FAIL

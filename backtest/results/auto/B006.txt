@@ -1,0 +1,13 @@
+B006: FASTBACK on US high yield (HYG) (HYG), 2008-01-25 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 82%; switches/yr 7.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -14.7%     0.51
+buy & hold        4.9%  -34.2%     0.37
+strat 2022+       2.4%  -10.0%    -0.27
+B&H 2022+         3.0%  -15.5%    -0.09
+timing t 0.34 > 3.78 -> FAIL
+excess Sharpe 0.51 > B&H 0.37 -> PASS
+hold-out excess Sharpe -0.27 > B&H -0.09 -> FAIL
+MaxDD -14.7% at least 30% smaller than B&H -34.2% -> PASS
+VERDICT: FAIL

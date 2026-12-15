@@ -1,0 +1,21 @@
+A047: TREND50 on UK (EWU) (EWU), 1996-05-29 -> 2026-12-15
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 62%; switches/yr 22.9
+                  CAGR   MaxDD  xSharpe
+strategy         -2.2%  -71.6%    -0.26
+buy & hold        5.8%  -64.0%     0.26
+strat 2022+      -1.5%  -28.1%    -0.43
+B&H 2022+        10.0%  -24.9%     0.42
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: -6.4% / +21.2%
+  2000-2004: -9.5% / +0.1%
+  2005-2009: +3.8% / +1.4%
+  2010-2014: -1.8% / +6.2%
+  2015-2019: -1.0% / +3.0%
+  2020-2024: +0.8% / +3.6%
+  2025-2029: -1.5% / +18.7%
+timing t -2.74 > 3.68 -> FAIL
+excess Sharpe -0.26 > B&H 0.26 -> FAIL
+hold-out excess Sharpe -0.43 > B&H 0.42 -> FAIL
+MaxDD -71.6% at least 30% smaller than B&H -64.0% -> FAIL
+VERDICT: FAIL

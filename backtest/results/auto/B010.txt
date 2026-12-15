@@ -1,0 +1,13 @@
+B010: FASTBACK on Nifty Realty (^CNXREALTY), 2011-05-06 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 66%; switches/yr 10.6
+                  CAGR   MaxDD  xSharpe
+strategy         14.1%  -48.9%     0.44
+buy & hold        8.6%  -58.6%     0.25
+strat 2022+      15.1%  -29.3%     0.52
+B&H 2022+        15.1%  -43.4%     0.45
+timing t 1.63 > 3.78 -> FAIL
+excess Sharpe 0.44 > B&H 0.25 -> PASS
+hold-out excess Sharpe 0.52 > B&H 0.45 -> PASS
+MaxDD -48.9% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

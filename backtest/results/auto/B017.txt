@@ -1,0 +1,13 @@
+B017: SAFE200 on India MSCI (INDA) (INDA), 2012-11-20 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 60%; switches/yr 11.0
+                  CAGR   MaxDD  xSharpe
+strategy          0.7%  -34.7%    -0.01
+buy & hold        6.8%  -45.1%     0.33
+strat 2022+      -2.0%  -32.9%    -0.48
+B&H 2022+         3.3%  -22.7%     0.03
+timing t -0.96 > 3.78 -> FAIL
+excess Sharpe -0.01 > B&H 0.33 -> FAIL
+hold-out excess Sharpe -0.48 > B&H 0.03 -> FAIL
+MaxDD -34.7% at least 30% smaller than B&H -45.1% -> FAIL
+VERDICT: FAIL

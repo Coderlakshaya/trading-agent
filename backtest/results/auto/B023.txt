@@ -1,0 +1,13 @@
+B023: FASTBACK on Japan (EWJ) (EWJ), 1996-12-31 -> 2026-12-15
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 69%; switches/yr 12.3
+                  CAGR   MaxDD  xSharpe
+strategy          2.8%  -43.9%     0.12
+buy & hold        3.2%  -58.9%     0.15
+strat 2022+       8.6%  -13.6%     0.35
+B&H 2022+         7.3%  -28.1%     0.26
+timing t 0.01 > 3.78 -> FAIL
+excess Sharpe 0.12 > B&H 0.15 -> FAIL
+hold-out excess Sharpe 0.35 > B&H 0.26 -> PASS
+MaxDD -43.9% at least 30% smaller than B&H -58.9% -> FAIL
+VERDICT: FAIL

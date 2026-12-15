@@ -35,32 +35,32 @@ A032,32,RSI2,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-14
 A033,33,TREND50,SLV,Silver (SLV),commodity,done,FAIL,2026-12-14
 A034,34,RSI2,EWA,Australia (EWA),intl,done,FAIL,2026-12-14
 A035,35,TREND200,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
-A036,36,GOLDEN,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
-A037,37,TREND50,FXI,China large caps (FXI),intl,queued,,2026-12-14
-A038,38,TREND50,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
-A039,39,GOLDEN,EWW,Mexico (EWW),intl,queued,,2026-12-14
-A040,40,GOLDEN,^CNXIT,Nifty IT,india,queued,,2026-12-14
-A041,41,TREND50,EWJ,Japan (EWJ),intl,queued,,2026-12-14
-A042,42,TREND50,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
-A043,43,TREND200,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
-A044,44,RSI2,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
+A036,36,GOLDEN,TLT,US 20y+ Treasuries (TLT),bond,done,FAIL,2026-12-14
+A037,37,TREND50,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
+A038,38,TREND50,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-14
+A039,39,GOLDEN,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
+A040,40,GOLDEN,^CNXIT,Nifty IT,india,done,FAIL,2026-12-14
+A041,41,TREND50,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-14
+A042,42,TREND50,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
+A043,43,TREND200,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
+A044,44,RSI2,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
 dup-RSI2-^NSEI,,RSI2,^NSEI,Nifty 50,india,duplicate,already tested as I1,2026-12-14
-A045,45,TREND200,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
-A046,46,RSI2,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
-A047,47,TREND50,EWU,UK (EWU),intl,queued,,2026-12-14
-A048,48,TREND50,GLD,Gold (GLD),commodity,queued,,2026-12-14
-A049,49,TSMOM,EWT,Taiwan (EWT),intl,queued,,2026-12-14
-A050,50,TSMOM,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
-A051,51,TREND200,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
-A052,52,TREND200,EWW,Mexico (EWW),intl,queued,,2026-12-14
-A053,53,TREND50,IWM,Russell 2000 (IWM),us,queued,,2026-12-14
-A054,54,TREND50,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
-A055,55,RSI2,BTC-USD,Bitcoin,crypto,queued,,2026-12-14
-A056,56,GOLDEN,DBC,Commodities (DBC),commodity,queued,,2026-12-14
-A057,57,RSI2,INDA,India MSCI (INDA),intl,queued,,2026-12-14
-A058,58,TREND200,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
-A059,59,TREND200,INDA,India MSCI (INDA),intl,queued,,2026-12-14
-A060,60,TSMOM,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
+A045,45,TREND200,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-14
+A046,46,RSI2,TLT,US 20y+ Treasuries (TLT),bond,done,FAIL,2026-12-14
+A047,47,TREND50,EWU,UK (EWU),intl,done,FAIL,2026-12-14
+A048,48,TREND50,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
+A049,49,TSMOM,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-14
+A050,50,TSMOM,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
+A051,51,TREND200,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
+A052,52,TREND200,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
+A053,53,TREND50,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-14
+A054,54,TREND50,TLT,US 20y+ Treasuries (TLT),bond,done,FAIL,2026-12-14
+A055,55,RSI2,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-14
+A056,56,GOLDEN,DBC,Commodities (DBC),commodity,done,FAIL,2026-12-14
+A057,57,RSI2,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-14
+A058,58,TREND200,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
+A059,59,TREND200,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-14
+A060,60,TSMOM,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
 A061,61,GOLDEN,EWJ,Japan (EWJ),intl,queued,,2026-12-14
 A062,62,TSMOM,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
 A063,63,GOLDEN,SPY,S&P 500 (SPY),us,queued,,2026-12-14

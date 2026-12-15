@@ -1,0 +1,13 @@
+B021: VOLFILT on Nifty Pharma (^CNXPHARMA), 2012-03-09 -> 2026-12-15
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 48%; switches/yr 12.6
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -22.1%     0.44
+buy & hold       13.7%  -53.5%     0.49
+strat 2022+      10.4%  -16.7%     0.49
+B&H 2022+        17.5%  -18.1%     0.78
+timing t 0.81 > 3.78 -> FAIL
+excess Sharpe 0.44 > B&H 0.49 -> FAIL
+hold-out excess Sharpe 0.49 > B&H 0.78 -> FAIL
+MaxDD -22.1% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

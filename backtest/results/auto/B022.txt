@@ -1,0 +1,13 @@
+B022: SAFE200 on Mexico (EWW) (EWW), 2002-07-31 -> 2026-12-15
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 62%; switches/yr 7.7
+                  CAGR   MaxDD  xSharpe
+strategy          8.2%  -55.0%     0.44
+buy & hold        9.3%  -64.9%     0.40
+strat 2022+       5.2%  -24.6%     0.15
+B&H 2022+         9.6%  -31.2%     0.34
+timing t 0.33 > 3.78 -> FAIL
+excess Sharpe 0.44 > B&H 0.40 -> PASS
+hold-out excess Sharpe 0.15 > B&H 0.34 -> FAIL
+MaxDD -55.0% at least 30% smaller than B&H -64.9% -> FAIL
+VERDICT: FAIL
