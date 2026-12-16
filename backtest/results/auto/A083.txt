@@ -1,0 +1,20 @@
+A083: GOLDEN on Emerging markets (EEM) (EEM), 2004-01-29 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 67%; switches/yr 1.5
+                  CAGR   MaxDD  xSharpe
+strategy          3.8%  -51.0%     0.20
+buy & hold        6.9%  -66.4%     0.32
+strat 2022+       4.9%  -24.4%     0.13
+B&H 2022+         5.0%  -32.7%     0.15
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +12.5% / +21.3%
+  2005-2009: +17.0% / +14.9%
+  2010-2014: -7.0% / +0.8%
+  2015-2019: +5.5% / +5.0%
+  2020-2024: -3.8% / +0.8%
+  2025-2029: +12.8% / +18.0%
+timing t -0.59 > 3.68 -> FAIL
+excess Sharpe 0.20 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.15 -> FAIL
+MaxDD -51.0% at least 30% smaller than B&H -66.4% -> FAIL
+VERDICT: FAIL

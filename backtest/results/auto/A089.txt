@@ -1,0 +1,21 @@
+A089: TREND50 on Hong Kong (EWH) (EWH), 1996-05-29 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 57%; switches/yr 18.1
+                  CAGR   MaxDD  xSharpe
+strategy          1.8%  -46.8%     0.05
+buy & hold        4.6%  -66.4%     0.22
+strat 2022+       0.4%  -24.3%    -0.19
+B&H 2022+         1.9%  -36.3%    -0.00
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +5.2% / +5.1%
+  2000-2004: -2.0% / -0.9%
+  2005-2009: +4.7% / +8.3%
+  2010-2014: +1.2% / +8.8%
+  2015-2019: +6.2% / +6.7%
+  2020-2024: -4.6% / -4.2%
+  2025-2029: +5.0% / +17.3%
+timing t -0.65 > 3.68 -> FAIL
+excess Sharpe 0.05 > B&H 0.22 -> FAIL
+hold-out excess Sharpe -0.19 > B&H -0.00 -> FAIL
+MaxDD -46.8% at least 30% smaller than B&H -66.4% -> FAIL
+VERDICT: FAIL

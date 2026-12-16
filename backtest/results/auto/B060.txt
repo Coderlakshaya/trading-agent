@@ -1,0 +1,13 @@
+B060: VOLFILT on US 20y+ Treasuries (TLT) (TLT), 2003-08-28 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 45%; switches/yr 15.9
+                  CAGR   MaxDD  xSharpe
+strategy         -1.4%  -44.4%    -0.33
+buy & hold        3.4%  -48.4%     0.18
+strat 2022+      -8.2%  -33.6%    -1.64
+B&H 2022+        -8.1%  -39.8%    -0.72
+timing t -2.19 > 3.78 -> FAIL
+excess Sharpe -0.33 > B&H 0.18 -> FAIL
+hold-out excess Sharpe -1.64 > B&H -0.72 -> FAIL
+MaxDD -44.4% at least 30% smaller than B&H -48.4% -> FAIL
+VERDICT: FAIL

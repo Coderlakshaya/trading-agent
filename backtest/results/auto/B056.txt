@@ -1,0 +1,13 @@
+B056: VOLFILT on Nifty Realty (^CNXREALTY), 2011-08-18 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 44%; switches/yr 11.7
+                  CAGR   MaxDD  xSharpe
+strategy          6.7%  -39.0%     0.15
+buy & hold       10.3%  -58.6%     0.29
+strat 2022+      -0.8%  -32.9%    -0.30
+B&H 2022+        15.0%  -43.4%     0.45
+timing t -0.03 > 3.78 -> FAIL
+excess Sharpe 0.15 > B&H 0.29 -> FAIL
+hold-out excess Sharpe -0.30 > B&H 0.45 -> FAIL
+MaxDD -39.0% at least 30% smaller than B&H -58.6% -> PASS
+VERDICT: FAIL

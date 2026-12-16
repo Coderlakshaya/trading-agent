@@ -1,0 +1,13 @@
+B063: FASTBACK on Oil (USO) (USO), 2007-01-26 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 66%; switches/yr 14.2
+                  CAGR   MaxDD  xSharpe
+strategy          2.0%  -67.0%     0.14
+buy & hold       -5.0%  -98.2%     0.01
+strat 2022+       0.5%  -67.0%     0.06
+B&H 2022+        19.6%  -36.2%     0.56
+timing t 0.92 > 3.78 -> FAIL
+excess Sharpe 0.14 > B&H 0.01 -> PASS
+hold-out excess Sharpe 0.06 > B&H 0.56 -> FAIL
+MaxDD -67.0% at least 30% smaller than B&H -98.2% -> PASS
+VERDICT: FAIL

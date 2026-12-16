@@ -72,27 +72,27 @@ A068,68,TREND50,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-14
 dup-RSI2-SPY,,RSI2,SPY,S&P 500 (SPY),us,duplicate,already tested as U4,2026-12-14
 A069,69,RSI2,USO,Oil (USO),commodity,done,FAIL,2026-12-14
 A070,70,TSMOM,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
-A071,71,GOLDEN,EWA,Australia (EWA),intl,queued,,2026-12-14
-A072,72,TREND50,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
-A073,73,TREND50,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
-A074,74,TREND50,^CNXIT,Nifty IT,india,queued,,2026-12-14
-A075,75,RSI2,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
-A076,76,RSI2,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
-A077,77,GOLDEN,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
-A078,78,TREND50,EWG,Germany (EWG),intl,queued,,2026-12-14
-A079,79,TREND50,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
-A080,80,TSMOM,EWG,Germany (EWG),intl,queued,,2026-12-14
-A081,81,RSI2,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
-A082,82,TREND50,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
-A083,83,GOLDEN,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
-A084,84,RSI2,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
-A085,85,TREND200,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
+A071,71,GOLDEN,EWA,Australia (EWA),intl,done,FAIL,2026-12-14
+A072,72,TREND50,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-14
+A073,73,TREND50,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
+A074,74,TREND50,^CNXIT,Nifty IT,india,done,FAIL,2026-12-14
+A075,75,RSI2,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-14
+A076,76,RSI2,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-14
+A077,77,GOLDEN,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
+A078,78,TREND50,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
+A079,79,TREND50,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-14
+A080,80,TSMOM,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
+A081,81,RSI2,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-14
+A082,82,TREND50,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-14
+A083,83,GOLDEN,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
+A084,84,RSI2,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-14
+A085,85,TREND200,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-14
 dup-TREND200-QQQ,,TREND200,QQQ,Nasdaq-100 (QQQ),us,duplicate,already tested as T1,2026-12-14
-A086,86,TREND200,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
-A087,87,TREND200,VNQ,US real estate (VNQ),reit,queued,,2026-12-14
-A088,88,RSI2,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
-A089,89,TREND50,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
-A090,90,TSMOM,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
+A086,86,TREND200,IEF,US 7-10y Treasuries (IEF),bond,done,FAIL,2026-12-14
+A087,87,TREND200,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-14
+A088,88,RSI2,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
+A089,89,TREND50,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
+A090,90,TSMOM,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-14
 A091,91,RSI2,EWC,Canada (EWC),intl,queued,,2026-12-14
 A092,92,GOLDEN,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
 A093,93,RSI2,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14

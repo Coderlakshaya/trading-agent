@@ -1,0 +1,20 @@
+A076: RSI2 on US corporate bonds (LQD) (LQD), 2003-05-15 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/side; cash T-bills
+in market 11%; switches/yr 13.8
+                  CAGR   MaxDD  xSharpe
+strategy          1.0%  -18.0%    -0.19
+buy & hold        3.9%  -25.0%     0.29
+strat 2022+       4.0%   -3.6%    -0.00
+B&H 2022+        -0.9%  -22.7%    -0.51
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +0.3% / +5.1%
+  2005-2009: +1.8% / +4.0%
+  2010-2014: -0.6% / +7.0%
+  2015-2019: +1.5% / +4.9%
+  2020-2024: +0.3% / -0.3%
+  2025-2029: +4.9% / +3.0%
+timing t -0.35 > 3.68 -> FAIL
+excess Sharpe -0.19 > B&H 0.29 -> FAIL
+hold-out excess Sharpe -0.00 > B&H -0.51 -> PASS
+MaxDD -18.0% at least 30% smaller than B&H -25.0% -> FAIL
+VERDICT: FAIL

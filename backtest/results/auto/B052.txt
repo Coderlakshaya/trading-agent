@@ -1,0 +1,13 @@
+B052: FASTBACK on Mexico (EWW) (EWW), 1996-12-31 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 73%; switches/yr 12.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.0%  -59.3%     0.23
+buy & hold        8.5%  -64.9%     0.35
+strat 2022+       5.3%  -33.1%     0.16
+B&H 2022+         9.6%  -31.2%     0.34
+timing t -0.66 > 3.78 -> FAIL
+excess Sharpe 0.23 > B&H 0.35 -> FAIL
+hold-out excess Sharpe 0.16 > B&H 0.34 -> FAIL
+MaxDD -59.3% at least 30% smaller than B&H -64.9% -> FAIL
+VERDICT: FAIL

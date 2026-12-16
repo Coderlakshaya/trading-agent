@@ -1,0 +1,13 @@
+B049: VOLFILT on US real estate (VNQ) (VNQ), 2005-10-27 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 59%; switches/yr 9.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.8%  -30.8%     0.36
+buy & hold        6.8%  -73.1%     0.31
+strat 2022+      -5.0%  -29.3%    -0.77
+B&H 2022+        -0.4%  -34.0%    -0.14
+timing t -0.04 > 3.78 -> FAIL
+excess Sharpe 0.36 > B&H 0.31 -> PASS
+hold-out excess Sharpe -0.77 > B&H -0.14 -> FAIL
+MaxDD -30.8% at least 30% smaller than B&H -73.1% -> PASS
+VERDICT: FAIL

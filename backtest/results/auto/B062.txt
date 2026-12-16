@@ -1,0 +1,13 @@
+B062: VOLFILT on Oil (USO) (USO), 2007-05-11 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 43%; switches/yr 13.6
+                  CAGR   MaxDD  xSharpe
+strategy         -1.8%  -75.0%    -0.08
+buy & hold       -5.3%  -98.2%     0.01
+strat 2022+       2.2%  -48.4%     0.05
+B&H 2022+        19.6%  -36.2%     0.56
+timing t -0.21 > 3.78 -> FAIL
+excess Sharpe -0.08 > B&H 0.01 -> FAIL
+hold-out excess Sharpe 0.05 > B&H 0.56 -> FAIL
+MaxDD -75.0% at least 30% smaller than B&H -98.2% -> FAIL
+VERDICT: FAIL

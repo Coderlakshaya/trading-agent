@@ -1,0 +1,13 @@
+B058: VOLFILT on Mexico (EWW) (EWW), 1997-04-16 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 52%; switches/yr 9.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -46.3%     0.23
+buy & hold        8.3%  -64.9%     0.34
+strat 2022+       2.1%  -20.4%    -0.05
+B&H 2022+         9.6%  -31.2%     0.34
+timing t -0.40 > 3.78 -> FAIL
+excess Sharpe 0.23 > B&H 0.34 -> FAIL
+hold-out excess Sharpe -0.05 > B&H 0.34 -> FAIL
+MaxDD -46.3% at least 30% smaller than B&H -64.9% -> FAIL
+VERDICT: FAIL

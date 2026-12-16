@@ -1,0 +1,13 @@
+B061: VOLFILT on Hong Kong (EWH) (EWH), 1997-04-16 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 52%; switches/yr 9.4
+                  CAGR   MaxDD  xSharpe
+strategy          5.7%  -33.0%     0.30
+buy & hold        4.7%  -66.4%     0.22
+strat 2022+       4.0%  -20.5%     0.06
+B&H 2022+         1.9%  -36.3%    -0.00
+timing t 0.60 > 3.78 -> FAIL
+excess Sharpe 0.30 > B&H 0.22 -> PASS
+hold-out excess Sharpe 0.06 > B&H -0.00 -> PASS
+MaxDD -33.0% at least 30% smaller than B&H -66.4% -> PASS
+VERDICT: FAIL

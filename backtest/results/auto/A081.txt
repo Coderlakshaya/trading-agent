@@ -1,0 +1,18 @@
+A081: RSI2 on Nifty FMCG (^CNXFMCG), 2011-11-23 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/side; cash 5.5%/yr
+in market 12%; switches/yr 14.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%   -9.7%    -0.02
+buy & hold       11.3%  -35.6%     0.40
+strat 2022+       5.5%   -7.9%    -0.03
+B&H 2022+         5.5%  -35.6%     0.06
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +7.4% / +25.6%
+  2015-2019: +5.0% / +8.6%
+  2020-2024: +4.6% / +14.0%
+  2025-2029: +5.3% / -7.7%
+timing t 0.47 > 3.68 -> FAIL
+excess Sharpe -0.02 > B&H 0.40 -> FAIL
+hold-out excess Sharpe -0.03 > B&H 0.06 -> FAIL
+MaxDD -9.7% at least 30% smaller than B&H -35.6% -> PASS
+VERDICT: FAIL

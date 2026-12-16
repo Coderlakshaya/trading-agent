@@ -1,0 +1,21 @@
+A080: TSMOM on Germany (EWG) (EWG), 1997-03-18 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 66%; switches/yr 3.9
+                  CAGR   MaxDD  xSharpe
+strategy          5.6%  -36.1%     0.28
+buy & hold        5.6%  -67.6%     0.26
+strat 2022+       5.6%  -19.6%     0.17
+B&H 2022+         5.8%  -40.0%     0.19
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +19.5% / +24.0%
+  2000-2004: +5.4% / -3.9%
+  2005-2009: +12.5% / +6.2%
+  2010-2014: -0.6% / +6.3%
+  2015-2019: +1.9% / +3.8%
+  2020-2024: +1.4% / +4.3%
+  2025-2029: +7.7% / +12.4%
+timing t 0.30 > 3.68 -> FAIL
+excess Sharpe 0.28 > B&H 0.26 -> PASS
+hold-out excess Sharpe 0.17 > B&H 0.19 -> FAIL
+MaxDD -36.1% at least 30% smaller than B&H -67.6% -> PASS
+VERDICT: FAIL

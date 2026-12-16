@@ -1,0 +1,13 @@
+B067: FASTBACK on Nasdaq-100 (QQQ) (QQQ), 1999-12-22 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 80%; switches/yr 7.4
+                  CAGR   MaxDD  xSharpe
+strategy         10.5%  -51.5%     0.52
+buy & hold        8.2%  -83.0%     0.36
+strat 2022+      11.8%  -21.5%     0.50
+B&H 2022+        10.5%  -34.8%     0.37
+timing t 0.82 > 3.78 -> FAIL
+excess Sharpe 0.52 > B&H 0.36 -> PASS
+hold-out excess Sharpe 0.50 > B&H 0.37 -> PASS
+MaxDD -51.5% at least 30% smaller than B&H -83.0% -> PASS
+VERDICT: FAIL
