@@ -1,0 +1,13 @@
+Q040: RSI2 on Poland (EPOL) (EPOL), 2011-03-11 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 12.3
+                  CAGR   MaxDD  xSharpe
+strategy          3.7%  -20.4%     0.29
+buy & hold        3.7%  -63.7%     0.21
+strat 2022+       9.0%   -6.8%     0.50
+B&H 2022+        16.9%  -53.2%     0.54
+timing t 1.22 > 3.84 -> FAIL
+excess Sharpe 0.29 > B&H 0.21 -> PASS
+hold-out excess Sharpe 0.50 > B&H 0.54 -> FAIL
+MaxDD -20.4% at least 30% smaller than B&H -63.7% -> PASS
+VERDICT: FAIL

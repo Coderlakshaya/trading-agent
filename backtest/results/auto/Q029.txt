@@ -1,0 +1,13 @@
+Q029: TREND50 on Nifty 500 (^CRSLDX), 2005-12-12 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/switch
+in market 66%; switches/yr 12.2
+                  CAGR   MaxDD  xSharpe
+strategy         15.3%  -29.2%     0.74
+buy & hold       11.9%  -64.3%     0.39
+strat 2022+       9.3%  -11.8%     0.40
+B&H 2022+        10.2%  -18.8%     0.37
+timing t 2.31 > 3.84 -> FAIL
+excess Sharpe 0.74 > B&H 0.39 -> PASS
+hold-out excess Sharpe 0.40 > B&H 0.37 -> PASS
+MaxDD -29.2% at least 30% smaller than B&H -64.3% -> PASS
+VERDICT: FAIL

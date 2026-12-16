@@ -1,0 +1,13 @@
+Q045: TREND50 on Switzerland (EWL) (EWL), 1996-05-29 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 63%; switches/yr 20.1
+                  CAGR   MaxDD  xSharpe
+strategy          2.2%  -55.0%     0.06
+buy & hold        7.7%  -51.6%     0.35
+strat 2022+       3.3%  -16.5%    -0.00
+B&H 2022+         4.8%  -28.8%     0.13
+timing t -1.40 > 3.84 -> FAIL
+excess Sharpe 0.06 > B&H 0.35 -> FAIL
+hold-out excess Sharpe -0.00 > B&H 0.13 -> FAIL
+MaxDD -55.0% at least 30% smaller than B&H -51.6% -> FAIL
+VERDICT: FAIL

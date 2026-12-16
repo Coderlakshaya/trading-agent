@@ -1,0 +1,13 @@
+Q037: TREND50 on Nifty MNC (^CNXMNC), 2011-04-13 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/switch
+in market 66%; switches/yr 16.4
+                  CAGR   MaxDD  xSharpe
+strategy          9.9%  -17.0%     0.42
+buy & hold       13.1%  -36.0%     0.52
+strat 2022+       8.6%  -10.2%     0.32
+B&H 2022+        10.5%  -23.9%     0.39
+timing t 0.44 > 3.84 -> FAIL
+excess Sharpe 0.42 > B&H 0.52 -> FAIL
+hold-out excess Sharpe 0.32 > B&H 0.39 -> FAIL
+MaxDD -17.0% at least 30% smaller than B&H -36.0% -> PASS
+VERDICT: FAIL

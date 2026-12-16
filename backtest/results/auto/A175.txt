@@ -1,0 +1,20 @@
+A175: GOLDEN on US 7-10y Treasuries (IEF) (IEF), 2003-05-15 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 67%; switches/yr 1.4
+                  CAGR   MaxDD  xSharpe
+strategy          2.7%  -10.5%     0.19
+buy & hold        3.1%  -23.9%     0.23
+strat 2022+       1.5%   -7.8%    -0.54
+B&H 2022+        -1.4%  -18.8%    -0.65
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: -0.2% / +3.5%
+  2005-2009: +4.0% / +5.1%
+  2010-2014: +4.1% / +6.1%
+  2015-2019: +1.7% / +2.8%
+  2020-2024: +1.9% / -1.5%
+  2025-2029: +2.3% / +3.5%
+timing t -0.04 > 3.68 -> FAIL
+excess Sharpe 0.19 > B&H 0.23 -> FAIL
+hold-out excess Sharpe -0.54 > B&H -0.65 -> PASS
+MaxDD -10.5% at least 30% smaller than B&H -23.9% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q046: 4 lowest-volatility of 14 Nifty sectors, 2012-03-01 -> 2026-12-16
+rule: Each month hold the 4 Nifty sector indices with the lowest 1-year daily volatility, equal weight; benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-16): ^CNXCONSUM, ^CNXINFRA, ^CNXPHARMA, ^CNXPSE
+                  CAGR   MaxDD  xSharpe
+strategy         14.4%  -30.6%     0.63
+benchmark        11.9%  -41.1%     0.43
+strat 2022+      11.8%  -22.4%     0.51
+bench 2022+      13.4%  -21.7%     0.55
+Sharpe-difference z 1.49 > 3.84 -> FAIL
+hold-out excess Sharpe 0.51 > benchmark 0.55 -> FAIL
+MaxDD -30.6% at least 20% smaller than benchmark -41.1% -> PASS
+CAGR 14.4% no more than 2 points below benchmark 11.9% -> PASS
+VERDICT: FAIL

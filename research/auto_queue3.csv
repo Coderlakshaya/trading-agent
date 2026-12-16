@@ -27,26 +27,26 @@ Q025,25,TREND50,XLE,US Energy (XLE),us,done,FAIL,2026-12-16
 Q026,26,TREND50,XLP,US Consumer staples (XLP),us,done,FAIL,2026-12-16
 Q027,27,TREND50,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-16
 Q028,28,TREND50,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-12-16
-Q029,29,TREND50,^CRSLDX,Nifty 500,india,queued,,2026-12-16
-Q030,30,TREND100,^CNXREALTY,Nifty Realty,india,queued,,2026-12-16
-Q031,31,RSI2,XLB,US Materials (XLB),us,queued,,2026-12-16
-Q032,32,TREND100,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
-Q033,33,TREND100,^CRSLDX,Nifty 500,india,queued,,2026-12-16
-Q034,34,RSI2,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
-Q035,35,TREND50,THD,Thailand (THD),intl,queued,,2026-12-16
-Q036,36,TREND100,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
-Q037,37,TREND50,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
-Q038,38,TREND100,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-16
-Q039,39,RSI2,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
-Q040,40,RSI2,EPOL,Poland (EPOL),intl,queued,,2026-12-16
-Q041,41,RSI2,^CRSLDX,Nifty 500,india,queued,,2026-12-16
-Q042,42,RSI2,THD,Thailand (THD),intl,queued,,2026-12-16
-Q043,43,TREND50,EWP,Spain (EWP),intl,queued,,2026-12-16
-Q044,44,RSI2,ECH,Chile (ECH),intl,queued,,2026-12-16
-Q045,45,TREND50,EWL,Switzerland (EWL),intl,queued,,2026-12-16
-Q046,46,LOWVOL_INDIA_SECTOR,-,4 lowest-volatility of 14 Nifty sectors,india,queued,,2026-12-16
-Q047,47,RSI2,EIDO,Indonesia (EIDO),intl,queued,,2026-12-16
-Q048,48,TREND50,VGK,Europe (VGK),intl,queued,,2026-12-16
+Q029,29,TREND50,^CRSLDX,Nifty 500,india,done,FAIL,2026-12-16
+Q030,30,TREND100,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-16
+Q031,31,RSI2,XLB,US Materials (XLB),us,done,FAIL,2026-12-16
+Q032,32,TREND100,^CNXINFRA,Nifty Infrastructure,india,done,FAIL,2026-12-16
+Q033,33,TREND100,^CRSLDX,Nifty 500,india,done,FAIL,2026-12-16
+Q034,34,RSI2,^CNXPSE,Nifty PSE,india,done,FAIL,2026-12-16
+Q035,35,TREND50,THD,Thailand (THD),intl,done,FAIL,2026-12-16
+Q036,36,TREND100,^NSMIDCP,Nifty Next 50,india,done,FAIL,2026-12-16
+Q037,37,TREND50,^CNXMNC,Nifty MNC,india,done,FAIL,2026-12-16
+Q038,38,TREND100,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-16
+Q039,39,RSI2,^CNXINFRA,Nifty Infrastructure,india,done,FAIL,2026-12-16
+Q040,40,RSI2,EPOL,Poland (EPOL),intl,done,FAIL,2026-12-16
+Q041,41,RSI2,^CRSLDX,Nifty 500,india,done,FAIL,2026-12-16
+Q042,42,RSI2,THD,Thailand (THD),intl,done,FAIL,2026-12-16
+Q043,43,TREND50,EWP,Spain (EWP),intl,done,FAIL,2026-12-16
+Q044,44,RSI2,ECH,Chile (ECH),intl,done,FAIL,2026-12-16
+Q045,45,TREND50,EWL,Switzerland (EWL),intl,done,FAIL,2026-12-16
+Q046,46,LOWVOL_INDIA_SECTOR,-,4 lowest-volatility of 14 Nifty sectors,india,done,FAIL,2026-12-16
+Q047,47,RSI2,EIDO,Indonesia (EIDO),intl,done,FAIL,2026-12-16
+Q048,48,TREND50,VGK,Europe (VGK),intl,done,FAIL,2026-12-16
 Q049,49,RSI2,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
 Q050,50,TREND100,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
 Q051,51,TREND50,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-16

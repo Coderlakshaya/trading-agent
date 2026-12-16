@@ -1,0 +1,19 @@
+A167: GOLDEN on US real estate (VNQ) (VNQ), 2005-07-15 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 1.4
+                  CAGR   MaxDD  xSharpe
+strategy          3.5%  -46.8%     0.18
+buy & hold        6.5%  -73.1%     0.30
+strat 2022+      -4.4%  -32.3%    -0.62
+B&H 2022+        -0.4%  -34.0%    -0.14
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +9.0% / -1.1%
+  2010-2014: +11.8% / +17.0%
+  2015-2019: +2.0% / +7.2%
+  2020-2024: -6.5% / +3.0%
+  2025-2029: +1.0% / +6.7%
+timing t -0.80 > 3.68 -> FAIL
+excess Sharpe 0.18 > B&H 0.30 -> FAIL
+hold-out excess Sharpe -0.62 > B&H -0.14 -> FAIL
+MaxDD -46.8% at least 30% smaller than B&H -73.1% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,18 @@
+A174: TREND50 on Nifty Auto (^CNXAUTO), 2011-09-23 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 64%; switches/yr 15.9
+                  CAGR   MaxDD  xSharpe
+strategy         13.7%  -25.7%     0.58
+buy & hold       15.1%  -62.4%     0.51
+strat 2022+      15.2%  -18.8%     0.67
+B&H 2022+        22.0%  -28.2%     0.84
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +21.7% / +30.3%
+  2015-2019: +1.4% / -0.1%
+  2020-2024: +24.6% / +23.3%
+  2025-2029: +7.5% / +12.4%
+timing t 1.03 > 3.68 -> FAIL
+excess Sharpe 0.58 > B&H 0.51 -> PASS
+hold-out excess Sharpe 0.67 > B&H 0.84 -> FAIL
+MaxDD -25.7% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL

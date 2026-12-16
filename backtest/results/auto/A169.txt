@@ -1,0 +1,20 @@
+A169: TREND50 on US 7-10y Treasuries (IEF) (IEF), 2002-10-09 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 59%; switches/yr 19.4
+                  CAGR   MaxDD  xSharpe
+strategy          2.0%  -14.5%     0.08
+buy & hold        3.2%  -23.9%     0.25
+strat 2022+       0.7%   -7.2%    -0.60
+B&H 2022+        -1.4%  -18.8%    -0.65
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +1.4% / +4.4%
+  2005-2009: +3.7% / +5.1%
+  2010-2014: +2.7% / +6.1%
+  2015-2019: +1.1% / +2.8%
+  2020-2024: +1.9% / -1.5%
+  2025-2029: -0.9% / +3.5%
+timing t 0.51 > 3.68 -> FAIL
+excess Sharpe 0.08 > B&H 0.25 -> FAIL
+hold-out excess Sharpe -0.60 > B&H -0.65 -> PASS
+MaxDD -14.5% at least 30% smaller than B&H -23.9% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,20 @@
+A164: GOLDEN on Russell 2000 (IWM) (IWM), 2001-03-14 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 1.5
+                  CAGR   MaxDD  xSharpe
+strategy          2.5%  -49.8%     0.13
+buy & hold        8.3%  -58.6%     0.38
+strat 2022+       0.5%  -24.7%    -0.14
+B&H 2022+         4.3%  -27.5%     0.12
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: -0.1% / +10.6%
+  2005-2009: +0.1% / +0.5%
+  2010-2014: +9.1% / +15.6%
+  2015-2019: +5.9% / +8.2%
+  2020-2024: -4.1% / +7.3%
+  2025-2029: +6.9% / +9.4%
+timing t -1.61 > 3.68 -> FAIL
+excess Sharpe 0.13 > B&H 0.38 -> FAIL
+hold-out excess Sharpe -0.14 > B&H 0.12 -> FAIL
+MaxDD -49.8% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q044: RSI2 on Chile (ECH) (ECH), 2008-09-08 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 9%; switches/yr 11.5
+                  CAGR   MaxDD  xSharpe
+strategy          1.2%  -25.6%    -0.00
+buy & hold        1.5%  -74.1%     0.14
+strat 2022+       2.2%  -18.8%    -0.14
+B&H 2022+        12.9%  -28.6%     0.44
+timing t 0.15 > 3.84 -> FAIL
+excess Sharpe -0.00 > B&H 0.14 -> FAIL
+hold-out excess Sharpe -0.14 > B&H 0.44 -> FAIL
+MaxDD -25.6% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

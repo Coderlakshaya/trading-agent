@@ -1,0 +1,19 @@
+A170: TREND200 on Gold (GLD) (GLD), 2005-09-06 -> 2026-12-16
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 68%; switches/yr 7.6
+                  CAGR   MaxDD  xSharpe
+strategy          8.1%  -35.0%     0.48
+buy & hold        9.9%  -45.6%     0.51
+strat 2022+      16.1%  -20.6%     0.73
+B&H 2022+        14.3%  -34.9%     0.58
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +14.9% / +22.8%
+  2010-2014: +3.2% / +1.1%
+  2015-2019: +3.3% / +4.7%
+  2020-2024: +4.9% / +11.1%
+  2025-2029: +29.2% / +17.5%
+timing t 0.75 > 3.68 -> FAIL
+excess Sharpe 0.48 > B&H 0.51 -> FAIL
+hold-out excess Sharpe 0.73 > B&H 0.58 -> PASS
+MaxDD -35.0% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

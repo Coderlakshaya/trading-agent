@@ -1,0 +1,13 @@
+Q034: RSI2 on Nifty PSE (^CNXPSE), 2011-11-23 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/switch
+in market 10%; switches/yr 10.9
+                  CAGR   MaxDD  xSharpe
+strategy          4.9%  -10.0%    -0.07
+buy & hold        8.8%  -54.6%     0.24
+strat 2022+       6.3%   -8.7%     0.11
+B&H 2022+        20.6%  -31.3%     0.74
+timing t 0.05 > 3.84 -> FAIL
+excess Sharpe -0.07 > B&H 0.24 -> FAIL
+hold-out excess Sharpe 0.11 > B&H 0.74 -> FAIL
+MaxDD -10.0% at least 30% smaller than B&H -54.6% -> PASS
+VERDICT: FAIL
