@@ -1,0 +1,18 @@
+A138: TSMOM on Nifty Metal (^CNXMETAL), 2012-07-20 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 61%; switches/yr 5.1
+                  CAGR   MaxDD  xSharpe
+strategy         11.5%  -36.2%     0.37
+buy & hold       10.6%  -64.3%     0.31
+strat 2022+       6.9%  -30.2%     0.17
+B&H 2022+        16.7%  -33.7%     0.52
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +7.4% / -2.6%
+  2015-2019: +6.3% / +1.1%
+  2020-2024: +25.0% / +26.1%
+  2025-2029: -1.2% / +16.9%
+timing t 0.79 > 3.68 -> FAIL
+excess Sharpe 0.37 > B&H 0.31 -> PASS
+hold-out excess Sharpe 0.17 > B&H 0.52 -> FAIL
+MaxDD -36.2% at least 30% smaller than B&H -64.3% -> PASS
+VERDICT: FAIL

@@ -139,26 +139,26 @@ A132,132,RSI2,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
 A133,133,RSI2,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-14
 A134,134,TSMOM,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
 A135,135,TSMOM,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
-A136,136,TREND200,SLV,Silver (SLV),commodity,queued,,2026-12-14
-A137,137,TSMOM,FXI,China large caps (FXI),intl,queued,,2026-12-14
-A138,138,TSMOM,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
-A139,139,GOLDEN,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
-A140,140,TREND200,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-14
-A141,141,GOLDEN,USO,Oil (USO),commodity,queued,,2026-12-14
-A142,142,TSMOM,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
-A143,143,GOLDEN,EWC,Canada (EWC),intl,queued,,2026-12-14
-A144,144,GOLDEN,EWH,Hong Kong (EWH),intl,queued,,2026-12-14
-A145,145,TREND200,EWJ,Japan (EWJ),intl,queued,,2026-12-14
-A146,146,GOLDEN,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
-A147,147,TSMOM,USO,Oil (USO),commodity,queued,,2026-12-14
-A148,148,TREND200,LQD,US corporate bonds (LQD),bond,queued,,2026-12-14
-A149,149,TSMOM,SPY,S&P 500 (SPY),us,queued,,2026-12-14
-A150,150,RSI2,EWW,Mexico (EWW),intl,queued,,2026-12-14
-A151,151,TREND50,HYG,US high yield (HYG),bond,queued,,2026-12-14
-A152,152,TSMOM,^CNXIT,Nifty IT,india,queued,,2026-12-14
-A153,153,RSI2,SLV,Silver (SLV),commodity,queued,,2026-12-14
-A154,154,TREND200,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
-A155,155,GOLDEN,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
+A136,136,TREND200,SLV,Silver (SLV),commodity,done,FAIL,2026-12-14
+A137,137,TSMOM,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
+A138,138,TSMOM,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-14
+A139,139,GOLDEN,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-14
+A140,140,TREND200,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-14
+A141,141,GOLDEN,USO,Oil (USO),commodity,done,FAIL,2026-12-14
+A142,142,TSMOM,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-14
+A143,143,GOLDEN,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
+A144,144,GOLDEN,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
+A145,145,TREND200,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-14
+A146,146,GOLDEN,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-14
+A147,147,TSMOM,USO,Oil (USO),commodity,done,FAIL,2026-12-14
+A148,148,TREND200,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-14
+A149,149,TSMOM,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-14
+A150,150,RSI2,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
+A151,151,TREND50,HYG,US high yield (HYG),bond,done,FAIL,2026-12-14
+A152,152,TSMOM,^CNXIT,Nifty IT,india,done,FAIL,2026-12-14
+A153,153,RSI2,SLV,Silver (SLV),commodity,done,FAIL,2026-12-14
+A154,154,TREND200,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-14
+A155,155,GOLDEN,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-14
 A156,156,TREND200,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
 A157,157,RSI2,HYG,US high yield (HYG),bond,queued,,2026-12-14
 A158,158,GOLDEN,^NSEI,Nifty 50,india,queued,,2026-12-14

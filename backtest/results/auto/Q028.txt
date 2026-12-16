@@ -1,0 +1,13 @@
+Q028: TREND50 on Nifty Financial Services (NIFTY_FIN_SERVICE.NS), 2011-11-23 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/switch
+in market 64%; switches/yr 14.8
+                  CAGR   MaxDD  xSharpe
+strategy         15.0%  -18.7%     0.67
+buy & hold       15.3%  -43.5%     0.51
+strat 2022+       5.2%  -16.6%     0.02
+B&H 2022+        10.9%  -19.7%     0.37
+timing t 1.33 > 3.84 -> FAIL
+excess Sharpe 0.67 > B&H 0.51 -> PASS
+hold-out excess Sharpe 0.02 > B&H 0.37 -> FAIL
+MaxDD -18.7% at least 30% smaller than B&H -43.5% -> PASS
+VERDICT: FAIL

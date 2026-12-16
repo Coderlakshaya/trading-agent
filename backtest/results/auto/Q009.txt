@@ -1,0 +1,13 @@
+Q009: TREND50 on Italy (EWI) (EWI), 1996-05-29 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 59%; switches/yr 17.3
+                  CAGR   MaxDD  xSharpe
+strategy          3.2%  -58.3%     0.14
+buy & hold        6.1%  -70.4%     0.27
+strat 2022+       9.4%  -23.7%     0.42
+B&H 2022+        14.1%  -35.0%     0.54
+timing t -0.39 > 3.84 -> FAIL
+excess Sharpe 0.14 > B&H 0.27 -> FAIL
+hold-out excess Sharpe 0.42 > B&H 0.54 -> FAIL
+MaxDD -58.3% at least 30% smaller than B&H -70.4% -> FAIL
+VERDICT: FAIL

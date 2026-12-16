@@ -1,0 +1,13 @@
+Q027: TREND50 on Malaysia (EWM) (EWM), 1996-05-29 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 55%; switches/yr 17.1
+                  CAGR   MaxDD  xSharpe
+strategy          7.1%  -38.1%     0.35
+buy & hold        1.4%  -89.2%     0.10
+strat 2022+       6.8%  -13.1%     0.31
+B&H 2022+         2.7%  -22.2%    -0.02
+timing t 2.10 > 3.84 -> FAIL
+excess Sharpe 0.35 > B&H 0.10 -> PASS
+hold-out excess Sharpe 0.31 > B&H -0.02 -> PASS
+MaxDD -38.1% at least 30% smaller than B&H -89.2% -> PASS
+VERDICT: FAIL

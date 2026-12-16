@@ -7,26 +7,26 @@ Q005,5,RSI2,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-16
 Q006,6,TREND50,^CNXINFRA,Nifty Infrastructure,india,done,FAIL,2026-12-16
 Q007,7,TREND50,XLF,US Financials (XLF),us,done,FAIL,2026-12-16
 Q008,8,RSI2,EWN,Netherlands (EWN),intl,done,FAIL,2026-12-16
-Q009,9,TREND50,EWI,Italy (EWI),intl,queued,,2026-12-16
-Q010,10,RSI2,EWP,Spain (EWP),intl,queued,,2026-12-16
-Q011,11,RSI2,XLV,US Health care (XLV),us,queued,,2026-12-16
-Q012,12,TREND50,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
-Q013,13,TREND100,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
-Q014,14,RISKPAR_GLOBAL,-,Inverse-volatility mix of 8 asset-class ETFs,us,queued,,2026-12-16
-Q015,15,TREND50,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
-Q016,16,RSI2,EWS,Singapore (EWS),intl,queued,,2026-12-16
-Q017,17,RSI2,EWK,Belgium (EWK),intl,queued,,2026-12-16
-Q018,18,RSI2,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-16
-Q019,19,TREND50,XLB,US Materials (XLB),us,queued,,2026-12-16
-Q020,20,RISKPAR_INDIA_SECTOR,-,Inverse-volatility mix of 14 Nifty sectors,india,queued,,2026-12-16
-Q021,21,TREND100,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-16
-Q022,22,TREND50,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
-Q023,23,TREND100,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
-Q024,24,TREND50,XLU,US Utilities (XLU),us,queued,,2026-12-16
-Q025,25,TREND50,XLE,US Energy (XLE),us,queued,,2026-12-16
-Q026,26,TREND50,XLP,US Consumer staples (XLP),us,queued,,2026-12-16
-Q027,27,TREND50,EWM,Malaysia (EWM),intl,queued,,2026-12-16
-Q028,28,TREND50,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
+Q009,9,TREND50,EWI,Italy (EWI),intl,done,FAIL,2026-12-16
+Q010,10,RSI2,EWP,Spain (EWP),intl,done,FAIL,2026-12-16
+Q011,11,RSI2,XLV,US Health care (XLV),us,done,FAIL,2026-12-16
+Q012,12,TREND50,^CNXPSUBANK,Nifty PSU Bank,india,done,FAIL,2026-12-16
+Q013,13,TREND100,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-12-16
+Q014,14,RISKPAR_GLOBAL,-,Inverse-volatility mix of 8 asset-class ETFs,us,done,FAIL,2026-12-16
+Q015,15,TREND50,^CNXPSE,Nifty PSE,india,done,FAIL,2026-12-16
+Q016,16,RSI2,EWS,Singapore (EWS),intl,done,FAIL,2026-12-16
+Q017,17,RSI2,EWK,Belgium (EWK),intl,done,FAIL,2026-12-16
+Q018,18,RSI2,XLY,US Consumer discretionary (XLY),us,done,FAIL,2026-12-16
+Q019,19,TREND50,XLB,US Materials (XLB),us,done,FAIL,2026-12-16
+Q020,20,RISKPAR_INDIA_SECTOR,-,Inverse-volatility mix of 14 Nifty sectors,india,done,FAIL,2026-12-16
+Q021,21,TREND100,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-16
+Q022,22,TREND50,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-16
+Q023,23,TREND100,^CNXPSUBANK,Nifty PSU Bank,india,done,FAIL,2026-12-16
+Q024,24,TREND50,XLU,US Utilities (XLU),us,done,FAIL,2026-12-16
+Q025,25,TREND50,XLE,US Energy (XLE),us,done,FAIL,2026-12-16
+Q026,26,TREND50,XLP,US Consumer staples (XLP),us,done,FAIL,2026-12-16
+Q027,27,TREND50,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-16
+Q028,28,TREND50,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-12-16
 Q029,29,TREND50,^CRSLDX,Nifty 500,india,queued,,2026-12-16
 Q030,30,TREND100,^CNXREALTY,Nifty Realty,india,queued,,2026-12-16
 Q031,31,RSI2,XLB,US Materials (XLB),us,queued,,2026-12-16

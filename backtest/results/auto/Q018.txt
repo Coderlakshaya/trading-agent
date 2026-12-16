@@ -1,0 +1,13 @@
+Q018: RSI2 on US Consumer discretionary (XLY) (XLY), 1999-10-08 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 12%; switches/yr 17.3
+                  CAGR   MaxDD  xSharpe
+strategy          6.4%  -15.0%     0.62
+buy & hold        9.3%  -59.0%     0.42
+strat 2022+       7.7%   -9.7%     0.52
+B&H 2022+         2.9%  -39.4%     0.08
+timing t 3.26 > 3.84 -> FAIL
+excess Sharpe 0.62 > B&H 0.42 -> PASS
+hold-out excess Sharpe 0.52 > B&H 0.08 -> PASS
+MaxDD -15.0% at least 30% smaller than B&H -59.0% -> PASS
+VERDICT: FAIL

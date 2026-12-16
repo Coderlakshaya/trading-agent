@@ -1,0 +1,13 @@
+Q013: TREND100 on Nifty Financial Services (NIFTY_FIN_SERVICE.NS), 2012-02-06 -> 2026-12-16
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 70%; switches/yr 9.7
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -22.7%     0.38
+buy & hold       14.3%  -43.5%     0.47
+strat 2022+       5.2%  -12.0%     0.02
+B&H 2022+        10.9%  -19.7%     0.37
+timing t -0.20 > 3.84 -> FAIL
+excess Sharpe 0.38 > B&H 0.47 -> FAIL
+hold-out excess Sharpe 0.02 > B&H 0.37 -> FAIL
+MaxDD -22.7% at least 30% smaller than B&H -43.5% -> PASS
+VERDICT: FAIL

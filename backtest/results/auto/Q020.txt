@@ -1,0 +1,13 @@
+Q020: Inverse-volatility mix of 14 Nifty sectors, 2012-03-01 -> 2026-12-16
+rule: Each month weight every eligible Nifty sector index by 1 / its 1-year daily volatility; benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-16): NIFTY_FIN_SERVICE.NS, ^CNXAUTO, ^CNXCONSUM, ^CNXENERGY, ^CNXFMCG, ^CNXINFRA, ^CNXIT, ^CNXMETAL, ^CNXMNC, ^CNXPHARMA, ^CNXPSE, ^CNXPSUBANK, ^CNXREALTY, ^NSEBANK
+                  CAGR   MaxDD  xSharpe
+strategy         12.5%  -38.3%     0.48
+benchmark        11.9%  -41.1%     0.43
+strat 2022+      12.9%  -21.3%     0.54
+bench 2022+      13.4%  -21.7%     0.55
+Sharpe-difference z 2.07 > 3.84 -> FAIL
+hold-out excess Sharpe 0.54 > benchmark 0.55 -> FAIL
+MaxDD -38.3% at least 20% smaller than benchmark -41.1% -> FAIL
+CAGR 12.5% no more than 2 points below benchmark 11.9% -> PASS
+VERDICT: FAIL

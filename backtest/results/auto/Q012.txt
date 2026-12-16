@@ -1,0 +1,13 @@
+Q012: TREND50 on Nifty PSU Bank (^CNXPSUBANK), 2011-04-13 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/switch
+in market 53%; switches/yr 15.9
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -40.2%     0.31
+buy & hold        4.9%  -76.4%     0.14
+strat 2022+      16.4%  -26.8%     0.56
+B&H 2022+        30.7%  -29.7%     0.92
+timing t 1.45 > 3.84 -> FAIL
+excess Sharpe 0.31 > B&H 0.14 -> PASS
+hold-out excess Sharpe 0.56 > B&H 0.92 -> FAIL
+MaxDD -40.2% at least 30% smaller than B&H -76.4% -> PASS
+VERDICT: FAIL

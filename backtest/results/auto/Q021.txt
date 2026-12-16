@@ -1,0 +1,13 @@
+Q021: TREND100 on Nifty FMCG (^CNXFMCG), 2011-06-24 -> 2026-12-16
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 66%; switches/yr 15.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.1%  -26.2%     0.02
+buy & hold       11.3%  -35.6%     0.40
+strat 2022+       4.0%  -20.1%    -0.10
+B&H 2022+         5.5%  -35.6%     0.06
+timing t -1.17 > 3.84 -> FAIL
+excess Sharpe 0.02 > B&H 0.40 -> FAIL
+hold-out excess Sharpe -0.10 > B&H 0.06 -> FAIL
+MaxDD -26.2% at least 30% smaller than B&H -35.6% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q010: RSI2 on Spain (EWP) (EWP), 1996-12-31 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 9%; switches/yr 12.6
+                  CAGR   MaxDD  xSharpe
+strategy          4.4%  -14.1%     0.33
+buy & hold        7.7%  -61.2%     0.33
+strat 2022+       7.3%   -6.6%     0.46
+B&H 2022+        19.1%  -28.0%     0.76
+timing t 1.80 > 3.84 -> FAIL
+excess Sharpe 0.33 > B&H 0.33 -> PASS
+hold-out excess Sharpe 0.46 > B&H 0.76 -> FAIL
+MaxDD -14.1% at least 30% smaller than B&H -61.2% -> PASS
+VERDICT: FAIL

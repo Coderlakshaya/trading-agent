@@ -1,0 +1,19 @@
+A147: TSMOM on Oil (USO) (USO), 2007-04-13 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 49%; switches/yr 9.7
+                  CAGR   MaxDD  xSharpe
+strategy         -1.4%  -79.4%    -0.01
+buy & hold       -5.6%  -98.2%    -0.00
+strat 2022+       7.0%  -50.2%     0.25
+B&H 2022+        19.6%  -36.2%     0.56
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +3.0% / -9.6%
+  2010-2014: -13.3% / -12.3%
+  2015-2019: -1.1% / -8.9%
+  2020-2024: +2.4% / -5.9%
+  2025-2029: +16.6% / +33.0%
+timing t 0.10 > 3.68 -> FAIL
+excess Sharpe -0.01 > B&H -0.00 -> FAIL
+hold-out excess Sharpe 0.25 > B&H 0.56 -> FAIL
+MaxDD -79.4% at least 30% smaller than B&H -98.2% -> FAIL
+VERDICT: FAIL

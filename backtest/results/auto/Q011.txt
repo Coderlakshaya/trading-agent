@@ -1,0 +1,13 @@
+Q011: RSI2 on US Health care (XLV) (XLV), 1999-10-08 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 12%; switches/yr 16.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.6%  -16.9%     0.29
+buy & hold        8.8%  -39.2%     0.45
+strat 2022+       5.1%   -5.8%     0.25
+B&H 2022+         6.4%  -17.1%     0.22
+timing t 1.48 > 3.84 -> FAIL
+excess Sharpe 0.29 > B&H 0.45 -> FAIL
+hold-out excess Sharpe 0.25 > B&H 0.22 -> PASS
+MaxDD -16.9% at least 30% smaller than B&H -39.2% -> PASS
+VERDICT: FAIL

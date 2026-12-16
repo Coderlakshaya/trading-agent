@@ -1,0 +1,20 @@
+A148: TREND200 on US corporate bonds (LQD) (LQD), 2003-05-15 -> 2026-12-16
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 72%; switches/yr 6.4
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%   -9.4%     0.32
+buy & hold        3.9%  -25.0%     0.29
+strat 2022+       0.8%   -7.4%    -0.56
+B&H 2022+        -0.9%  -22.7%    -0.51
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +2.3% / +5.1%
+  2005-2009: +3.5% / +4.0%
+  2010-2014: +6.6% / +7.0%
+  2015-2019: +4.1% / +4.9%
+  2020-2024: +0.9% / -0.3%
+  2025-2029: +0.3% / +3.0%
+timing t 0.24 > 3.68 -> FAIL
+excess Sharpe 0.32 > B&H 0.29 -> PASS
+hold-out excess Sharpe -0.56 > B&H -0.51 -> FAIL
+MaxDD -9.4% at least 30% smaller than B&H -25.0% -> PASS
+VERDICT: FAIL

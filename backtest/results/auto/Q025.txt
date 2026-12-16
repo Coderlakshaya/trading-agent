@@ -1,0 +1,13 @@
+Q025: TREND50 on US Energy (XLE) (XLE), 1999-03-08 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 60%; switches/yr 19.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.1%  -58.5%     0.15
+buy & hold        8.8%  -71.3%     0.37
+strat 2022+       5.3%  -36.3%     0.16
+B&H 2022+        19.6%  -26.0%     0.67
+timing t -0.92 > 3.84 -> FAIL
+excess Sharpe 0.15 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.16 > B&H 0.67 -> FAIL
+MaxDD -58.5% at least 30% smaller than B&H -71.3% -> FAIL
+VERDICT: FAIL

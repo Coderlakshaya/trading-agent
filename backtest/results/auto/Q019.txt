@@ -1,0 +1,13 @@
+Q019: TREND50 on US Materials (XLB) (XLB), 1999-03-08 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 63%; switches/yr 18.9
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -39.1%     0.03
+buy & hold        7.9%  -59.8%     0.35
+strat 2022+      -5.8%  -27.5%    -0.71
+B&H 2022+         3.2%  -24.7%     0.05
+timing t -1.61 > 3.84 -> FAIL
+excess Sharpe 0.03 > B&H 0.35 -> FAIL
+hold-out excess Sharpe -0.71 > B&H 0.05 -> FAIL
+MaxDD -39.1% at least 30% smaller than B&H -59.8% -> PASS
+VERDICT: FAIL
