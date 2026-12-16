@@ -238,7 +238,7 @@ def main():
         return
     import os
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if today's batch ran
-        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2")]
+        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2", "auto3")]
         if dates and max(dates) == str(date.today()):
             print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
@@ -252,16 +252,19 @@ def main():
     n1 = a.batch or DAILY_Q1
     summary, _ = run_batch(n1, dry_run=a.dry_run)
     import auto_research2
-    try:                                         # queue 2 (docs/rounds/auto-research-2.md)
-        s2, _ = auto_research2.run_batch(a.batch2 or DAILY_Q2, dry_run=a.dry_run)
+    import auto_research3
+    left2 = sum(1 for r in auto_research2.read_queue() if r["status"] == "queued")
+    nxt = auto_research2 if left2 else auto_research3   # queue 3 takes queue 2's daily slot once it is finished
+    try:                                         # docs/rounds/auto-research-2.md, then auto-research-3.md
+        s2, _ = nxt.run_batch(a.batch2 or DAILY_Q2, dry_run=a.dry_run)
         summary += "\n\n" + s2
     except Exception as e:
-        summary += f"\n\nQueue 2 failed: {e}"[:300]
+        summary += f"\n\n{nxt.__name__} failed: {e}"[:300]
     left1 = sum(1 for r in read_queue() if r["status"] == "queued")
-    left2 = sum(1 for r in auto_research2.read_queue() if r["status"] == "queued")
+    left2 = sum(1 for m in (auto_research2, auto_research3) for r in m.read_queue() if r["status"] == "queued")
     days = max(math.ceil(left1 / DAILY_Q1), math.ceil(left2 / DAILY_Q2))
     if days <= 7:                                # keep the daily research going: ask for the next queue in time
-        summary += (f"\n\nHEADS-UP: the test queues run out in about {days} day(s). Ask Claude for queue 3 "
+        summary += (f"\n\nHEADS-UP: the test queues run out in about {days} day(s). Ask Claude for the next queue "
                     "(new pre-registered ideas) so the daily research doesn't stop.")
     if a.dry_run:
         return
