@@ -60,6 +60,11 @@ def run(dry_run=False) -> int:
                         f"entries. Review it, then /resume {sid} if you want it back.")
     if any(m.startswith("AUTO-PAUSE") for m in msgs):
         dashboard.build(data)                                  # show the pause on the dashboard today
+    try:                                                      # what each tested rule says today (not advice)
+        import signal_sheet
+        msgs.append(signal_sheet.build(data))
+    except Exception as e:                                    # descriptive; never block the paper update
+        print("signal sheet failed:", e)
     if not msgs and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":   # manual run: confirm it works
         msgs.append(f"Cloud check OK ({now:%Y-%m-%d %H:%M} IST): paper trading updated, no new fills or signals. "
                     "Dashboard: https://coderlakshaya.github.io/trading-agent/")

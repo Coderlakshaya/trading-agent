@@ -12,7 +12,7 @@ CLI:
   python agent/assistant.py trades | report          # booked trades / health report vs backtest
   python agent/assistant.py dashboard                # rebuild dashboard/index.html
   python agent/assistant.py serve                    # Telegram bot + daily check
-Telegram: /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
+Telegram: /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
 """
 import json
@@ -112,7 +112,7 @@ def sync_from_cloud():
     try:
         subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, timeout=60, check=True)
         subprocess.run(["git", "checkout", "origin/main", "--", "journal/paper_ledger.json",
-                        "journal/backtest_reference.json", "dashboard/index.html"], cwd=ROOT, timeout=60, check=True)
+                        "journal/backtest_reference.json", "dashboard/index.html", "journal/SIGNALS.md"], cwd=ROOT, timeout=60, check=True)
     except Exception as e:
         print("could not sync from GitHub:", e)
 
@@ -177,8 +177,11 @@ def daily_messages(cfg, navs, today, state) -> list:
 # ---------- telegram ---------------------------------------------------------------------
 def handle(text: str, cfg_loader) -> str:
     cmd, _, arg = text.strip().partition(" ")
-    if cmd in ("/paper", "/trades", "/report", "/pause", "/resume"):
+    if cmd in ("/paper", "/trades", "/report", "/pause", "/resume", "/signals"):
         sync_from_cloud()
+    if cmd == "/signals":
+        import signal_sheet
+        return signal_sheet.latest_text()
     if cmd == "/paper":
         return paper_text()
     if cmd == "/trades":

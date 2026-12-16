@@ -32,6 +32,24 @@ Each booked trade is then reviewed against a reference built by replaying the sa
 
 The full rules and results are in [docs/rounds/](rounds/).
 
+## Signal Sheet
+
+With the 18:30 IST update, Telegram gets a **Signal Sheet**: for each strategy in paper trading, what its tested rule says at the latest close.
+
+| Action | Meaning |
+|---|---|
+| BUY or SELL | the rule changed its mind at this close |
+| HOLD | in the market, nothing changed |
+| STAY OUT or WAIT | out of the market, nothing changed |
+| REBALANCE | a scheduled reset of a fixed mix |
+
+Each line also says **why**, for example how far the price is from the average the rule watches. The full sheet in [journal/SIGNALS.md](../journal/SIGNALS.md) adds:
+- the backtest evidence;
+- the paper result so far;
+- a short note on how the rule works.
+
+Send `/signals` on Telegram to see the latest sheet again. The sheet is rule output, not personal advice: no order is placed, and the decision is yours.
+
 ## Dashboard
 
 ```bash
