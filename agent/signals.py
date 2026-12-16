@@ -62,6 +62,11 @@ def fastback(c):
     return (c > np.minimum(s50, s200)).astype(float).where(c.rolling(200).count() == 200)
 
 
+def trend100(c):
+    """Queue 3. Hold while close > SMA100 (between the 50- and 200-day versions already tested)."""
+    return (c > c.rolling(100).mean()).astype(float).where(c.rolling(100).count() == 100)
+
+
 TEMPLATES = {
     "TREND200": (trend200, "trend", "Hold while the close is above its 200-day SMA, else cash"),
     "TREND50": (trend50, "trend", "Hold while the close is above its 50-day SMA, else cash"),
@@ -73,5 +78,7 @@ TEMPLATES = {
                                                 "percentile of the past year, else cash"),
     "FASTBACK": (fastback, "trend", "Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash"),
     "SAFE200": (trend200, "trend + safe haven", "Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash"),
+    # ---- queue 3 (docs/rounds/auto-research-3.md) ----
+    "TREND100": (trend100, "trend", "Hold while the close is above its 100-day SMA, else cash"),
 }
 ALT = {"SAFE200": "IEF"}          # what a template holds when out of the market (default: cash)

@@ -29,12 +29,13 @@ SAFE_CLASSES = {"us", "intl", "commodity", "reit", "crypto"}
 SPIKE = 0.25
 
 
-def read_queue():
-    return list(csv.DictReader(open(QUEUE))) if QUEUE.exists() else []
+def read_queue(path=None):
+    path = path or QUEUE
+    return list(csv.DictReader(open(path))) if path.exists() else []
 
 
-def write_queue(rows):
-    with open(QUEUE, "w", newline="") as f:
+def write_queue(rows, path=None):
+    with open(path or QUEUE, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=ar.QCOLS)
         w.writeheader()
         w.writerows(rows)
@@ -64,7 +65,7 @@ def table(rows):
             *(f"{n:14s}{s['cagr']:8.1%}{s['dd']:8.1%}{s['sh']:9.2f}" for n, s in rows)]
 
 
-def run_single(q):
+def run_single(q, BAR=BAR):
     t, sym, cls = q["template"], q["symbol"], q["asset_class"]
     per = 365 if cls == "crypto" else 252
     c = bt.load_full(sym).Close.dropna()
@@ -121,7 +122,7 @@ def loader(sym):
         return None
 
 
-def run_portfolio(q):
+def run_portfolio(q, BAR=BAR):
     name, cls = q["template"], q["asset_class"]
     p = pf.PORTFOLIOS[name]
     closes = pf.load_closes(name, loader)
@@ -152,17 +153,21 @@ def run_portfolio(q):
             "family": p["family"], "rules": p["desc"]}
 
 
-def run_batch(n, dry_run=False):
-    rows = read_queue()
+def run_batch(n, dry_run=False, queue=None, bar=BAR, rnd="auto2", source="docs/rounds/auto-research-2.md",
+              title="Queue 2 (new ideas)", runner=None):
+    """Run the next n tests of a queue. Queue 3 calls this with its own file, bar, round and runner."""
+    queue = queue or QUEUE
+    rows = read_queue(queue)
     todo = sorted((r for r in rows if r["status"] == "queued"), key=lambda r: int(r["order"]))[:n]
     if not todo:
-        return "Queue 2 is finished. A new queue needs a new pre-registered document.", []
+        return f"{title.split(' (')[0]} is finished. A new queue needs a new pre-registered document.", []
     reg = list(csv.DictReader(open(ar.REGISTRY)))
     cols = list(reg[0].keys())
     done, passes, skipped = [], [], []
     for q in todo:
         try:
-            res = run_portfolio(q) if q["template"] in pf.PORTFOLIOS else run_single(q)
+            res = (runner(q) if runner else
+                   run_portfolio(q, bar) if q["template"] in pf.PORTFOLIOS else run_single(q, bar))
         except Exception as e:
             res = {"skip": f"error: {e}"[:150]}
         if "skip" in res:
@@ -173,12 +178,12 @@ def run_batch(n, dry_run=False):
         print(res["text"].splitlines()[0], "->", "PASS" if res["passed"] else "FAIL")
         q["status"], q["note"] = "done", ("PASS" if res["passed"] else "FAIL")
         name = q["label"] if q["template"] in pf.PORTFOLIOS else f"{q['template']} on {q['label']}"
-        reg.append({"id": q["id"], "round": "auto2", "date": str(date.today()), "name": name, "market": q["label"],
+        reg.append({"id": q["id"], "round": rnd, "date": str(date.today()), "name": name, "market": q["label"],
                     "family": res["family"], "rules": res["rules"],
-                    "pass_bar": f"t > {BAR:.2f}; xSharpe beats benchmark full and 2022+; drawdown criterion",
+                    "pass_bar": res.get("bar_text", f"t > {bar:.2f}; xSharpe beats benchmark full and 2022+; drawdown criterion"),
                     "key_result": res["key"], "verdict": "PASS" if res["passed"] else "FAIL",
                     "status": "paper trading (auto)" if res["passed"] else "rejected", "lesson": "",
-                    "source": "docs/rounds/auto-research-2.md"})
+                    "source": source})
         done.append((q, res))
         if res["passed"]:
             passes.append((q, res))
@@ -187,8 +192,8 @@ def run_batch(n, dry_run=False):
             (ar.OUTDIR / f"{q['id']}.txt").write_text(res["text"] + "\n")
     left = sum(1 for r in rows if r["status"] == "queued")
     if dry_run:
-        return f"DRY RUN queue 2: {len(done)} tested, {len(passes)} passed, {len(skipped)} skipped (nothing saved)", passes
-    write_queue(rows)
+        return f"DRY RUN {title}: {len(done)} tested, {len(passes)} passed, {len(skipped)} skipped (nothing saved)", passes
+    write_queue(rows, queue)
     with open(ar.REGISTRY, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
@@ -199,8 +204,8 @@ def run_batch(n, dry_run=False):
             kind = "portfolio" if q["template"] in pf.PORTFOLIOS else "single"
             paper.add_auto(q["id"], q["template"], q["symbol"], q["label"], q["asset_class"], res["bt_dd"],
                            alt=signals.ALT.get(q["template"]), kind=kind)
-    summary = [f"Queue 2 (new ideas): {len(done)} tests, {len(passes)} passed, {len(skipped)} skipped. "
-               f"Bar t > {BAR:.2f}. {sum(1 for r in rows if r['status'] == 'done')} done, {left} left."]
+    summary = [f"{title}: {len(done)} tests, {len(passes)} passed, {len(skipped)} skipped. "
+               f"Bar t > {bar:.2f}. {sum(1 for r in rows if r['status'] == 'done')} done, {left} left."]
     summary += [f"PASS {q['id']} {q['template']} {q['label']}: {res['key']} -> added to paper trading" for q, res in passes]
     best = sorted(done, key=lambda x: -(x[1]["t"] if x[1]["t"] == x[1]["t"] else -99))[:3]
     if not passes and best:

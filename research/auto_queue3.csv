@@ -1,0 +1,89 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+Q001,1,RSI2,EWM,Malaysia (EWM),intl,queued,,2026-12-16
+Q002,2,TREND50,EWS,Singapore (EWS),intl,queued,,2026-12-16
+Q003,3,TREND100,^CNXIT,Nifty IT,india,queued,,2026-12-16
+Q004,4,RSI2,TUR,Turkey (TUR),intl,queued,,2026-12-16
+Q005,5,RSI2,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
+Q006,6,TREND50,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
+Q007,7,TREND50,XLF,US Financials (XLF),us,queued,,2026-12-16
+Q008,8,RSI2,EWN,Netherlands (EWN),intl,queued,,2026-12-16
+Q009,9,TREND50,EWI,Italy (EWI),intl,queued,,2026-12-16
+Q010,10,RSI2,EWP,Spain (EWP),intl,queued,,2026-12-16
+Q011,11,RSI2,XLV,US Health care (XLV),us,queued,,2026-12-16
+Q012,12,TREND50,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
+Q013,13,TREND100,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
+Q014,14,RISKPAR_GLOBAL,-,Inverse-volatility mix of 8 asset-class ETFs,us,queued,,2026-12-16
+Q015,15,TREND50,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
+Q016,16,RSI2,EWS,Singapore (EWS),intl,queued,,2026-12-16
+Q017,17,RSI2,EWK,Belgium (EWK),intl,queued,,2026-12-16
+Q018,18,RSI2,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-16
+Q019,19,TREND50,XLB,US Materials (XLB),us,queued,,2026-12-16
+Q020,20,RISKPAR_INDIA_SECTOR,-,Inverse-volatility mix of 14 Nifty sectors,india,queued,,2026-12-16
+Q021,21,TREND100,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-16
+Q022,22,TREND50,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
+Q023,23,TREND100,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
+Q024,24,TREND50,XLU,US Utilities (XLU),us,queued,,2026-12-16
+Q025,25,TREND50,XLE,US Energy (XLE),us,queued,,2026-12-16
+Q026,26,TREND50,XLP,US Consumer staples (XLP),us,queued,,2026-12-16
+Q027,27,TREND50,EWM,Malaysia (EWM),intl,queued,,2026-12-16
+Q028,28,TREND50,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
+Q029,29,TREND50,^CRSLDX,Nifty 500,india,queued,,2026-12-16
+Q030,30,TREND100,^CNXREALTY,Nifty Realty,india,queued,,2026-12-16
+Q031,31,RSI2,XLB,US Materials (XLB),us,queued,,2026-12-16
+Q032,32,TREND100,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
+Q033,33,TREND100,^CRSLDX,Nifty 500,india,queued,,2026-12-16
+Q034,34,RSI2,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
+Q035,35,TREND50,THD,Thailand (THD),intl,queued,,2026-12-16
+Q036,36,TREND100,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
+Q037,37,TREND50,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
+Q038,38,TREND100,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-16
+Q039,39,RSI2,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
+Q040,40,RSI2,EPOL,Poland (EPOL),intl,queued,,2026-12-16
+Q041,41,RSI2,^CRSLDX,Nifty 500,india,queued,,2026-12-16
+Q042,42,RSI2,THD,Thailand (THD),intl,queued,,2026-12-16
+Q043,43,TREND50,EWP,Spain (EWP),intl,queued,,2026-12-16
+Q044,44,RSI2,ECH,Chile (ECH),intl,queued,,2026-12-16
+Q045,45,TREND50,EWL,Switzerland (EWL),intl,queued,,2026-12-16
+Q046,46,LOWVOL_INDIA_SECTOR,-,4 lowest-volatility of 14 Nifty sectors,india,queued,,2026-12-16
+Q047,47,RSI2,EIDO,Indonesia (EIDO),intl,queued,,2026-12-16
+Q048,48,TREND50,VGK,Europe (VGK),intl,queued,,2026-12-16
+Q049,49,RSI2,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
+Q050,50,TREND100,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
+Q051,51,TREND50,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-16
+Q052,52,RSI2,EZA,South Africa (EZA),intl,queued,,2026-12-16
+Q053,53,TREND50,EPOL,Poland (EPOL),intl,queued,,2026-12-16
+Q054,54,RSI2,XLI,US Industrials (XLI),us,queued,,2026-12-16
+Q055,55,RSI2,EWD,Sweden (EWD),intl,queued,,2026-12-16
+Q056,56,TREND50,XLI,US Industrials (XLI),us,queued,,2026-12-16
+Q057,57,TREND100,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
+Q058,58,TREND50,XLK,US Tech (XLK),us,queued,,2026-12-16
+Q059,59,TREND50,EZA,South Africa (EZA),intl,queued,,2026-12-16
+Q060,60,RSI2,XLU,US Utilities (XLU),us,queued,,2026-12-16
+Q061,61,TREND100,^CNXENERGY,Nifty Energy,india,queued,,2026-12-16
+Q062,62,RSI2,XLE,US Energy (XLE),us,queued,,2026-12-16
+Q063,63,TREND50,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
+Q064,64,RSI2,XLP,US Consumer staples (XLP),us,queued,,2026-12-16
+Q065,65,TREND50,EWN,Netherlands (EWN),intl,queued,,2026-12-16
+Q066,66,RSI2,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
+Q067,67,TREND50,XLV,US Health care (XLV),us,queued,,2026-12-16
+Q068,68,TREND50,EWD,Sweden (EWD),intl,queued,,2026-12-16
+Q069,69,TREND100,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-16
+Q070,70,TREND100,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
+Q071,71,RSI2,XLF,US Financials (XLF),us,queued,,2026-12-16
+Q072,72,RSI2,VGK,Europe (VGK),intl,queued,,2026-12-16
+Q073,73,TREND100,^CNXAUTO,Nifty Auto,india,queued,,2026-12-16
+Q074,74,TREND100,^NSEI,Nifty 50,india,queued,,2026-12-16
+Q075,75,TREND100,^CNXMETAL,Nifty Metal,india,queued,,2026-12-16
+Q076,76,RSI2,EWQ,France (EWQ),intl,queued,,2026-12-16
+Q077,77,TREND100,^NSEBANK,Nifty Bank,india,queued,,2026-12-16
+Q078,78,LOWVOL_US_SECTOR,-,3 lowest-volatility of 9 US sector ETFs,us,queued,,2026-12-16
+Q079,79,TREND50,EWK,Belgium (EWK),intl,queued,,2026-12-16
+Q080,80,RSI2,XLK,US Tech (XLK),us,queued,,2026-12-16
+Q081,81,RSI2,EWI,Italy (EWI),intl,queued,,2026-12-16
+Q082,82,RSI2,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
+Q083,83,TREND50,EWQ,France (EWQ),intl,queued,,2026-12-16
+Q084,84,TREND50,TUR,Turkey (TUR),intl,queued,,2026-12-16
+Q085,85,TREND50,EIDO,Indonesia (EIDO),intl,queued,,2026-12-16
+Q086,86,RSI2,EWL,Switzerland (EWL),intl,queued,,2026-12-16
+Q087,87,RSI2,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
+Q088,88,TREND50,ECH,Chile (ECH),intl,queued,,2026-12-16

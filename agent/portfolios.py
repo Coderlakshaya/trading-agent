@@ -25,6 +25,20 @@ PORTFOLIOS = {
                     "cls": "india", "pick": 20, "rule": "lowvol", "universe": "PIT_NIFTY100",
                     "desc": "Each month hold the 20 Nifty 100 members (as of that date) with the lowest 1-year "
                             "daily volatility, equal weight"},
+    # ---- queue 3 (docs/rounds/auto-research-3.md): low-risk portfolios, judged on risk-adjusted return ----
+    "RISKPAR_GLOBAL": {"label": "Inverse-volatility mix of 8 asset-class ETFs", "family": "low risk", "cls": "us",
+                       "pick": 0, "rule": "invvol", "test": "lowrisk",
+                       "universe": ["SPY", "EFA", "EEM", "TLT", "IEF", "GLD", "DBC", "VNQ"],
+                       "desc": "Each month weight every eligible ETF by 1 / its 1-year daily volatility"},
+    "RISKPAR_INDIA_SECTOR": {"label": "Inverse-volatility mix of 14 Nifty sectors", "family": "low risk", "cls": "india",
+                             "pick": 0, "rule": "invvol", "test": "lowrisk", "universe": ['^NSEBANK', '^CNXIT', '^CNXPHARMA', '^CNXAUTO', '^CNXFMCG', '^CNXMETAL', '^CNXENERGY', '^CNXREALTY', '^CNXPSUBANK', '^CNXINFRA', '^CNXPSE', '^CNXCONSUM', '^CNXMNC', 'NIFTY_FIN_SERVICE.NS'],
+                             "desc": "Each month weight every eligible Nifty sector index by 1 / its 1-year daily volatility"},
+    "LOWVOL_INDIA_SECTOR": {"label": "4 lowest-volatility of 14 Nifty sectors", "family": "low risk", "cls": "india",
+                            "pick": 4, "rule": "lowvol", "test": "lowrisk", "universe": ['^NSEBANK', '^CNXIT', '^CNXPHARMA', '^CNXAUTO', '^CNXFMCG', '^CNXMETAL', '^CNXENERGY', '^CNXREALTY', '^CNXPSUBANK', '^CNXINFRA', '^CNXPSE', '^CNXCONSUM', '^CNXMNC', 'NIFTY_FIN_SERVICE.NS'],
+                            "desc": "Each month hold the 4 Nifty sector indices with the lowest 1-year daily volatility, equal weight"},
+    "LOWVOL_US_SECTOR": {"label": "3 lowest-volatility of 9 US sector ETFs", "family": "low risk", "cls": "us",
+                         "pick": 3, "rule": "lowvol", "test": "lowrisk", "universe": ['XLK', 'XLF', 'XLE', 'XLV', 'XLY', 'XLP', 'XLI', 'XLB', 'XLU'],
+                         "desc": "Each month hold the 3 US sector ETFs with the lowest 1-year daily volatility, equal weight"},
 }
 MIN_HISTORY = 253
 MIN_ELIGIBLE = 6
@@ -66,6 +80,9 @@ def pick(name, closes, t, members=None):
     if p["rule"] == "momentum":
         score = hist.iloc[-22] / hist.iloc[-253] - 1            # 12-1 month: skip the latest month
         top = score.sort_values(ascending=False).index[:p["pick"]]
+    elif p["rule"] == "invvol":                                  # queue 3: weight by 1 / volatility
+        inv = 1 / hist.pct_change().iloc[-252:].std()
+        return (inv / inv.sum()).to_dict(), {s: 1 / len(ok) for s in ok}
     else:
         score = hist.pct_change().iloc[-252:].std()
         top = score.sort_values().index[:p["pick"]]
