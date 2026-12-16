@@ -93,26 +93,26 @@ A087,87,TREND200,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-14
 A088,88,RSI2,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
 A089,89,TREND50,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-14
 A090,90,TSMOM,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-14
-A091,91,RSI2,EWC,Canada (EWC),intl,queued,,2026-12-14
-A092,92,GOLDEN,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
-A093,93,RSI2,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-14
-A094,94,GOLDEN,EFA,Developed ex-US (EFA),intl,queued,,2026-12-14
-A095,95,TREND50,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
-A096,96,TREND50,SPY,S&P 500 (SPY),us,queued,,2026-12-14
-A097,97,TSMOM,EWC,Canada (EWC),intl,queued,,2026-12-14
-A098,98,TREND50,EWY,South Korea (EWY),intl,queued,,2026-12-14
-A099,99,TREND50,DBC,Commodities (DBC),commodity,queued,,2026-12-14
-A100,100,TREND200,DBC,Commodities (DBC),commodity,queued,,2026-12-14
-A101,101,TREND50,USO,Oil (USO),commodity,queued,,2026-12-14
-A102,102,TSMOM,DIA,Dow 30 (DIA),us,queued,,2026-12-14
-A103,103,RSI2,DBA,Agriculture (DBA),commodity,queued,,2026-12-14
-A104,104,GOLDEN,EWU,UK (EWU),intl,queued,,2026-12-14
-A105,105,TREND50,^NSEBANK,Nifty Bank,india,queued,,2026-12-14
-A106,106,RSI2,EWU,UK (EWU),intl,queued,,2026-12-14
-A107,107,RSI2,EWY,South Korea (EWY),intl,queued,,2026-12-14
-A108,108,TREND200,EWC,Canada (EWC),intl,queued,,2026-12-14
-A109,109,TSMOM,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
-A110,110,RSI2,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A091,91,RSI2,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
+A092,92,GOLDEN,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
+A093,93,RSI2,IEF,US 7-10y Treasuries (IEF),bond,done,FAIL,2026-12-14
+A094,94,GOLDEN,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-14
+A095,95,TREND50,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
+A096,96,TREND50,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-14
+A097,97,TSMOM,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
+A098,98,TREND50,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
+A099,99,TREND50,DBC,Commodities (DBC),commodity,done,FAIL,2026-12-14
+A100,100,TREND200,DBC,Commodities (DBC),commodity,done,FAIL,2026-12-14
+A101,101,TREND50,USO,Oil (USO),commodity,done,FAIL,2026-12-14
+A102,102,TSMOM,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-14
+A103,103,RSI2,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-14
+A104,104,GOLDEN,EWU,UK (EWU),intl,done,FAIL,2026-12-14
+A105,105,TREND50,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-14
+A106,106,RSI2,EWU,UK (EWU),intl,done,PASS,2026-12-14
+A107,107,RSI2,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
+A108,108,TREND200,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
+A109,109,TSMOM,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-14
+A110,110,RSI2,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
 A111,111,TSMOM,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
 A112,112,RSI2,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
 dup-TREND200-^NSEI,,TREND200,^NSEI,Nifty 50,india,duplicate,already tested as B (round 2),2026-12-14

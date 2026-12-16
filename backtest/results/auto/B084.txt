@@ -1,0 +1,13 @@
+B084: VOLFILT on Bitcoin (BTC-USD), 2015-06-17 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.15%/switch
+in market 48%; switches/yr 14.9
+                  CAGR   MaxDD  xSharpe
+strategy         32.6%  -71.0%     0.84
+buy & hold       56.3%  -83.4%     0.98
+strat 2022+      20.1%  -26.1%     0.64
+B&H 2022+        -1.5%  -66.9%     0.15
+timing t 0.64 > 3.78 -> FAIL
+excess Sharpe 0.84 > B&H 0.98 -> FAIL
+hold-out excess Sharpe 0.64 > B&H 0.15 -> PASS
+MaxDD -71.0% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

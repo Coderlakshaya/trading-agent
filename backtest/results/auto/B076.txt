@@ -1,0 +1,13 @@
+B076: SAFE200 on Germany (EWG) (EWG), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 68%; switches/yr 6.2
+                  CAGR   MaxDD  xSharpe
+strategy          9.2%  -27.1%     0.52
+buy & hold        7.1%  -63.1%     0.33
+strat 2022+       3.6%  -23.3%     0.05
+B&H 2022+         5.8%  -40.0%     0.19
+timing t 0.84 > 3.78 -> FAIL
+excess Sharpe 0.52 > B&H 0.33 -> PASS
+hold-out excess Sharpe 0.05 > B&H 0.19 -> FAIL
+MaxDD -27.1% at least 30% smaller than B&H -63.1% -> PASS
+VERDICT: FAIL

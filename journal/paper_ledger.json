@@ -196,5 +196,28 @@
    "GSEC": 1337.7926592082742
   }
  },
- "last_job": "2026-12-16"
+ "last_job": "2026-12-16",
+ "AUTO": {
+  "A106": {
+   "template": "RSI2",
+   "symbol": "EWU",
+   "label": "UK (EWU)",
+   "cls": "intl",
+   "bt_dd": -0.12115617446623417,
+   "alt": null,
+   "kind": "single",
+   "weights": {},
+   "bench_weights": {},
+   "bench_value": null,
+   "start": null,
+   "last": null,
+   "paused": false,
+   "pos": 0.0,
+   "value": null,
+   "equity": [],
+   "closed": [],
+   "lot": null,
+   "bench_units": null
+  }
+ }
 }

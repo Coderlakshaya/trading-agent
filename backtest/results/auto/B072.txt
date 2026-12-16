@@ -1,0 +1,13 @@
+B072: FASTBACK on Nifty Bank (^NSEBANK), 2008-07-08 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 79%; switches/yr 8.6
+                  CAGR   MaxDD  xSharpe
+strategy         13.9%  -35.4%     0.48
+buy & hold       15.0%  -50.3%     0.46
+strat 2022+      10.2%  -16.9%     0.37
+B&H 2022+        12.7%  -18.3%     0.46
+timing t 0.30 > 3.78 -> FAIL
+excess Sharpe 0.48 > B&H 0.46 -> PASS
+hold-out excess Sharpe 0.37 > B&H 0.46 -> FAIL
+MaxDD -35.4% at least 30% smaller than B&H -50.3% -> FAIL
+VERDICT: FAIL

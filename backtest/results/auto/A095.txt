@@ -1,0 +1,19 @@
+A095: TREND50 on Agriculture (DBA) (DBA), 2007-03-20 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 49%; switches/yr 16.8
+                  CAGR   MaxDD  xSharpe
+strategy          2.7%  -32.3%     0.15
+buy & hold        0.9%  -68.0%     0.04
+strat 2022+       4.7%  -14.0%     0.11
+B&H 2022+         8.3%  -15.9%     0.36
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +6.5% / +1.8%
+  2010-2014: +3.4% / -1.2%
+  2015-2019: -3.6% / -7.4%
+  2020-2024: +6.4% / +11.9%
+  2025-2029: +2.8% / +0.3%
+timing t 1.25 > 3.68 -> FAIL
+excess Sharpe 0.15 > B&H 0.04 -> PASS
+hold-out excess Sharpe 0.11 > B&H 0.36 -> FAIL
+MaxDD -32.3% at least 30% smaller than B&H -68.0% -> PASS
+VERDICT: FAIL

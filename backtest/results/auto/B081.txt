@@ -1,0 +1,13 @@
+B081: SAFE200 on UK (EWU) (EWU), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 70%; switches/yr 7.3
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -33.4%     0.33
+buy & hold        6.1%  -64.0%     0.30
+strat 2022+       3.7%  -24.8%     0.05
+B&H 2022+         9.9%  -24.9%     0.42
+timing t 0.00 > 3.78 -> FAIL
+excess Sharpe 0.33 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.05 > B&H 0.42 -> FAIL
+MaxDD -33.4% at least 30% smaller than B&H -64.0% -> PASS
+VERDICT: FAIL

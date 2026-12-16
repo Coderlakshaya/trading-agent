@@ -1,0 +1,20 @@
+A098: TREND50 on South Korea (EWY) (EWY), 2000-07-25 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 57%; switches/yr 17.9
+                  CAGR   MaxDD  xSharpe
+strategy          6.2%  -40.5%     0.30
+buy & hold        9.0%  -74.1%     0.37
+strat 2022+      12.6%  -27.9%     0.43
+B&H 2022+        13.9%  -43.8%     0.43
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +5.7% / +10.1%
+  2005-2009: +10.1% / +11.3%
+  2010-2014: -2.6% / +4.1%
+  2015-2019: +0.8% / +4.5%
+  2020-2024: +2.9% / -2.2%
+  2025-2029: +51.2% / +67.7%
+timing t 0.07 > 3.68 -> FAIL
+excess Sharpe 0.30 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.43 > B&H 0.43 -> PASS
+MaxDD -40.5% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

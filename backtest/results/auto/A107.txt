@@ -1,0 +1,20 @@
+A107: RSI2 on South Korea (EWY) (EWY), 2001-02-28 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/side; cash T-bills
+in market 10%; switches/yr 12.2
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -21.8%     0.39
+buy & hold       10.6%  -74.1%     0.42
+strat 2022+       6.6%  -16.6%     0.25
+B&H 2022+        13.9%  -43.8%     0.43
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +8.4% / +21.4%
+  2005-2009: +12.9% / +11.3%
+  2010-2014: -0.6% / +4.1%
+  2015-2019: +2.3% / +4.5%
+  2020-2024: -0.2% / -2.2%
+  2025-2029: +21.1% / +67.7%
+timing t 1.73 > 3.68 -> FAIL
+excess Sharpe 0.39 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.25 > B&H 0.43 -> FAIL
+MaxDD -21.8% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+B086: SAFE200 on Japan (EWJ) (EWJ), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 64%; switches/yr 10.8
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -32.1%     0.18
+buy & hold        5.6%  -54.5%     0.28
+strat 2022+       3.6%  -20.7%     0.05
+B&H 2022+         7.3%  -28.1%     0.26
+timing t -0.33 > 3.78 -> FAIL
+excess Sharpe 0.18 > B&H 0.28 -> FAIL
+hold-out excess Sharpe 0.05 > B&H 0.26 -> FAIL
+MaxDD -32.1% at least 30% smaller than B&H -54.5% -> PASS
+VERDICT: FAIL

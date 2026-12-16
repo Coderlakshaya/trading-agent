@@ -1,0 +1,13 @@
+B070: SAFE200 on Canada (EWC) (EWC), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 73%; switches/yr 8.6
+                  CAGR   MaxDD  xSharpe
+strategy          6.8%  -35.8%     0.41
+buy & hold        9.6%  -60.8%     0.45
+strat 2022+       4.9%  -21.3%     0.13
+B&H 2022+         9.8%  -24.8%     0.40
+timing t -0.33 > 3.78 -> FAIL
+excess Sharpe 0.41 > B&H 0.45 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.40 -> FAIL
+MaxDD -35.8% at least 30% smaller than B&H -60.8% -> PASS
+VERDICT: FAIL

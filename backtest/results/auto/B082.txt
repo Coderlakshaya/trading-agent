@@ -1,0 +1,13 @@
+B082: VOLFILT on Commodities (DBC) (DBC), 2007-03-09 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 45%; switches/yr 11.7
+                  CAGR   MaxDD  xSharpe
+strategy          0.9%  -36.3%     0.01
+buy & hold        1.7%  -76.4%     0.11
+strat 2022+       1.3%  -30.9%    -0.14
+B&H 2022+         9.7%  -27.3%     0.37
+timing t -0.09 > 3.78 -> FAIL
+excess Sharpe 0.01 > B&H 0.11 -> FAIL
+hold-out excess Sharpe -0.14 > B&H 0.37 -> FAIL
+MaxDD -36.3% at least 30% smaller than B&H -76.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+B080: FASTBACK on Canada (EWC) (EWC), 1996-12-31 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 80%; switches/yr 9.7
+                  CAGR   MaxDD  xSharpe
+strategy          7.7%  -38.3%     0.40
+buy & hold        8.2%  -60.8%     0.37
+strat 2022+       4.7%  -24.4%     0.12
+B&H 2022+         9.8%  -24.8%     0.40
+timing t 0.25 > 3.78 -> FAIL
+excess Sharpe 0.40 > B&H 0.37 -> PASS
+hold-out excess Sharpe 0.12 > B&H 0.40 -> FAIL
+MaxDD -38.3% at least 30% smaller than B&H -60.8% -> PASS
+VERDICT: FAIL

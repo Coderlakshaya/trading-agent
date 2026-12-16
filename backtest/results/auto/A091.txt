@@ -1,0 +1,21 @@
+A091: RSI2 on Canada (EWC) (EWC), 1996-12-31 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/side; cash T-bills
+in market 11%; switches/yr 14.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.3%  -29.1%     0.32
+buy & hold        8.2%  -60.8%     0.37
+strat 2022+       8.6%   -7.6%     0.73
+B&H 2022+         9.8%  -24.8%     0.40
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +13.8% / +14.7%
+  2000-2004: +10.1% / +7.8%
+  2005-2009: +1.2% / +10.3%
+  2010-2014: -3.8% / +4.0%
+  2015-2019: +1.8% / +2.9%
+  2020-2024: +5.8% / +8.5%
+  2025-2029: +8.7% / +19.4%
+timing t 1.74 > 3.68 -> FAIL
+excess Sharpe 0.32 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.73 > B&H 0.40 -> PASS
+MaxDD -29.1% at least 30% smaller than B&H -60.8% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,22 @@
+A096: TREND50 on S&P 500 (SPY) (SPY), 1993-04-13 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 17.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -39.8%     0.23
+buy & hold       10.4%  -55.2%     0.49
+strat 2022+       5.3%  -20.3%     0.17
+B&H 2022+         9.3%  -24.5%     0.37
+regime table (CAGR strategy / buy & hold), reported only:
+  1990-1994: -3.8% / +3.6%
+  1995-1999: +17.9% / +28.4%
+  2000-2004: -4.4% / -2.4%
+  2005-2009: -0.5% / +0.4%
+  2010-2014: +7.5% / +15.4%
+  2015-2019: +0.8% / +11.6%
+  2020-2024: +9.1% / +14.5%
+  2025-2029: +7.8% / +10.0%
+timing t -1.53 > 3.68 -> FAIL
+excess Sharpe 0.23 > B&H 0.49 -> FAIL
+hold-out excess Sharpe 0.17 > B&H 0.37 -> FAIL
+MaxDD -39.8% at least 30% smaller than B&H -55.2% -> FAIL
+VERDICT: FAIL

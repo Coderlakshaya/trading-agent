@@ -1,0 +1,13 @@
+B087: SAFE200 on Dow 30 (DIA) (DIA), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 79%; switches/yr 8.5
+                  CAGR   MaxDD  xSharpe
+strategy          4.9%  -31.5%     0.32
+buy & hold        9.6%  -51.9%     0.51
+strat 2022+      -0.4%  -30.9%    -0.30
+B&H 2022+         7.6%  -20.8%     0.30
+timing t -1.12 > 3.78 -> FAIL
+excess Sharpe 0.32 > B&H 0.51 -> FAIL
+hold-out excess Sharpe -0.30 > B&H 0.30 -> FAIL
+MaxDD -31.5% at least 30% smaller than B&H -51.9% -> PASS
+VERDICT: FAIL
