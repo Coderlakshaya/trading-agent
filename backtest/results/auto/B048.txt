@@ -1,0 +1,13 @@
+B048: VOLFILT on Developed ex-US (EFA) (EFA), 2002-10-02 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 62%; switches/yr 8.8
+                  CAGR   MaxDD  xSharpe
+strategy          5.8%  -26.0%     0.40
+buy & hold        7.5%  -61.0%     0.37
+strat 2022+       8.6%   -8.4%     0.47
+B&H 2022+         7.0%  -28.7%     0.25
+timing t 0.14 > 3.78 -> FAIL
+excess Sharpe 0.40 > B&H 0.37 -> PASS
+hold-out excess Sharpe 0.47 > B&H 0.25 -> PASS
+MaxDD -26.0% at least 30% smaller than B&H -61.0% -> PASS
+VERDICT: FAIL

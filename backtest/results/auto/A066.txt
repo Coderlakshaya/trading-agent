@@ -1,0 +1,19 @@
+A066: RSI2 on Nifty IT (^CNXIT), 2008-07-08 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/side; cash 5.5%/yr
+in market 10%; switches/yr 12.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -21.3%     0.01
+buy & hold       12.3%  -51.6%     0.37
+strat 2022+       1.0%  -20.8%    -0.54
+B&H 2022+        -3.3%  -44.0%    -0.28
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +9.3% / +28.1%
+  2010-2014: +6.1% / +14.4%
+  2015-2019: +5.6% / +7.1%
+  2020-2024: +3.7% / +23.1%
+  2025-2029: +5.0% / -13.3%
+timing t 0.26 > 3.68 -> FAIL
+excess Sharpe 0.01 > B&H 0.37 -> FAIL
+hold-out excess Sharpe -0.54 > B&H -0.28 -> FAIL
+MaxDD -21.3% at least 30% smaller than B&H -51.6% -> PASS
+VERDICT: FAIL

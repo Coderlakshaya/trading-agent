@@ -1,0 +1,21 @@
+A068: TREND50 on Nasdaq-100 (QQQ) (QQQ), 1999-05-20 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 65%; switches/yr 16.2
+                  CAGR   MaxDD  xSharpe
+strategy          8.4%  -39.5%     0.46
+buy & hold       10.0%  -83.0%     0.41
+strat 2022+      11.5%  -16.4%     0.54
+B&H 2022+        10.5%  -34.8%     0.37
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +83.7% / +126.7%
+  2000-2004: +0.5% / -15.1%
+  2005-2009: +6.9% / +3.1%
+  2010-2014: +7.3% / +19.1%
+  2015-2019: +6.2% / +16.7%
+  2020-2024: +13.8% / +19.9%
+  2025-2029: +10.4% / +12.2%
+timing t 0.31 > 3.68 -> FAIL
+excess Sharpe 0.46 > B&H 0.41 -> PASS
+hold-out excess Sharpe 0.54 > B&H 0.37 -> PASS
+MaxDD -39.5% at least 30% smaller than B&H -83.0% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,18 @@
+A070: TSMOM on Nifty Realty (^CNXREALTY), 2011-07-20 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 50%; switches/yr 6.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.4%  -48.7%     0.05
+buy & hold        8.1%  -58.6%     0.23
+strat 2022+       8.8%  -36.3%     0.25
+B&H 2022+        15.0%  -43.4%     0.45
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: -6.7% / -10.5%
+  2015-2019: +7.3% / +8.2%
+  2020-2024: +19.1% / +29.6%
+  2025-2029: -15.3% / -5.2%
+timing t -0.49 > 3.68 -> FAIL
+excess Sharpe 0.05 > B&H 0.23 -> FAIL
+hold-out excess Sharpe 0.25 > B&H 0.45 -> FAIL
+MaxDD -48.7% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

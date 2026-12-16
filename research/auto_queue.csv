@@ -66,12 +66,12 @@ A062,62,TSMOM,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
 A063,63,GOLDEN,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-14
 A064,64,TREND50,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-14
 A065,65,TREND50,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
-A066,66,RSI2,^CNXIT,Nifty IT,india,queued,,2026-12-14
-A067,67,GOLDEN,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
-A068,68,TREND50,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-14
+A066,66,RSI2,^CNXIT,Nifty IT,india,done,FAIL,2026-12-14
+A067,67,GOLDEN,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-14
+A068,68,TREND50,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-14
 dup-RSI2-SPY,,RSI2,SPY,S&P 500 (SPY),us,duplicate,already tested as U4,2026-12-14
-A069,69,RSI2,USO,Oil (USO),commodity,queued,,2026-12-14
-A070,70,TSMOM,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14
+A069,69,RSI2,USO,Oil (USO),commodity,done,FAIL,2026-12-14
+A070,70,TSMOM,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
 A071,71,GOLDEN,EWA,Australia (EWA),intl,queued,,2026-12-14
 A072,72,TREND50,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
 A073,73,TREND50,^CNXREALTY,Nifty Realty,india,queued,,2026-12-14

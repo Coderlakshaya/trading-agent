@@ -1,0 +1,18 @@
+A067: GOLDEN on Nifty Auto (^CNXAUTO), 2012-05-08 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 70%; switches/yr 2.0
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -33.2%     0.36
+buy & hold       14.4%  -62.4%     0.48
+strat 2022+      11.5%  -25.1%     0.41
+B&H 2022+        22.0%  -28.2%     0.84
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +18.0% / +29.8%
+  2015-2019: +9.7% / -0.1%
+  2020-2024: +12.5% / +23.3%
+  2025-2029: -2.1% / +12.4%
+timing t -0.44 > 3.68 -> FAIL
+excess Sharpe 0.36 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.41 > B&H 0.84 -> FAIL
+MaxDD -33.2% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL
