@@ -1,0 +1,13 @@
+Q006: TREND50 on Nifty Infrastructure (^CNXINFRA), 2010-09-28 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.10%/switch
+in market 57%; switches/yr 14.9
+                  CAGR   MaxDD  xSharpe
+strategy          8.9%  -19.4%     0.30
+buy & hold        6.0%  -50.5%     0.12
+strat 2022+      11.7%  -10.7%     0.52
+B&H 2022+        14.0%  -20.9%     0.55
+timing t 1.62 > 3.84 -> FAIL
+excess Sharpe 0.30 > B&H 0.12 -> PASS
+hold-out excess Sharpe 0.52 > B&H 0.55 -> FAIL
+MaxDD -19.4% at least 30% smaller than B&H -50.5% -> PASS
+VERDICT: FAIL

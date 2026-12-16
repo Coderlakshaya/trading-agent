@@ -1,0 +1,20 @@
+A134: TSMOM on South Korea (EWY) (EWY), 2001-05-15 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 65%; switches/yr 5.7
+                  CAGR   MaxDD  xSharpe
+strategy          9.6%  -43.8%     0.43
+buy & hold       10.7%  -74.1%     0.42
+strat 2022+      13.4%  -43.8%     0.43
+B&H 2022+        14.0%  -43.8%     0.43
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +15.1% / +23.0%
+  2005-2009: +17.1% / +11.3%
+  2010-2014: -2.4% / +4.1%
+  2015-2019: +5.3% / +4.5%
+  2020-2024: +1.7% / -2.2%
+  2025-2029: +53.3% / +67.8%
+timing t 0.52 > 3.68 -> FAIL
+excess Sharpe 0.43 > B&H 0.42 -> PASS
+hold-out excess Sharpe 0.43 > B&H 0.43 -> FAIL
+MaxDD -43.8% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

@@ -134,11 +134,11 @@ A127,127,RSI2,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
 A128,128,TSMOM,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
 A129,129,RSI2,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
 A130,130,TREND50,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
-A131,131,TSMOM,EWW,Mexico (EWW),intl,queued,,2026-12-14
-A132,132,RSI2,FXI,China large caps (FXI),intl,queued,,2026-12-14
-A133,133,RSI2,EWT,Taiwan (EWT),intl,queued,,2026-12-14
-A134,134,TSMOM,EWY,South Korea (EWY),intl,queued,,2026-12-14
-A135,135,TSMOM,GLD,Gold (GLD),commodity,queued,,2026-12-14
+A131,131,TSMOM,EWW,Mexico (EWW),intl,done,FAIL,2026-12-14
+A132,132,RSI2,FXI,China large caps (FXI),intl,done,FAIL,2026-12-14
+A133,133,RSI2,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-14
+A134,134,TSMOM,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
+A135,135,TSMOM,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
 A136,136,TREND200,SLV,Silver (SLV),commodity,queued,,2026-12-14
 A137,137,TSMOM,FXI,China large caps (FXI),intl,queued,,2026-12-14
 A138,138,TSMOM,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14

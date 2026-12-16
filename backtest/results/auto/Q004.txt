@@ -1,0 +1,13 @@
+Q004: RSI2 on Turkey (TUR) (TUR), 2009-01-12 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 9%; switches/yr 10.9
+                  CAGR   MaxDD  xSharpe
+strategy          0.2%  -35.1%    -0.05
+buy & hold        3.0%  -72.3%     0.22
+strat 2022+       3.0%  -15.4%    -0.01
+B&H 2022+        12.1%  -33.8%     0.39
+timing t -0.25 > 3.84 -> FAIL
+excess Sharpe -0.05 > B&H 0.22 -> FAIL
+hold-out excess Sharpe -0.01 > B&H 0.39 -> FAIL
+MaxDD -35.1% at least 30% smaller than B&H -72.3% -> PASS
+VERDICT: FAIL

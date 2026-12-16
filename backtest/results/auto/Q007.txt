@@ -1,0 +1,13 @@
+Q007: TREND50 on US Financials (XLF) (XLF), 1999-03-08 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 62%; switches/yr 19.3
+                  CAGR   MaxDD  xSharpe
+strategy         -0.3%  -65.9%    -0.06
+buy & hold        5.5%  -82.7%     0.26
+strat 2022+       4.5%  -15.9%     0.09
+B&H 2022+         8.2%  -25.8%     0.31
+timing t -1.53 > 3.84 -> FAIL
+excess Sharpe -0.06 > B&H 0.26 -> FAIL
+hold-out excess Sharpe 0.09 > B&H 0.31 -> FAIL
+MaxDD -65.9% at least 30% smaller than B&H -82.7% -> FAIL
+VERDICT: FAIL

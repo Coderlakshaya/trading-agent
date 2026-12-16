@@ -1,12 +1,12 @@
 id,order,template,symbol,label,asset_class,status,note,registered
-Q001,1,RSI2,EWM,Malaysia (EWM),intl,queued,,2026-12-16
-Q002,2,TREND50,EWS,Singapore (EWS),intl,queued,,2026-12-16
-Q003,3,TREND100,^CNXIT,Nifty IT,india,queued,,2026-12-16
-Q004,4,RSI2,TUR,Turkey (TUR),intl,queued,,2026-12-16
-Q005,5,RSI2,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
-Q006,6,TREND50,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-16
-Q007,7,TREND50,XLF,US Financials (XLF),us,queued,,2026-12-16
-Q008,8,RSI2,EWN,Netherlands (EWN),intl,queued,,2026-12-16
+Q001,1,RSI2,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-16
+Q002,2,TREND50,EWS,Singapore (EWS),intl,done,FAIL,2026-12-16
+Q003,3,TREND100,^CNXIT,Nifty IT,india,done,FAIL,2026-12-16
+Q004,4,RSI2,TUR,Turkey (TUR),intl,done,FAIL,2026-12-16
+Q005,5,RSI2,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-16
+Q006,6,TREND50,^CNXINFRA,Nifty Infrastructure,india,done,FAIL,2026-12-16
+Q007,7,TREND50,XLF,US Financials (XLF),us,done,FAIL,2026-12-16
+Q008,8,RSI2,EWN,Netherlands (EWN),intl,done,FAIL,2026-12-16
 Q009,9,TREND50,EWI,Italy (EWI),intl,queued,,2026-12-16
 Q010,10,RSI2,EWP,Spain (EWP),intl,queued,,2026-12-16
 Q011,11,RSI2,XLV,US Health care (XLV),us,queued,,2026-12-16

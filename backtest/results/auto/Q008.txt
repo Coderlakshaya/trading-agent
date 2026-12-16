@@ -1,0 +1,13 @@
+Q008: RSI2 on Netherlands (EWN) (EWN), 1996-12-31 -> 2026-12-16
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 14.1
+                  CAGR   MaxDD  xSharpe
+strategy          5.5%  -11.6%     0.48
+buy & hold        6.7%  -65.2%     0.30
+strat 2022+       8.2%   -5.3%     0.64
+B&H 2022+         5.9%  -40.2%     0.19
+timing t 2.74 > 3.84 -> FAIL
+excess Sharpe 0.48 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.64 > B&H 0.19 -> PASS
+MaxDD -11.6% at least 30% smaller than B&H -65.2% -> PASS
+VERDICT: FAIL

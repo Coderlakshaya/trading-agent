@@ -1,0 +1,13 @@
+Q003: TREND100 on Nifty IT (^CNXIT), 2008-02-08 -> 2026-12-16
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 60%; switches/yr 10.1
+                  CAGR   MaxDD  xSharpe
+strategy         13.7%  -31.9%     0.52
+buy & hold       12.4%  -57.3%     0.38
+strat 2022+       4.1%  -17.1%    -0.03
+B&H 2022+        -3.3%  -44.0%    -0.28
+timing t 1.45 > 3.84 -> FAIL
+excess Sharpe 0.52 > B&H 0.38 -> PASS
+hold-out excess Sharpe -0.03 > B&H -0.28 -> PASS
+MaxDD -31.9% at least 30% smaller than B&H -57.3% -> PASS
+VERDICT: FAIL
