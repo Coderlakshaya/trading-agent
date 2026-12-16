@@ -1,0 +1,19 @@
+A120: TSMOM on Nifty 50 (^NSEI), 2008-09-23 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 77%; switches/yr 6.1
+                  CAGR   MaxDD  xSharpe
+strategy          6.6%  -22.4%     0.13
+buy & hold       10.7%  -39.3%     0.34
+strat 2022+       2.5%  -19.2%    -0.18
+B&H 2022+         8.4%  -16.5%     0.25
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +22.8% / +18.8%
+  2010-2014: +7.4% / +10.1%
+  2015-2019: +4.2% / +8.3%
+  2020-2024: +9.0% / +14.5%
+  2025-2029: -4.5% / +4.4%
+timing t -1.01 > 3.68 -> FAIL
+excess Sharpe 0.13 > B&H 0.34 -> FAIL
+hold-out excess Sharpe -0.18 > B&H 0.25 -> FAIL
+MaxDD -22.4% at least 30% smaller than B&H -39.3% -> PASS
+VERDICT: FAIL

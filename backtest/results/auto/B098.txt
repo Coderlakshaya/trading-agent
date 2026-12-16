@@ -1,0 +1,13 @@
+B098: VOLFILT on Nifty FMCG (^CNXFMCG), 2012-03-09 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 59%; switches/yr 15.9
+                  CAGR   MaxDD  xSharpe
+strategy          5.2%  -33.4%     0.02
+buy & hold       11.2%  -35.6%     0.39
+strat 2022+       6.2%  -19.9%     0.10
+B&H 2022+         5.5%  -35.6%     0.06
+timing t -0.92 > 3.78 -> FAIL
+excess Sharpe 0.02 > B&H 0.39 -> FAIL
+hold-out excess Sharpe 0.10 > B&H 0.06 -> PASS
+MaxDD -33.4% at least 30% smaller than B&H -35.6% -> FAIL
+VERDICT: FAIL

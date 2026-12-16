@@ -1,0 +1,13 @@
+B094: FASTBACK on US real estate (VNQ) (VNQ), 2005-07-15 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 79%; switches/yr 12.6
+                  CAGR   MaxDD  xSharpe
+strategy          0.4%  -75.0%     0.02
+buy & hold        6.5%  -73.1%     0.30
+strat 2022+      -7.4%  -32.9%    -0.79
+B&H 2022+        -0.4%  -34.0%    -0.13
+timing t -1.55 > 3.78 -> FAIL
+excess Sharpe 0.02 > B&H 0.30 -> FAIL
+hold-out excess Sharpe -0.79 > B&H -0.13 -> FAIL
+MaxDD -75.0% at least 30% smaller than B&H -73.1% -> FAIL
+VERDICT: FAIL

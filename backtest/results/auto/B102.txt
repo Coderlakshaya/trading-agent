@@ -1,0 +1,13 @@
+B102: SAFE200 on Emerging markets (EEM) (EEM), 2004-01-29 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 66%; switches/yr 9.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -39.0%     0.24
+buy & hold        6.9%  -66.4%     0.32
+strat 2022+       4.0%  -21.9%     0.08
+B&H 2022+         5.0%  -32.7%     0.15
+timing t -0.32 > 3.78 -> FAIL
+excess Sharpe 0.24 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.08 > B&H 0.15 -> FAIL
+MaxDD -39.0% at least 30% smaller than B&H -66.4% -> PASS
+VERDICT: FAIL

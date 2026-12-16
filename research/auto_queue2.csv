@@ -87,21 +87,21 @@ B085,85,FASTBACK,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-15
 B086,86,SAFE200,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-15
 B087,87,SAFE200,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-15
 B088,88,VOLFILT,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-15
-B089,89,SAFE200,SPY,S&P 500 (SPY),us,queued,,2026-12-15
-B090,90,SAFE200,EWZ,Brazil (EWZ),intl,queued,,2026-12-15
-B091,91,VOLFILT,LQD,US corporate bonds (LQD),bond,queued,,2026-12-15
-B092,92,VOLFILT,HYG,US high yield (HYG),bond,queued,,2026-12-15
-B093,93,VOLFILT,^CNXAUTO,Nifty Auto,india,queued,,2026-12-15
-B094,94,FASTBACK,VNQ,US real estate (VNQ),reit,queued,,2026-12-15
-B095,95,FASTBACK,EEM,Emerging markets (EEM),intl,queued,,2026-12-15
-B096,96,SAFE200,SLV,Silver (SLV),commodity,queued,,2026-12-15
-B097,97,SAFE200,DBA,Agriculture (DBA),commodity,queued,,2026-12-15
-B098,98,VOLFILT,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-15
-B099,99,SAFE200,IWM,Russell 2000 (IWM),us,queued,,2026-12-15
-B100,100,FASTBACK,EWY,South Korea (EWY),intl,queued,,2026-12-15
-B101,101,FASTBACK,IWM,Russell 2000 (IWM),us,queued,,2026-12-15
-B102,102,SAFE200,EEM,Emerging markets (EEM),intl,queued,,2026-12-15
-B103,103,VOLFILT,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-15
-B104,104,VOLFILT,FXI,China large caps (FXI),intl,queued,,2026-12-15
-B105,105,FASTBACK,^CNXIT,Nifty IT,india,queued,,2026-12-15
-B106,106,VOLFILT,EWT,Taiwan (EWT),intl,queued,,2026-12-15
+B089,89,SAFE200,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-15
+B090,90,SAFE200,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-15
+B091,91,VOLFILT,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-15
+B092,92,VOLFILT,HYG,US high yield (HYG),bond,done,FAIL,2026-12-15
+B093,93,VOLFILT,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-15
+B094,94,FASTBACK,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-15
+B095,95,FASTBACK,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-15
+B096,96,SAFE200,SLV,Silver (SLV),commodity,done,FAIL,2026-12-15
+B097,97,SAFE200,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-15
+B098,98,VOLFILT,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-15
+B099,99,SAFE200,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-15
+B100,100,FASTBACK,EWY,South Korea (EWY),intl,done,FAIL,2026-12-15
+B101,101,FASTBACK,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-15
+B102,102,SAFE200,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-15
+B103,103,VOLFILT,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-15
+B104,104,VOLFILT,FXI,China large caps (FXI),intl,done,FAIL,2026-12-15
+B105,105,FASTBACK,^CNXIT,Nifty IT,india,done,FAIL,2026-12-15
+B106,106,VOLFILT,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-15

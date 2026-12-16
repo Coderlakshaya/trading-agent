@@ -1,0 +1,13 @@
+B090: SAFE200 on Brazil (EWZ) (EWZ), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 62%; switches/yr 8.7
+                  CAGR   MaxDD  xSharpe
+strategy          9.4%  -50.6%     0.42
+buy & hold       10.3%  -77.2%     0.40
+strat 2022+      -4.2%  -43.1%    -0.22
+B&H 2022+         7.9%  -34.5%     0.27
+timing t 0.26 > 3.78 -> FAIL
+excess Sharpe 0.42 > B&H 0.40 -> PASS
+hold-out excess Sharpe -0.22 > B&H 0.27 -> FAIL
+MaxDD -50.6% at least 30% smaller than B&H -77.2% -> PASS
+VERDICT: FAIL

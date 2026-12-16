@@ -1,0 +1,13 @@
+B103: VOLFILT on Nasdaq-100 (QQQ) (QQQ), 2000-04-06 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 63%; switches/yr 8.7
+                  CAGR   MaxDD  xSharpe
+strategy          8.5%  -40.2%     0.54
+buy & hold        7.9%  -81.2%     0.35
+strat 2022+      11.9%  -14.9%     0.60
+B&H 2022+        10.5%  -34.8%     0.37
+timing t 0.60 > 3.78 -> FAIL
+excess Sharpe 0.54 > B&H 0.35 -> PASS
+hold-out excess Sharpe 0.60 > B&H 0.37 -> PASS
+MaxDD -40.2% at least 30% smaller than B&H -81.2% -> PASS
+VERDICT: FAIL

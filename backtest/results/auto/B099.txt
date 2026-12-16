@@ -1,0 +1,13 @@
+B099: SAFE200 on Russell 2000 (IWM) (IWM), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 70%; switches/yr 8.7
+                  CAGR   MaxDD  xSharpe
+strategy          6.5%  -38.0%     0.37
+buy & hold        9.4%  -58.6%     0.43
+strat 2022+       1.7%  -28.7%    -0.06
+B&H 2022+         4.3%  -27.5%     0.12
+timing t -0.31 > 3.78 -> FAIL
+excess Sharpe 0.37 > B&H 0.43 -> FAIL
+hold-out excess Sharpe -0.06 > B&H 0.12 -> FAIL
+MaxDD -38.0% at least 30% smaller than B&H -58.6% -> PASS
+VERDICT: FAIL

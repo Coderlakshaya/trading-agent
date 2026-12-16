@@ -1,0 +1,13 @@
+B097: SAFE200 on Agriculture (DBA) (DBA), 2007-10-22 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 47%; switches/yr 7.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.4%  -33.0%     0.29
+buy & hold        0.3%  -68.0%     0.01
+strat 2022+       7.2%  -19.2%     0.29
+B&H 2022+         8.3%  -15.9%     0.36
+timing t 1.57 > 3.78 -> FAIL
+excess Sharpe 0.29 > B&H 0.01 -> PASS
+hold-out excess Sharpe 0.29 > B&H 0.36 -> FAIL
+MaxDD -33.0% at least 30% smaller than B&H -68.0% -> PASS
+VERDICT: FAIL

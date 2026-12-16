@@ -1,0 +1,13 @@
+B089: SAFE200 on S&P 500 (SPY) (SPY), 2002-07-31 -> 2026-12-16
+rule: Hold while close > SMA200, else US 7-10y Treasuries (IEF) instead of cash; cost 0.10%/switch
+in market 79%; switches/yr 6.5
+                  CAGR   MaxDD  xSharpe
+strategy          8.4%  -27.2%     0.58
+buy & hold       10.7%  -55.2%     0.54
+strat 2022+       5.3%  -27.2%     0.16
+B&H 2022+         9.3%  -24.5%     0.37
+timing t -0.27 > 3.78 -> FAIL
+excess Sharpe 0.58 > B&H 0.54 -> PASS
+hold-out excess Sharpe 0.16 > B&H 0.37 -> FAIL
+MaxDD -27.2% at least 30% smaller than B&H -55.2% -> PASS
+VERDICT: FAIL

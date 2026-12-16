@@ -1,0 +1,19 @@
+A126: TSMOM on Commodities (DBC) (DBC), 2007-02-08 -> 2026-12-16
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 53%; switches/yr 7.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.8%  -52.3%     0.22
+buy & hold        2.0%  -76.4%     0.12
+strat 2022+       8.3%  -25.9%     0.32
+B&H 2022+         9.7%  -27.3%     0.37
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +2.2% / +2.7%
+  2010-2014: -1.8% / -5.6%
+  2015-2019: +2.3% / -2.3%
+  2020-2024: +7.6% / +8.3%
+  2025-2029: +15.7% / +17.9%
+timing t 1.15 > 3.68 -> FAIL
+excess Sharpe 0.22 > B&H 0.12 -> PASS
+hold-out excess Sharpe 0.32 > B&H 0.37 -> FAIL
+MaxDD -52.3% at least 30% smaller than B&H -76.4% -> PASS
+VERDICT: FAIL

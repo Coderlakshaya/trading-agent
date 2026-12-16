@@ -113,27 +113,27 @@ A107,107,RSI2,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
 A108,108,TREND200,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
 A109,109,TSMOM,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-14
 A110,110,RSI2,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-14
-A111,111,TSMOM,EWZ,Brazil (EWZ),intl,queued,,2026-12-14
-A112,112,RSI2,^CNXAUTO,Nifty Auto,india,queued,,2026-12-14
+A111,111,TSMOM,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-14
+A112,112,RSI2,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-14
 dup-TREND200-^NSEI,,TREND200,^NSEI,Nifty 50,india,duplicate,already tested as B (round 2),2026-12-14
-A113,113,TREND50,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-14
-A114,114,TREND50,EWC,Canada (EWC),intl,queued,,2026-12-14
-A115,115,RSI2,^CNXMETAL,Nifty Metal,india,queued,,2026-12-14
-A116,116,RSI2,EWG,Germany (EWG),intl,queued,,2026-12-14
-A117,117,TREND200,EWT,Taiwan (EWT),intl,queued,,2026-12-14
-A118,118,GOLDEN,EWG,Germany (EWG),intl,queued,,2026-12-14
-A119,119,GOLDEN,HYG,US high yield (HYG),bond,queued,,2026-12-14
-A120,120,TSMOM,^NSEI,Nifty 50,india,queued,,2026-12-14
-A121,121,GOLDEN,EWY,South Korea (EWY),intl,queued,,2026-12-14
-A122,122,TSMOM,EWJ,Japan (EWJ),intl,queued,,2026-12-14
-A123,123,TREND200,EWY,South Korea (EWY),intl,queued,,2026-12-14
-A124,124,TREND200,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-14
-A125,125,RSI2,DBC,Commodities (DBC),commodity,queued,,2026-12-14
-A126,126,TSMOM,DBC,Commodities (DBC),commodity,queued,,2026-12-14
-A127,127,RSI2,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
-A128,128,TSMOM,EEM,Emerging markets (EEM),intl,queued,,2026-12-14
-A129,129,RSI2,GLD,Gold (GLD),commodity,queued,,2026-12-14
-A130,130,TREND50,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-14
+A113,113,TREND50,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-14
+A114,114,TREND50,EWC,Canada (EWC),intl,done,FAIL,2026-12-14
+A115,115,RSI2,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-14
+A116,116,RSI2,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
+A117,117,TREND200,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-14
+A118,118,GOLDEN,EWG,Germany (EWG),intl,done,FAIL,2026-12-14
+A119,119,GOLDEN,HYG,US high yield (HYG),bond,done,FAIL,2026-12-14
+A120,120,TSMOM,^NSEI,Nifty 50,india,done,FAIL,2026-12-14
+A121,121,GOLDEN,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
+A122,122,TSMOM,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-14
+A123,123,TREND200,EWY,South Korea (EWY),intl,done,FAIL,2026-12-14
+A124,124,TREND200,TLT,US 20y+ Treasuries (TLT),bond,done,FAIL,2026-12-14
+A125,125,RSI2,DBC,Commodities (DBC),commodity,done,FAIL,2026-12-14
+A126,126,TSMOM,DBC,Commodities (DBC),commodity,done,FAIL,2026-12-14
+A127,127,RSI2,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
+A128,128,TSMOM,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-14
+A129,129,RSI2,GLD,Gold (GLD),commodity,done,FAIL,2026-12-14
+A130,130,TREND50,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-14
 A131,131,TSMOM,EWW,Mexico (EWW),intl,queued,,2026-12-14
 A132,132,RSI2,FXI,China large caps (FXI),intl,queued,,2026-12-14
 A133,133,RSI2,EWT,Taiwan (EWT),intl,queued,,2026-12-14

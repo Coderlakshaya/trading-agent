@@ -1,0 +1,20 @@
+A117: TREND200 on Taiwan (EWT) (EWT), 2001-04-10 -> 2026-12-16
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 8.3
+                  CAGR   MaxDD  xSharpe
+strategy          5.6%  -37.2%     0.29
+buy & hold        8.7%  -62.9%     0.37
+strat 2022+      13.6%  -31.0%     0.52
+B&H 2022+        12.0%  -38.9%     0.40
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +3.6% / +2.5%
+  2005-2009: +2.5% / +4.7%
+  2010-2014: -2.2% / +5.6%
+  2015-2019: +5.7% / +9.4%
+  2020-2024: +12.8% / +12.6%
+  2025-2029: +21.0% / +29.1%
+timing t -0.44 > 3.68 -> FAIL
+excess Sharpe 0.29 > B&H 0.37 -> FAIL
+hold-out excess Sharpe 0.52 > B&H 0.40 -> PASS
+MaxDD -37.2% at least 30% smaller than B&H -62.9% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,21 @@
+A114: TREND50 on Canada (EWC) (EWC), 1996-05-29 -> 2026-12-16
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 64%; switches/yr 18.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.0%  -33.3%     0.26
+buy & hold        8.5%  -60.8%     0.38
+strat 2022+      -1.4%  -27.2%    -0.39
+B&H 2022+         9.8%  -24.8%     0.40
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +8.2% / +16.0%
+  2000-2004: +8.8% / +7.8%
+  2005-2009: +9.8% / +10.3%
+  2010-2014: +0.7% / +4.0%
+  2015-2019: +1.7% / +2.9%
+  2020-2024: +2.0% / +8.5%
+  2025-2029: +6.2% / +19.3%
+timing t -0.33 > 3.68 -> FAIL
+excess Sharpe 0.26 > B&H 0.38 -> FAIL
+hold-out excess Sharpe -0.39 > B&H 0.40 -> FAIL
+MaxDD -33.3% at least 30% smaller than B&H -60.8% -> PASS
+VERDICT: FAIL

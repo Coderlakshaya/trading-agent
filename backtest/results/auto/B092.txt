@@ -1,0 +1,13 @@
+B092: VOLFILT on US high yield (HYG) (HYG), 2008-05-09 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 70%; switches/yr 7.6
+                  CAGR   MaxDD  xSharpe
+strategy          3.7%  -11.1%     0.46
+buy & hold        4.9%  -33.3%     0.36
+strat 2022+       3.5%   -6.1%    -0.09
+B&H 2022+         3.0%  -15.5%    -0.10
+timing t 0.06 > 3.78 -> FAIL
+excess Sharpe 0.46 > B&H 0.36 -> PASS
+hold-out excess Sharpe -0.09 > B&H -0.10 -> PASS
+MaxDD -11.1% at least 30% smaller than B&H -33.3% -> PASS
+VERDICT: FAIL

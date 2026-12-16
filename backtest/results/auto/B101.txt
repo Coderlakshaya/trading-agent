@@ -1,0 +1,13 @@
+B101: FASTBACK on Russell 2000 (IWM) (IWM), 2001-03-14 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.05%/switch
+in market 78%; switches/yr 10.5
+                  CAGR   MaxDD  xSharpe
+strategy          6.5%  -41.7%     0.35
+buy & hold        8.3%  -58.6%     0.38
+strat 2022+       4.8%  -21.2%     0.13
+B&H 2022+         4.3%  -27.5%     0.12
+timing t -0.25 > 3.78 -> FAIL
+excess Sharpe 0.35 > B&H 0.38 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.12 -> PASS
+MaxDD -41.7% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

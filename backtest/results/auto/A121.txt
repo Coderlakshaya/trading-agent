@@ -1,0 +1,20 @@
+A121: GOLDEN on South Korea (EWY) (EWY), 2001-02-28 -> 2026-12-16
+rule: Hold while the 50-day SMA is above the 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 62%; switches/yr 1.4
+                  CAGR   MaxDD  xSharpe
+strategy          9.0%  -50.7%     0.41
+buy & hold       10.6%  -74.1%     0.42
+strat 2022+      16.2%  -39.9%     0.51
+B&H 2022+        13.9%  -43.8%     0.43
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +13.0% / +21.4%
+  2005-2009: +19.4% / +11.3%
+  2010-2014: -2.2% / +4.1%
+  2015-2019: +4.0% / +4.5%
+  2020-2024: +0.7% / -2.2%
+  2025-2029: +47.1% / +67.7%
+timing t 0.40 > 3.68 -> FAIL
+excess Sharpe 0.41 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.51 > B&H 0.43 -> PASS
+MaxDD -50.7% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

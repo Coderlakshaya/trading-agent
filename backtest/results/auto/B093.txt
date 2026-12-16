@@ -1,0 +1,13 @@
+B093: VOLFILT on Nifty Auto (^CNXAUTO), 2012-08-21 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.10%/switch
+in market 60%; switches/yr 11.3
+                  CAGR   MaxDD  xSharpe
+strategy          9.1%  -28.5%     0.30
+buy & hold       15.1%  -62.4%     0.51
+strat 2022+       8.6%  -21.2%     0.27
+B&H 2022+        22.0%  -28.2%     0.84
+timing t -0.39 > 3.78 -> FAIL
+excess Sharpe 0.30 > B&H 0.51 -> FAIL
+hold-out excess Sharpe 0.27 > B&H 0.84 -> FAIL
+MaxDD -28.5% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+B091: VOLFILT on US corporate bonds (LQD) (LQD), 2003-08-28 -> 2026-12-16
+rule: Hold while close > SMA200 and 20-day volatility is below its 80th percentile of the past year, else cash; cost 0.05%/switch
+in market 61%; switches/yr 9.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -11.3%     0.37
+buy & hold        4.1%  -25.0%     0.31
+strat 2022+       1.0%   -7.4%    -0.54
+B&H 2022+        -0.9%  -22.7%    -0.51
+timing t 0.54 > 3.78 -> FAIL
+excess Sharpe 0.37 > B&H 0.31 -> PASS
+hold-out excess Sharpe -0.54 > B&H -0.51 -> FAIL
+MaxDD -11.3% at least 30% smaller than B&H -25.0% -> PASS
+VERDICT: FAIL

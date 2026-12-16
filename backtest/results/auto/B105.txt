@@ -1,0 +1,13 @@
+B105: FASTBACK on Nifty IT (^CNXIT), 2008-07-08 -> 2026-12-16
+rule: Hold while close is above the lower of SMA50 and SMA200 (fast re-entry), else cash; cost 0.10%/switch
+in market 72%; switches/yr 10.8
+                  CAGR   MaxDD  xSharpe
+strategy         14.4%  -34.1%     0.52
+buy & hold       12.3%  -51.6%     0.37
+strat 2022+       2.5%  -22.9%    -0.09
+B&H 2022+        -3.3%  -44.0%    -0.28
+timing t 1.47 > 3.78 -> FAIL
+excess Sharpe 0.52 > B&H 0.37 -> PASS
+hold-out excess Sharpe -0.09 > B&H -0.28 -> PASS
+MaxDD -34.1% at least 30% smaller than B&H -51.6% -> PASS
+VERDICT: FAIL
