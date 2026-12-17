@@ -1,0 +1,13 @@
+Q050: TREND100 on Nifty Consumption (^CNXCONSUM), 2011-12-12 -> 2026-12-17
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 70%; switches/yr 9.0
+                  CAGR   MaxDD  xSharpe
+strategy         12.3%  -16.5%     0.63
+buy & hold       14.3%  -32.4%     0.59
+strat 2022+      16.2%  -10.8%     1.04
+B&H 2022+        12.4%  -22.1%     0.51
+timing t 0.59 > 3.84 -> FAIL
+excess Sharpe 0.63 > B&H 0.59 -> PASS
+hold-out excess Sharpe 1.04 > B&H 0.51 -> PASS
+MaxDD -16.5% at least 30% smaller than B&H -32.4% -> PASS
+VERDICT: FAIL

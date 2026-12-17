@@ -1,0 +1,18 @@
+A178: TSMOM on Nifty FMCG (^CNXFMCG), 2012-02-08 -> 2026-12-17
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 80%; switches/yr 4.6
+                  CAGR   MaxDD  xSharpe
+strategy         10.6%  -21.4%     0.40
+buy & hold       11.2%  -35.6%     0.39
+strat 2022+      10.0%  -17.9%     0.41
+B&H 2022+         5.6%  -35.6%     0.07
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: +25.5% / +26.1%
+  2015-2019: +4.4% / +8.6%
+  2020-2024: +12.2% / +14.0%
+  2025-2029: +2.6% / -7.5%
+timing t 0.38 > 3.68 -> FAIL
+excess Sharpe 0.40 > B&H 0.39 -> PASS
+hold-out excess Sharpe 0.41 > B&H 0.07 -> PASS
+MaxDD -21.4% at least 30% smaller than B&H -35.6% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q049: RSI2 on Nifty Financial Services (NIFTY_FIN_SERVICE.NS), 2012-07-02 -> 2026-12-17
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/switch
+in market 14%; switches/yr 17.6
+                  CAGR   MaxDD  xSharpe
+strategy          4.1%  -41.3%    -0.10
+buy & hold       14.7%  -43.5%     0.49
+strat 2022+       4.5%  -10.3%    -0.15
+B&H 2022+        10.9%  -19.7%     0.37
+timing t -0.29 > 3.84 -> FAIL
+excess Sharpe -0.10 > B&H 0.49 -> FAIL
+hold-out excess Sharpe -0.15 > B&H 0.37 -> FAIL
+MaxDD -41.3% at least 30% smaller than B&H -43.5% -> FAIL
+VERDICT: FAIL

@@ -47,10 +47,10 @@ Q045,45,TREND50,EWL,Switzerland (EWL),intl,done,FAIL,2026-12-16
 Q046,46,LOWVOL_INDIA_SECTOR,-,4 lowest-volatility of 14 Nifty sectors,india,done,FAIL,2026-12-16
 Q047,47,RSI2,EIDO,Indonesia (EIDO),intl,done,FAIL,2026-12-16
 Q048,48,TREND50,VGK,Europe (VGK),intl,done,FAIL,2026-12-16
-Q049,49,RSI2,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-16
-Q050,50,TREND100,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-16
-Q051,51,TREND50,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-16
-Q052,52,RSI2,EZA,South Africa (EZA),intl,queued,,2026-12-16
+Q049,49,RSI2,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-12-16
+Q050,50,TREND100,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-16
+Q051,51,TREND50,XLY,US Consumer discretionary (XLY),us,done,FAIL,2026-12-16
+Q052,52,RSI2,EZA,South Africa (EZA),intl,done,FAIL,2026-12-16
 Q053,53,TREND50,EPOL,Poland (EPOL),intl,queued,,2026-12-16
 Q054,54,RSI2,XLI,US Industrials (XLI),us,queued,,2026-12-16
 Q055,55,RSI2,EWD,Sweden (EWD),intl,queued,,2026-12-16
