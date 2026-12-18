@@ -1,0 +1,20 @@
+A183: TSMOM on US corporate bonds (LQD) (LQD), 2003-07-31 -> 2026-12-17
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 79%; switches/yr 4.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.0%  -17.7%     0.23
+buy & hold        4.1%  -25.0%     0.31
+strat 2022+       3.1%   -7.0%    -0.14
+B&H 2022+        -0.9%  -22.7%    -0.52
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: +6.6% / +8.6%
+  2005-2009: +1.3% / +4.0%
+  2010-2014: +5.5% / +7.0%
+  2015-2019: +2.3% / +4.9%
+  2020-2024: +2.0% / -0.3%
+  2025-2029: +3.2% / +2.9%
+timing t -0.44 > 3.68 -> FAIL
+excess Sharpe 0.23 > B&H 0.31 -> FAIL
+hold-out excess Sharpe -0.14 > B&H -0.52 -> PASS
+MaxDD -17.7% at least 30% smaller than B&H -25.0% -> FAIL
+VERDICT: FAIL

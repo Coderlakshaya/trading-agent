@@ -1,0 +1,13 @@
+Q054: RSI2 on US Industrials (XLI) (XLI), 1999-10-08 -> 2026-12-17
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 12%; switches/yr 16.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.8%  -19.4%     0.29
+buy & hold        8.5%  -62.3%     0.40
+strat 2022+       7.1%   -6.7%     0.53
+B&H 2022+        10.8%  -21.6%     0.44
+timing t 1.45 > 3.84 -> FAIL
+excess Sharpe 0.29 > B&H 0.40 -> FAIL
+hold-out excess Sharpe 0.53 > B&H 0.44 -> PASS
+MaxDD -19.4% at least 30% smaller than B&H -62.3% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,18 @@
+A181: TSMOM on Nifty Energy (^CNXENERGY), 2012-02-08 -> 2026-12-18
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 69%; switches/yr 8.4
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -31.6%     0.01
+buy & hold       11.0%  -41.2%     0.34
+strat 2022+       7.4%  -27.6%     0.18
+B&H 2022+        10.5%  -33.3%     0.33
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: -5.0% / +2.2%
+  2015-2019: +5.4% / +13.3%
+  2020-2024: +12.6% / +17.8%
+  2025-2029: -2.7% / +2.2%
+timing t -1.44 > 3.68 -> FAIL
+excess Sharpe 0.01 > B&H 0.34 -> FAIL
+hold-out excess Sharpe 0.18 > B&H 0.33 -> FAIL
+MaxDD -31.6% at least 30% smaller than B&H -41.2% -> FAIL
+VERDICT: FAIL

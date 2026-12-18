@@ -51,10 +51,10 @@ Q049,49,RSI2,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-
 Q050,50,TREND100,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-16
 Q051,51,TREND50,XLY,US Consumer discretionary (XLY),us,done,FAIL,2026-12-16
 Q052,52,RSI2,EZA,South Africa (EZA),intl,done,FAIL,2026-12-16
-Q053,53,TREND50,EPOL,Poland (EPOL),intl,queued,,2026-12-16
-Q054,54,RSI2,XLI,US Industrials (XLI),us,queued,,2026-12-16
-Q055,55,RSI2,EWD,Sweden (EWD),intl,queued,,2026-12-16
-Q056,56,TREND50,XLI,US Industrials (XLI),us,queued,,2026-12-16
+Q053,53,TREND50,EPOL,Poland (EPOL),intl,done,FAIL,2026-12-16
+Q054,54,RSI2,XLI,US Industrials (XLI),us,done,FAIL,2026-12-16
+Q055,55,RSI2,EWD,Sweden (EWD),intl,done,FAIL,2026-12-16
+Q056,56,TREND50,XLI,US Industrials (XLI),us,done,FAIL,2026-12-16
 Q057,57,TREND100,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
 Q058,58,TREND50,XLK,US Tech (XLK),us,queued,,2026-12-16
 Q059,59,TREND50,EZA,South Africa (EZA),intl,queued,,2026-12-16

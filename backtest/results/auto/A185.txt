@@ -1,0 +1,18 @@
+A185: TREND200 on Nifty Realty (^CNXREALTY), 2011-05-06 -> 2026-12-18
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.10%/side; cash 5.5%/yr
+in market 52%; switches/yr 6.9
+                  CAGR   MaxDD  xSharpe
+strategy         10.3%  -42.0%     0.31
+buy & hold        8.4%  -58.6%     0.24
+strat 2022+       9.3%  -32.7%     0.27
+B&H 2022+        14.5%  -43.4%     0.44
+regime table (CAGR strategy / buy & hold), reported only:
+  2010-2014: -3.8% / -7.9%
+  2015-2019: +10.6% / +8.2%
+  2020-2024: +27.3% / +29.6%
+  2025-2029: -2.3% / -6.1%
+timing t 0.80 > 3.68 -> FAIL
+excess Sharpe 0.31 > B&H 0.24 -> PASS
+hold-out excess Sharpe 0.27 > B&H 0.44 -> FAIL
+MaxDD -42.0% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

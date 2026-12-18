@@ -1,0 +1,13 @@
+Q055: RSI2 on Sweden (EWD) (EWD), 1996-12-31 -> 2026-12-17
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 13.7
+                  CAGR   MaxDD  xSharpe
+strategy          6.0%  -14.9%     0.45
+buy & hold        7.7%  -74.3%     0.32
+strat 2022+       5.3%  -13.7%     0.19
+B&H 2022+         3.8%  -41.7%     0.11
+timing t 2.46 > 3.84 -> FAIL
+excess Sharpe 0.45 > B&H 0.32 -> PASS
+hold-out excess Sharpe 0.19 > B&H 0.11 -> PASS
+MaxDD -14.9% at least 30% smaller than B&H -74.3% -> PASS
+VERDICT: FAIL

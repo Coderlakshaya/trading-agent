@@ -1,20 +1,20 @@
-# Research log (auto-generated 2026-12-17 from registry.csv and mistakes.csv; edit those, not this file)
+# Research log (auto-generated 2026-12-18 from registry.csv and mistakes.csv; edit those, not this file)
 
 ## Scoreboard
 
-- **Tests run:** 354 pre-registered tests in 11 rounds
+- **Tests run:** 363 pre-registered tests in 11 rounds
 - **Passed:** 7 (2%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash), A106 RSI2 on UK (EWU)
 - **Watch list (post-hoc or near miss, NOT passes):** A Low-volatility 30, U6 Turn-of-month (India), C3 Ethereum 50-day trend, D1 Risk parity SPY/TLT/GLD
-- **Bar for the next test:** with 354 tests done, a new single test should clear t > 3.81 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
+- **Bar for the next test:** with 363 tests done, a new single test should clear t > 3.81 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
   Testing more ideas is fine, but the bar must rise. Otherwise luck starts producing "winners".
 
 ## What worked and what didn't, by idea family
 
 | Family | Pass | Fail |
 |---|---|---|
-| trend | 3 | 177 |
+| trend | 3 | 181 |
 | allocation | 2 | 2 |
-| mean reversion | 2 | 51 |
+| mean reversion | 2 | 54 |
 | calendar | 0 | 2 |
 | cross-sectional momentum | 0 | 2 |
 | low risk | 0 | 3 |
@@ -22,7 +22,7 @@
 | low-vol | 0 | 1 |
 | low-vol+timing | 0 | 1 |
 | machine learning | 0 | 3 |
-| momentum | 0 | 38 |
+| momentum | 0 | 40 |
 | risk management | 0 | 1 |
 | timing | 0 | 1 |
 | trend + safe haven | 0 | 25 |
@@ -387,6 +387,15 @@
 | A178 | auto | 2026-12-17 | TSMOM on Nifty FMCG | Nifty FMCG | t 0.38; xSharpe 0.40 vs 0.39; hold-out 0.41 vs 0.07; DD -21% vs -36%; CAGR 10.6% vs 11.2% | FAIL | rejected |  |
 | A179 | auto | 2026-12-17 | TSMOM on Silver (SLV) | Silver (SLV) | t 1.19; xSharpe 0.35 vs 0.29; hold-out 0.44 vs 0.40; DD -58% vs -76%; CAGR 7.4% vs 5.6% | FAIL | rejected |  |
 | A180 | auto | 2026-12-17 | GOLDEN on Silver (SLV) | Silver (SLV) | t 0.99; xSharpe 0.32 vs 0.28; hold-out 0.45 vs 0.40; DD -58% vs -76%; CAGR 6.5% vs 5.3% | FAIL | rejected |  |
+| Q049 | auto3 | 2026-12-17 | RSI2 on Nifty Financial Services | Nifty Financial Services | t -0.29; xSharpe -0.10 vs 0.49; hold-out -0.15 vs 0.37; DD -41% vs -44%; CAGR 4.1% vs 14.7% | FAIL | rejected |  |
+| Q050 | auto3 | 2026-12-17 | TREND100 on Nifty Consumption | Nifty Consumption | t 0.59; xSharpe 0.63 vs 0.59; hold-out 1.04 vs 0.51; DD -17% vs -32%; CAGR 12.3% vs 14.3% | FAIL | rejected |  |
+| Q051 | auto3 | 2026-12-17 | TREND50 on US Consumer discretionary (XLY) | US Consumer discretionary (XLY) | t -1.34; xSharpe 0.13 vs 0.40; hold-out -0.32 vs 0.08; DD -47% vs -59%; CAGR 3.0% vs 9.0% | FAIL | rejected |  |
+| Q052 | auto3 | 2026-12-17 | RSI2 on South Africa (EZA) | South Africa (EZA) | t 1.10; xSharpe 0.27 vs 0.33; hold-out 0.18 vs 0.32; DD -29% vs -65%; CAGR 4.1% vs 7.4% | FAIL | rejected |  |
+| A181 | auto | 2026-12-18 | TSMOM on Nifty Energy | Nifty Energy | t -1.44; xSharpe 0.01 vs 0.34; hold-out 0.18 vs 0.33; DD -32% vs -41%; CAGR 4.5% vs 11.0% | FAIL | rejected |  |
+| A182 | auto | 2026-12-18 | RSI2 on Dow 30 (DIA) | Dow 30 (DIA) | t 1.39; xSharpe 0.26 vs 0.43; hold-out 0.44 vs 0.33; DD -13% vs -52%; CAGR 3.5% vs 8.6% | FAIL | rejected |  |
+| A183 | auto | 2026-12-18 | TSMOM on US corporate bonds (LQD) | US corporate bonds (LQD) | t -0.44; xSharpe 0.23 vs 0.31; hold-out -0.14 vs -0.52; DD -18% vs -25%; CAGR 3.0% vs 4.1% | FAIL | rejected |  |
+| A184 | auto | 2026-12-18 | TREND50 on Nifty 50 | Nifty 50 | t 0.94; xSharpe 0.30 vs 0.23; hold-out 0.10 vs 0.26; DD -31% vs -60%; CAGR 8.8% vs 8.5% | FAIL | rejected |  |
+| A185 | auto | 2026-12-18 | TREND200 on Nifty Realty | Nifty Realty | t 0.80; xSharpe 0.31 vs 0.24; hold-out 0.27 vs 0.44; DD -42% vs -59%; CAGR 10.3% vs 8.4% | FAIL | rejected |  |
 
 ## Rules of each test
 
@@ -744,6 +753,15 @@
 - **A178 TSMOM on Nifty FMCG:** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A179 TSMOM on Silver (SLV):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A180 GOLDEN on Silver (SLV):** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **Q049 RSI2 on Nifty Financial Services:** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q050 TREND100 on Nifty Consumption:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q051 TREND50 on US Consumer discretionary (XLY):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q052 RSI2 on South Africa (EZA):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **A181 TSMOM on Nifty Energy:** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A182 RSI2 on Dow 30 (DIA):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A183 TSMOM on US corporate bonds (LQD):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A184 TREND50 on Nifty 50:** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **A185 TREND200 on Nifty Realty:** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 
 ## Mistakes we made and the rule each one created
 

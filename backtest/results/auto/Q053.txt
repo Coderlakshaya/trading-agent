@@ -1,0 +1,13 @@
+Q053: TREND50 on Poland (EPOL) (EPOL), 2010-08-06 -> 2026-12-17
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 55%; switches/yr 18.5
+                  CAGR   MaxDD  xSharpe
+strategy          2.5%  -48.7%     0.14
+buy & hold        4.7%  -63.7%     0.25
+strat 2022+      12.0%  -28.2%     0.47
+B&H 2022+        17.7%  -53.2%     0.56
+timing t -0.05 > 3.84 -> FAIL
+excess Sharpe 0.14 > B&H 0.25 -> FAIL
+hold-out excess Sharpe 0.47 > B&H 0.56 -> FAIL
+MaxDD -48.7% at least 30% smaller than B&H -63.7% -> FAIL
+VERDICT: FAIL
