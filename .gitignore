@@ -15,3 +15,7 @@ __pycache__/
 
 # local tool config
 .claude/
+
+# personal data: never commit
+portfolio.json
+journal/my_trades.csv

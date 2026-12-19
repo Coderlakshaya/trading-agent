@@ -1,0 +1,13 @@
+EV6: 52-week-high 20 of the Nifty 100 (point-in-time), 2015-02-02 -> 2026-12-10
+rule: Each month hold the 20 Nifty 100 members (as of that date) whose close is nearest their 252-day high, equal weight; benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 17; latest holdings (2026-12-10): ADANIPORTS, APOLLOHOSP, AXISBANK, BOSCHLTD, CIPLA, DIVISLAB, DLF, DRREDDY, EICHERMOT, ETERNAL, GAIL, HAL, ICICIBANK, INDIGO, JSWSTEEL, KOTAKBANK, PNB, TECHM, UNIONBANK, ZYDUSLIFE
+                  CAGR   MaxDD  xSharpe
+strategy         10.1%  -37.7%     0.33
+benchmark        12.4%  -40.6%     0.46
+strat 2022+       9.0%  -20.6%     0.28
+bench 2022+      13.3%  -21.6%     0.54
+monthly excess-return t -1.04 > 3.92 -> FAIL
+excess Sharpe 0.33 > benchmark 0.46 -> FAIL
+hold-out excess Sharpe 0.28 > benchmark 0.54 -> FAIL
+MaxDD -37.7% no more than 10% deeper than benchmark -40.6% -> PASS
+VERDICT: FAIL

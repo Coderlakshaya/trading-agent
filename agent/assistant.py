@@ -12,7 +12,9 @@ CLI:
   python agent/assistant.py trades | report          # booked trades / health report vs backtest
   python agent/assistant.py dashboard                # rebuild dashboard/index.html
   python agent/assistant.py serve                    # Telegram bot + daily check
-Telegram: /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
+Telegram: /trade <sym> buy [capital] [risk%] /bought /sold /review   (Trade Co-pilot)
+          /goal <target> <years> [have] /harvest   (investor autopilot)
+          /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
 """
 import json
@@ -198,6 +200,21 @@ def handle(text: str, cfg_loader) -> str:
             import publish
             msg += "\n" + publish.publish()
         return msg
+    if cmd in ("/trade", "/bought", "/sold", "/review"):      # Trade Co-pilot (journal stays on this computer)
+        import copilot
+        if cmd == "/trade":
+            p = arg.split()
+            if not p:
+                return "Usage: /trade SYMBOL buy|sell [capital] [risk%]   e.g. /trade TATAMOTORS buy 100000 1"
+            try:
+                return copilot.check(p[0], p[1] if len(p) > 1 else "buy", float(p[2]) if len(p) > 2 else 100_000,
+                                     float(p[3]) / 100 if len(p) > 3 else 0.01)
+            except Exception as e:
+                return f"Trade check failed: {e}"
+        return {"/bought": copilot.bought, "/sold": copilot.sold}.get(cmd, lambda _: copilot.review())(arg)
+    if cmd == "/goal":                                        # investor autopilot (no portfolio.json needed)
+        import autopilot
+        return autopilot.goal_text(arg)
     if cmd in ("/help", "/start"):
         return __doc__.split("Telegram:")[1].strip()
     if not pf.CONFIG.exists():
@@ -221,6 +238,9 @@ def handle(text: str, cfg_loader) -> str:
         return sip_text(cfg, navs, float(arg) if arg else None)
     if cmd == "/rebalance":
         return rebalance_text(cfg, navs)
+    if cmd == "/harvest":
+        import autopilot
+        return autopilot.harvest_text(cfg, navs)
     return __doc__.split("Telegram:")[1].strip()
 
 

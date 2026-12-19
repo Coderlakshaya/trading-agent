@@ -147,11 +147,11 @@ def flag(m):
     return " ⚠ unusual" if abs(m["z"]) >= 2.5 else ""
 
 
-def rss(query, region, n=5):
+def rss(query, region, n=5, when="1d"):
     """Headlines from the Google News RSS search (title, source, link). Last 24 hours."""
     import requests
     gl, ceid = ("IN", "IN:en") if region == "IN" else ("US", "US:en")
-    url = f"https://news.google.com/rss/search?q={quote_plus(query + ' when:1d')}&hl=en-{gl}&gl={gl}&ceid={ceid}"
+    url = f"https://news.google.com/rss/search?q={quote_plus(query + f' when:{when}')}&hl=en-{gl}&gl={gl}&ceid={ceid}"
     try:
         x = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (research journal)"}).text
         items = ET.fromstring(x).findall("./channel/item")

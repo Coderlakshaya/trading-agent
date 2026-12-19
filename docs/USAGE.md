@@ -32,6 +32,30 @@ Each booked trade is then reviewed against a reference built by replaying the sa
 
 The full rules and results are in [docs/rounds/](rounds/).
 
+## Trade Co-pilot
+
+Before a trade, send `/trade TATAMOTORS buy 100000 1` (symbol, side, capital, % of capital you accept to lose). The reply is a checklist:
+- **Trend:** the stock against its 50- and 200-day averages, and the market's trend.
+- **Short term:** RSI(2), the 5-day move and volatility against its usual level.
+- **Events:** the next results date and the week's headlines.
+- **Size:** a stop-loss two daily ranges away, and a size so that hitting the stop costs at most your chosen risk.
+- **History:** what followed past days that looked like today, next to all days.
+- **Warnings:** for example, buying below the 200-day, chasing a run-up, or results due soon.
+
+Log your trades with `/bought SYMBOL QTY PRICE STOP` and `/sold SYMBOL QTY PRICE`. Then `/review` shows your record:
+- win rate, payoff and profit factor;
+- trades without a stop;
+- stops that were moved or ignored;
+- whether you hold losers longer than winners.
+
+The journal (`journal/my_trades.csv`) stays on your computer. It is git-ignored and never published.
+
+## Investor autopilot
+
+- **Goal planning:** `/goal 5000000 15 200000` gives the monthly SIP that reaches a goal at 8%, 10% and 12% a year, flat and with a 10% yearly step-up. It also shows the goal in today's money at 6% inflation.
+- **Tax harvesting:** `/harvest` lists which long-term equity fund lots to sell and buy back to use the yearly Rs 1,25,000 tax-free long-term gain. It needs purchase `lots` for each fund in `portfolio.json`; see `portfolio.example.json`.
+- Both are arithmetic, not advice. Check the current tax rules before acting.
+
 ## Signal Sheet
 
 With the 18:30 IST update, Telegram gets a **Signal Sheet**: for each strategy in paper trading, what its tested rule says at the latest close.

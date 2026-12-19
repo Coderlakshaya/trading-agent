@@ -1,13 +1,43 @@
 {
   "_note": "EXAMPLE ONLY, not a recommendation. Pick your own funds and weights. Find scheme codes with: python agent/assistant.py find nifty 50 index",
   "funds": [
-    {"label": "Nifty 50 index fund", "code": "149373", "target": 0.60, "units": 0},
-    {"label": "Nifty 100 low-vol 30", "code": "148822", "target": 0.30, "units": 0},
-    {"label": "Liquid fund (emergency/dry powder)", "code": "151833", "target": 0.10, "units": 0}
+    {
+      "label": "Nifty 50 index fund",
+      "code": "149373",
+      "target": 0.6,
+      "units": 0,
+      "lots": [
+        {
+          "date": "2024-04-05",
+          "units": 120.5,
+          "cost": 10000
+        }
+      ]
+    },
+    {
+      "label": "Nifty 100 low-vol 30",
+      "code": "148822",
+      "target": 0.3,
+      "units": 0
+    },
+    {
+      "label": "Liquid fund (emergency/dry powder)",
+      "code": "151833",
+      "target": 0.1,
+      "units": 0,
+      "tax": "debt"
+    }
   ],
-  "sip": {"amount": 10000, "day_of_month": 5},
+  "sip": {
+    "amount": 10000,
+    "day_of_month": 5
+  },
   "rebalance_band": 0.05,
-  "drawdown_alerts": [0.10, 0.20, 0.30],
+  "drawdown_alerts": [
+    0.1,
+    0.2,
+    0.3
+  ],
   "daily_check_time_ist": "18:30",
   "my_rules": [
     "No F&O (futures and options) trading.",
@@ -16,5 +46,6 @@
     "No single stock above 5% of the portfolio.",
     "No leverage or borrowed money for investing.",
     "Do not act on tips, social media or news headlines alone."
-  ]
+  ],
+  "ltcg_booked_this_fy": 0
 }

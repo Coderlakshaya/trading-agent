@@ -1,0 +1,8 @@
+EV3: Nifty 100 exclusion, 20 days before the effective date
+window: trading days -20 to -1 around the effective date; abnormal = stock - Nifty 50
+events with prices: 119; without prices: 11; index-change dates: 30
+mean abnormal return per date +3.60%; median per event +0.04%; share of events positive 50%
+|t| 1.06 > 3.92 -> FAIL
+2022+ mean -0.86% has the same sign as the full mean +3.60% (11 dates) -> FAIL
+|mean| 3.60% > round-trip cost 0.20% -> PASS
+VERDICT: FAIL

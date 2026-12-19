@@ -1,0 +1,7 @@
+EV5: Turn of the month on the Nifty 50 (last day + first 3 days of each month)
+2008-01-02 -> 2026-12-11; turn-of-month days 912, other days 3734
+mean daily return: turn of month +0.135%, other days +0.016%; annualised if held only on those days: +6.5% vs +1.6%
+|t| 2.52 > 3.92 -> FAIL
+2022+ difference +0.102% has the same sign as the full +0.119% -> PASS
+|per-day difference| 0.119% > round-trip cost 0.20% -> FAIL
+VERDICT: FAIL
