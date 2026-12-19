@@ -238,7 +238,7 @@ def main():
         return
     import os
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if today's batch ran
-        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2", "auto3")]
+        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2", "auto3", "auto4")]
         if dates and max(dates) == str(date.today()):
             print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
@@ -250,19 +250,25 @@ def main():
         except Exception as e:                   # descriptive; never block the research run
             print("market journal failed:", e)
     n1 = a.batch or DAILY_Q1
-    summary, _ = run_batch(n1, dry_run=a.dry_run)
+    import auto_research4
+    if any(r["status"] == "queued" for r in read_queue()):
+        summary, _ = run_batch(n1, dry_run=a.dry_run)
+    else:                                        # queue 1 finished: queue 4 takes its slot
+        summary, _ = auto_research4.run_batch(n1, dry_run=a.dry_run)
     import auto_research2
     import auto_research3
     left2 = sum(1 for r in auto_research2.read_queue() if r["status"] == "queued")
-    nxt = auto_research2 if left2 else auto_research3   # queue 3 takes queue 2's daily slot once it is finished
+    left3 = sum(1 for r in auto_research3.read_queue() if r["status"] == "queued")
+    nxt = auto_research2 if left2 else auto_research3 if left3 else auto_research4   # next queue takes the slot
     try:                                         # docs/rounds/auto-research-2.md, then auto-research-3.md
         s2, _ = nxt.run_batch(a.batch2 or DAILY_Q2, dry_run=a.dry_run)
         summary += "\n\n" + s2
     except Exception as e:
         summary += f"\n\n{nxt.__name__} failed: {e}"[:300]
     left1 = sum(1 for r in read_queue() if r["status"] == "queued")
-    left2 = sum(1 for m in (auto_research2, auto_research3) for r in m.read_queue() if r["status"] == "queued")
-    days = max(math.ceil(left1 / DAILY_Q1), math.ceil(left2 / DAILY_Q2))
+    left_all = left1 + sum(1 for m in (auto_research2, auto_research3, auto_research4)
+                           for r in m.read_queue() if r["status"] == "queued")
+    days = math.ceil(left_all / (DAILY_Q1 + DAILY_Q2))
     if days <= 7:                                # keep the daily research going: ask for the next queue in time
         summary += (f"\n\nHEADS-UP: the test queues run out in about {days} day(s). Ask Claude for the next queue "
                     "(new pre-registered ideas) so the daily research doesn't stop.")

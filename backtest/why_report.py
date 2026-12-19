@@ -152,7 +152,8 @@ def med(xs):
 def build():
     import auto_research2
     import auto_research3
-    queue = ar.read_queue() + [q for m in (auto_research2, auto_research3)
+    import auto_research4
+    queue = ar.read_queue() + [q for m in (auto_research2, auto_research3, auto_research4)
                                for q in m.read_queue() if q["symbol"] != "-"]   # portfolios: see their result files
     done = [q for q in queue if q["status"] == "done"]
     if not done:
@@ -187,7 +188,7 @@ def build():
     obs = []
     if by_t:
         best_t = max(by_t, key=lambda k: med(by_t[k]) if med(by_t[k]) == med(by_t[k]) else -99)
-        obs.append(f"Strongest template so far: {best_t} (median t {med(by_t[best_t]):.2f}; the bars are {bar:.2f} for queue 1, 3.78 for queue 2 and 3.84 for queue 3).")
+        obs.append(f"Strongest template so far: {best_t} (median t {med(by_t[best_t]):.2f}; the bars are {bar:.2f} for queue 1, 3.78 for queue 2, 3.84 for queue 3 and 3.92 for queue 4).")
     if len(by_c) > 1:
         ranked = sorted(by_c, key=lambda k: med(by_c[k]) if med(by_c[k]) == med(by_c[k]) else -99)
         obs.append(f"Asset class where timing works best: {ranked[-1]} (median t {med(by_c[ranked[-1]]):.2f}); "

@@ -23,6 +23,8 @@ IST = ZoneInfo("Asia/Kolkata")
 
 BUY, SELL, HOLD, OUT_, WAIT, REB = "BUY", "SELL", "HOLD", "STAY OUT", "WAIT", "REBALANCE"
 LESSONS = {
+    "learn": "A walk-forward learner updates itself every month-end from past prices only, then is judged on prices "
+             "it has never seen. That is how a model adapts to a changing market without fooling itself.",
     "trend": "Trend rules don't predict; they step aside when a fall is already under way and come back once it "
              "recovers. They lose a little in choppy markets to avoid big losses in long falls.",
     "dip": "Dip-buying in an uptrend: short, sharp drops inside a rising market have tended to bounce within days. "
@@ -158,6 +160,15 @@ def build(data=None) -> str:
             act, _ = change(fn(c).dropna())
             why = f"rule: {signals.TEMPLATES[b['template']][2]}"
             lesson = "trend"
+            if b["template"] == "WFSEL":
+                path, _ = signals.wfsel_path(c)
+                why = f"this month it follows {path[-1][1]} (best 3-year record of its menu); that rule says " + \
+                      ("in" if act in (BUY, HOLD) else "out")
+                lesson = "learn"
+            elif b["template"] == "WFLOGIT":
+                why = ("the model retrained at month-end rates the next 21 days "
+                       + ("above" if act in (BUY, HOLD) else "below") + " the usual odds")
+                lesson = "learn"
         if b.get("alt") and act in (OUT_, SELL):
             why += f" (out of the market it holds {b['alt']}, not cash)"
         cap = paper.CAPITAL_INR if b["cls"] == "india" else paper.CAPITAL
