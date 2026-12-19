@@ -1,4 +1,4 @@
-# SIGNAL SHEET 2026-12-19 (closes up to 2026-12-18 US, 2026-12-17 India)
+# SIGNAL SHEET 2026-12-20 (closes up to 2026-12-18 US, 2026-12-18 India)
 
 What each tested rule says. Rule output, not personal advice; no order is placed. You decide.
 
@@ -6,26 +6,26 @@ Action today: none. Every rule says hold or stay out.
 
 ## HOLD: U1 multi-asset trend
 
-- **Why:** decides only at month-end (next: 2026-12-31). Now: SPY out (-1.2% vs 10-month avg); EFA out (-3.8% vs 10-month avg); IEF held (-0.6% vs 10-month avg); VNQ held (+2.5% vs 10-month avg); DBC out (-3.3% vs 10-month avg)
+- **Why:** decides only at month-end (next: 2026-12-31). Now: SPY out (-0.7% vs 10-month avg); EFA out (-3.9% vs 10-month avg); IEF held (-0.2% vs 10-month avg); VNQ held (+2.1% vs 10-month avg); DBC out (-3.2% vs 10-month avg)
 - **Evidence:** Backtest: CAGR 4.8% vs 5.8%; MaxDD -14.5% vs -47%; hold-out DD -7.4% vs -18.3%. Paper so far: -0.0%.
 - **How it works:** Trend rules don't predict; they step aside when a fall is already under way and come back once it recovers. They lose a little in choppy markets to avoid big losses in long falls.
 
 ## STAY OUT: U4 RSI(2) SPY dips
 
-- **Why:** -1.1% vs its 200-day average 733.91: no uptrend, so no dip-buying
+- **Why:** -0.6% vs its 200-day average 731.55: no uptrend, so no dip-buying
 - **Evidence:** Backtest: 268 trades, 73% wins, +0.49%/trade, t 4.83; hold-out +0.23%; verified on TradingView. Paper so far: +0.1%.
 - **How it works:** Dip-buying in an uptrend: short, sharp drops inside a rising market have tended to bounce within days. The 200-day filter keeps it out of falling markets, where dips keep falling.
 
 ## STAY OUT: C1 Bitcoin trend
 
-- **Why:** 24.8% below its 50-day average 60,820.97; buys back on a close above it
+- **Why:** 22.2% below its 50-day average 60,213.71; buys back on a close above it
 - **Evidence:** Backtest: Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView. Paper so far: +0.1%.
 - **How it works:** Trend rules don't predict; they step aside when a fall is already under way and come back once it recovers. They lose a little in choppy markets to avoid big losses in long falls.
 
 ## HOLD: G2 Nifty 80 + gold 20 (INR)
 
 - **Why:** no timing: hold the mix, rebalance back to target on the first trading day of the year (next: January 2027)
-- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -1.1%.
+- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -1.2%.
 - **How it works:** A fixed mix of assets that don't fall together, rebalanced once a year: it sells what rose and buys what fell, without any forecast.
 
 ## HOLD: D2 Permanent Portfolio 25x4
@@ -42,7 +42,7 @@ Action today: none. Every rule says hold or stay out.
 
 ## STAY OUT: A106 RSI2 on UK (EWU)
 
-- **Why:** -2.7% vs its 200-day average 46.21: no uptrend, so no dip-buying
+- **Why:** -2.8% vs its 200-day average 46.21: no uptrend, so no dip-buying
 - **Evidence:** Backtest: t 3.84; xSharpe 0.64 vs 0.24; hold-out 0.67 vs 0.42; DD -12% vs -64%; CAGR 6.1% vs 5.2%. Paper so far: +0.0%.
 - **How it works:** Dip-buying in an uptrend: short, sharp drops inside a rising market have tended to bounce within days. The 200-day filter keeps it out of falling markets, where dips keep falling.
 
