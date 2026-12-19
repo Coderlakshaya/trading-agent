@@ -124,9 +124,12 @@ def check(sym: str, side: str = "buy", capital: float = 100_000, risk: float = 0
              f"5-day move {c.iloc[-1] / c.iloc[-6] - 1:+.1%}",
              f"   Volatility {vol:.0%} a year (its usual: {vol_hist:.0%}); average daily range {cur}{a:,.2f} ({a / px:.1%})"]
 
-    ed = earnings_date(yahoo)
+    crypto = yahoo.endswith("-USD")
+    ed = None if crypto else earnings_date(yahoo)
     lines.append("3. Events")
-    if ed and 0 <= (ed - date.today()).days <= 14:
+    if crypto:
+        lines.append("   Crypto: no results dates; it trades 24x7, and weekend moves are often thin and jumpy")
+    elif ed and 0 <= (ed - date.today()).days <= 14:
         lines.append(f"   RESULTS on {ed} ({(ed - date.today()).days} days): the price can gap past any stop-loss")
     else:
         lines.append(f"   Next results date: {ed or 'not found (check the NSE corporate calendar)'}")
@@ -138,13 +141,16 @@ def check(sym: str, side: str = "buy", capital: float = 100_000, risk: float = 0
     if side == "buy":
         stop = px - 2 * a
         per = px - stop
-        qty = int(capital * risk // per) if per > 0 else 0
-        qty = min(qty, int(capital // px))
+        if crypto:                                       # coins can be bought in fractions
+            qty = round(min(capital * risk / per, capital / px), 6) if per > 0 else 0
+        else:
+            qty = int(capital * risk // per) if per > 0 else 0
+            qty = min(qty, int(capital // px))
         lines += [f"   A stop 2x the daily range below: {cur}{stop:,.2f} ({-per / px:.1%})",
                   f"   Size so that hitting the stop loses at most {risk:.0%} of {cur}{capital:,.0f}: "
-                  f"{qty} shares = {cur}{qty * px:,.0f} ({qty * px / capital:.0%} of capital); "
+                  f"{qty:g} {'coins' if crypto else 'shares'} = {cur}{qty * px:,.0f} ({qty * px / capital:.0%} of capital); "
                   f"loss at the stop {cur}{qty * per:,.0f}",
-                  f"   Log it after buying: /bought {name} {qty} {px:.2f} {stop:.2f}"]
+                  f"   Log it after buying: /bought {name} {qty:g} {px:.2f} {stop:.2f}"]
     else:
         lines.append(f"   Exit check: a close below {cur}{px - 2 * a:,.2f} (2x the daily range) or below the "
                      f"200-day avg {cur}{s200:,.2f} is where trend rules would already be out")
