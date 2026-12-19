@@ -39,6 +39,11 @@ PORTFOLIOS = {
     "LOWVOL_US_SECTOR": {"label": "3 lowest-volatility of 9 US sector ETFs", "family": "low risk", "cls": "us",
                          "pick": 3, "rule": "lowvol", "test": "lowrisk", "universe": ['XLK', 'XLF', 'XLE', 'XLV', 'XLY', 'XLP', 'XLI', 'XLB', 'XLU'],
                          "desc": "Each month hold the 3 US sector ETFs with the lowest 1-year daily volatility, equal weight"},
+    # ---- India event research (docs/rounds/india-events.md) ----
+    "HIGH52_N100": {"label": "52-week-high 20 of the Nifty 100 (point-in-time)", "family": "momentum (52-week high)",
+                    "cls": "india", "pick": 20, "rule": "high52", "universe": "PIT_NIFTY100",
+                    "desc": "Each month hold the 20 Nifty 100 members (as of that date) whose close is nearest their "
+                            "252-day high, equal weight"},
 }
 MIN_HISTORY = 253
 MIN_ELIGIBLE = 6
@@ -79,6 +84,9 @@ def pick(name, closes, t, members=None):
     hist = closes.loc[:t, ok].ffill()
     if p["rule"] == "momentum":
         score = hist.iloc[-22] / hist.iloc[-253] - 1            # 12-1 month: skip the latest month
+        top = score.sort_values(ascending=False).index[:p["pick"]]
+    elif p["rule"] == "high52":                                  # India event research: nearest the 1-year high
+        score = hist.iloc[-1] / hist.iloc[-252:].max()
         top = score.sort_values(ascending=False).index[:p["pick"]]
     elif p["rule"] == "invvol":                                  # queue 3: weight by 1 / volatility
         inv = 1 / hist.pct_change().iloc[-252:].std()

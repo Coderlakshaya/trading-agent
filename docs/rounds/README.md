@@ -17,5 +17,6 @@ Each file holds the pre-registered rules, written before the run, followed by th
 | auto 2 | [auto-research-2.md](auto-research-2.md) | 106 pre-registered tests of new ideas: volatility filter, fast re-entry, Treasuries instead of cash, country and sector rotation, low-volatility Nifty 100; 4 a day | see the registry |
 | auto 3 | [auto-research-3.md](auto-research-3.md) | 88 pre-registered tests on 33 never-tested markets: RSI2 dip-buying, 50- and 100-day trend (Indian sectors), and four low-risk portfolios judged on risk-adjusted return; 4 a day after queue 2 | see the registry |
 | auto 4 | [auto-research-4.md](auto-research-4.md) | 144 pre-registered tests of two walk-forward learners (a monthly rule selector and a monthly-retrained logistic model) on all 72 markets; no look-ahead, checked | see the registry |
+| India events | [india-events.md](india-events.md) | 6 pre-registered tests of India-specific effects: Nifty 100 inclusion and exclusion (before and after), turn of the month on the Nifty 50, and a 52-week-high portfolio; run once | see the registry |
 
 The code for each round is in `backtest/` (`backtest.py`, `momentum.py`, `round2.py` … `round8.py`), and the saved outputs are in `backtest/results/`.
