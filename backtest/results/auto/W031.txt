@@ -1,0 +1,13 @@
+W031: WFLOGIT on US real estate (VNQ) (VNQ), 2007-11-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 76%; switches/yr 3.2
+                  CAGR   MaxDD  xSharpe
+strategy          5.5%  -42.4%     0.30
+buy & hold        5.7%  -67.4%     0.29
+strat 2022+       2.8%  -27.2%     0.01
+B&H 2022+        -0.1%  -34.0%    -0.12
+timing t -0.10 > 3.92 -> FAIL
+excess Sharpe 0.30 > B&H 0.29 -> PASS
+hold-out excess Sharpe 0.01 > B&H -0.12 -> PASS
+MaxDD -42.4% at least 30% smaller than B&H -67.4% -> PASS
+VERDICT: FAIL

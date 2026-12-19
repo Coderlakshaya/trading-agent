@@ -1,0 +1,13 @@
+W013: WFSEL on Nifty 500 (^CRSLDX), 2008-11-03 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 72%; switches/yr 10.8
+                  CAGR   MaxDD  xSharpe
+strategy         10.0%  -38.3%     0.36
+buy & hold       14.4%  -38.3%     0.54
+strat 2022+       6.1%  -17.9%     0.10
+B&H 2022+        10.3%  -18.8%     0.37
+timing t -0.38 > 3.92 -> FAIL
+excess Sharpe 0.36 > B&H 0.54 -> FAIL
+hold-out excess Sharpe 0.10 > B&H 0.37 -> FAIL
+MaxDD -38.3% at least 30% smaller than B&H -38.3% -> FAIL
+VERDICT: FAIL

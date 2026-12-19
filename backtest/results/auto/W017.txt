@@ -1,0 +1,13 @@
+W017: WFLOGIT on Nifty Consumption (^CNXCONSUM), 2014-10-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 58%; switches/yr 1.4
+                  CAGR   MaxDD  xSharpe
+strategy          8.1%  -32.4%     0.24
+buy & hold       12.0%  -32.4%     0.45
+strat 2022+      11.2%  -16.2%     0.50
+B&H 2022+        12.4%  -22.1%     0.51
+timing t -0.40 > 3.92 -> FAIL
+excess Sharpe 0.24 > B&H 0.45 -> FAIL
+hold-out excess Sharpe 0.50 > B&H 0.51 -> FAIL
+MaxDD -32.4% at least 30% smaller than B&H -32.4% -> FAIL
+VERDICT: FAIL

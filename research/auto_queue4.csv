@@ -1,44 +1,44 @@
 id,order,template,symbol,label,asset_class,status,note,registered
-W001,1,WFLOGIT,XLF,US Financials (XLF),us,queued,,2026-12-19
-W002,2,WFLOGIT,TUR,Turkey (TUR),intl,queued,,2026-12-19
-W003,3,WFSEL,SPY,S&P 500 (SPY),us,queued,,2026-12-19
-W004,4,WFLOGIT,XLU,US Utilities (XLU),us,queued,,2026-12-19
-W005,5,WFLOGIT,EWC,Canada (EWC),intl,queued,,2026-12-19
-W006,6,WFSEL,EWP,Spain (EWP),intl,queued,,2026-12-19
-W007,7,WFLOGIT,GLD,Gold (GLD),commodity,queued,,2026-12-19
-W008,8,WFLOGIT,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-19
-W009,9,WFLOGIT,THD,Thailand (THD),intl,queued,,2026-12-19
-W010,10,WFLOGIT,EWD,Sweden (EWD),intl,queued,,2026-12-19
-W011,11,WFLOGIT,^NSEI,Nifty 50,india,queued,,2026-12-19
-W012,12,WFSEL,^CNXPHARMA,Nifty Pharma,india,queued,,2026-12-19
-W013,13,WFSEL,^CRSLDX,Nifty 500,india,queued,,2026-12-19
-W014,14,WFLOGIT,EWA,Australia (EWA),intl,queued,,2026-12-19
-W015,15,WFSEL,EWA,Australia (EWA),intl,queued,,2026-12-19
-W016,16,WFSEL,EWU,UK (EWU),intl,queued,,2026-12-19
-W017,17,WFLOGIT,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-19
-W018,18,WFSEL,^CNXINFRA,Nifty Infrastructure,india,queued,,2026-12-19
-W019,19,WFLOGIT,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-19
-W020,20,WFSEL,DBA,Agriculture (DBA),commodity,queued,,2026-12-19
-W021,21,WFLOGIT,EWN,Netherlands (EWN),intl,queued,,2026-12-19
-W022,22,WFSEL,^CNXAUTO,Nifty Auto,india,queued,,2026-12-19
-W023,23,WFLOGIT,^CNXFMCG,Nifty FMCG,india,queued,,2026-12-19
-W024,24,WFSEL,EWH,Hong Kong (EWH),intl,queued,,2026-12-19
-W025,25,WFLOGIT,EWK,Belgium (EWK),intl,queued,,2026-12-19
-W026,26,WFSEL,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-19
-W027,27,WFLOGIT,XLI,US Industrials (XLI),us,queued,,2026-12-19
-W028,28,WFLOGIT,HYG,US high yield (HYG),bond,queued,,2026-12-19
-W029,29,WFLOGIT,XLY,US Consumer discretionary (XLY),us,queued,,2026-12-19
-W030,30,WFLOGIT,DIA,Dow 30 (DIA),us,queued,,2026-12-19
-W031,31,WFLOGIT,VNQ,US real estate (VNQ),reit,queued,,2026-12-19
-W032,32,WFLOGIT,EWT,Taiwan (EWT),intl,queued,,2026-12-19
-W033,33,WFLOGIT,EWG,Germany (EWG),intl,queued,,2026-12-19
-W034,34,WFLOGIT,DBA,Agriculture (DBA),commodity,queued,,2026-12-19
-W035,35,WFSEL,XLF,US Financials (XLF),us,queued,,2026-12-19
-W036,36,WFSEL,^NSEI,Nifty 50,india,queued,,2026-12-19
-W037,37,WFSEL,ECH,Chile (ECH),intl,queued,,2026-12-19
-W038,38,WFSEL,XLP,US Consumer staples (XLP),us,queued,,2026-12-19
-W039,39,WFLOGIT,IEF,US 7-10y Treasuries (IEF),bond,queued,,2026-12-19
-W040,40,WFLOGIT,BTC-USD,Bitcoin,crypto,queued,,2026-12-19
+W001,1,WFLOGIT,XLF,US Financials (XLF),us,done,FAIL,2026-12-19
+W002,2,WFLOGIT,TUR,Turkey (TUR),intl,done,FAIL,2026-12-19
+W003,3,WFSEL,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-19
+W004,4,WFLOGIT,XLU,US Utilities (XLU),us,done,FAIL,2026-12-19
+W005,5,WFLOGIT,EWC,Canada (EWC),intl,done,FAIL,2026-12-19
+W006,6,WFSEL,EWP,Spain (EWP),intl,done,FAIL,2026-12-19
+W007,7,WFLOGIT,GLD,Gold (GLD),commodity,done,FAIL,2026-12-19
+W008,8,WFLOGIT,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-19
+W009,9,WFLOGIT,THD,Thailand (THD),intl,done,FAIL,2026-12-19
+W010,10,WFLOGIT,EWD,Sweden (EWD),intl,done,FAIL,2026-12-19
+W011,11,WFLOGIT,^NSEI,Nifty 50,india,done,FAIL,2026-12-19
+W012,12,WFSEL,^CNXPHARMA,Nifty Pharma,india,done,FAIL,2026-12-19
+W013,13,WFSEL,^CRSLDX,Nifty 500,india,done,FAIL,2026-12-19
+W014,14,WFLOGIT,EWA,Australia (EWA),intl,done,FAIL,2026-12-19
+W015,15,WFSEL,EWA,Australia (EWA),intl,done,FAIL,2026-12-19
+W016,16,WFSEL,EWU,UK (EWU),intl,done,FAIL,2026-12-19
+W017,17,WFLOGIT,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-19
+W018,18,WFSEL,^CNXINFRA,Nifty Infrastructure,india,done,FAIL,2026-12-19
+W019,19,WFLOGIT,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-19
+W020,20,WFSEL,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-19
+W021,21,WFLOGIT,EWN,Netherlands (EWN),intl,done,FAIL,2026-12-19
+W022,22,WFSEL,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-19
+W023,23,WFLOGIT,^CNXFMCG,Nifty FMCG,india,done,FAIL,2026-12-19
+W024,24,WFSEL,EWH,Hong Kong (EWH),intl,done,FAIL,2026-12-19
+W025,25,WFLOGIT,EWK,Belgium (EWK),intl,done,FAIL,2026-12-19
+W026,26,WFSEL,IEF,US 7-10y Treasuries (IEF),bond,done,FAIL,2026-12-19
+W027,27,WFLOGIT,XLI,US Industrials (XLI),us,done,FAIL,2026-12-19
+W028,28,WFLOGIT,HYG,US high yield (HYG),bond,done,FAIL,2026-12-19
+W029,29,WFLOGIT,XLY,US Consumer discretionary (XLY),us,done,FAIL,2026-12-19
+W030,30,WFLOGIT,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-19
+W031,31,WFLOGIT,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-19
+W032,32,WFLOGIT,EWT,Taiwan (EWT),intl,done,FAIL,2026-12-19
+W033,33,WFLOGIT,EWG,Germany (EWG),intl,done,FAIL,2026-12-19
+W034,34,WFLOGIT,DBA,Agriculture (DBA),commodity,done,FAIL,2026-12-19
+W035,35,WFSEL,XLF,US Financials (XLF),us,done,FAIL,2026-12-19
+W036,36,WFSEL,^NSEI,Nifty 50,india,done,FAIL,2026-12-19
+W037,37,WFSEL,ECH,Chile (ECH),intl,done,FAIL,2026-12-19
+W038,38,WFSEL,XLP,US Consumer staples (XLP),us,done,FAIL,2026-12-19
+W039,39,WFLOGIT,IEF,US 7-10y Treasuries (IEF),bond,done,FAIL,2026-12-19
+W040,40,WFLOGIT,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-19
 W041,41,WFSEL,EWW,Mexico (EWW),intl,queued,,2026-12-19
 W042,42,WFSEL,FXI,China large caps (FXI),intl,queued,,2026-12-19
 W043,43,WFSEL,EEM,Emerging markets (EEM),intl,queued,,2026-12-19

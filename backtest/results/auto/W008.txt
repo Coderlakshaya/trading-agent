@@ -1,0 +1,13 @@
+W008: WFLOGIT on Nifty Pharma (^CNXPHARMA), 2014-04-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 43%; switches/yr 3.1
+                  CAGR   MaxDD  xSharpe
+strategy          6.9%  -26.5%     0.16
+buy & hold       12.2%  -53.5%     0.41
+strat 2022+      11.0%  -16.7%     0.54
+B&H 2022+        18.0%  -18.1%     0.81
+timing t -0.34 > 3.92 -> FAIL
+excess Sharpe 0.16 > B&H 0.41 -> FAIL
+hold-out excess Sharpe 0.54 > B&H 0.81 -> FAIL
+MaxDD -26.5% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

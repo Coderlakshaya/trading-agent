@@ -1,0 +1,13 @@
+W022: WFSEL on Nifty Auto (^CNXAUTO), 2014-09-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 75%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy          9.7%  -27.2%     0.32
+buy & hold       11.5%  -62.4%     0.36
+strat 2022+      13.2%  -27.2%     0.51
+B&H 2022+        21.8%  -28.2%     0.83
+timing t -0.09 > 3.92 -> FAIL
+excess Sharpe 0.32 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.51 > B&H 0.83 -> FAIL
+MaxDD -27.2% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W028: WFLOGIT on US high yield (HYG) (HYG), 2010-06-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 61%; switches/yr 2.2
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -22.0%     0.34
+buy & hold        5.2%  -22.0%     0.48
+strat 2022+       5.8%   -4.9%     0.43
+B&H 2022+         3.2%  -15.5%    -0.08
+timing t -0.30 > 3.92 -> FAIL
+excess Sharpe 0.34 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.43 > B&H -0.08 -> PASS
+MaxDD -22.0% at least 30% smaller than B&H -22.0% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W001: WFLOGIT on US Financials (XLF) (XLF), 2002-02-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -48.7%     0.25
+buy & hold        6.0%  -82.7%     0.29
+strat 2022+       9.3%  -24.3%     0.41
+B&H 2022+         8.9%  -25.8%     0.34
+timing t 0.06 > 3.92 -> FAIL
+excess Sharpe 0.25 > B&H 0.29 -> FAIL
+hold-out excess Sharpe 0.41 > B&H 0.34 -> PASS
+MaxDD -48.7% at least 30% smaller than B&H -82.7% -> PASS
+VERDICT: FAIL

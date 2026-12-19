@@ -1,0 +1,13 @@
+W012: WFSEL on Nifty Pharma (^CNXPHARMA), 2014-03-03 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 57%; switches/yr 7.0
+                  CAGR   MaxDD  xSharpe
+strategy         10.2%  -30.8%     0.37
+buy & hold       11.3%  -53.5%     0.37
+strat 2022+      15.6%  -21.1%     0.79
+B&H 2022+        18.0%  -18.1%     0.81
+timing t 0.67 > 3.92 -> FAIL
+excess Sharpe 0.37 > B&H 0.37 -> PASS
+hold-out excess Sharpe 0.79 > B&H 0.81 -> FAIL
+MaxDD -30.8% at least 30% smaller than B&H -53.5% -> PASS
+VERDICT: FAIL

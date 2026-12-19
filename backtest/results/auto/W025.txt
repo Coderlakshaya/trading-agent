@@ -1,0 +1,13 @@
+W025: WFLOGIT on Belgium (EWK) (EWK), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 68%; switches/yr 3.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.8%  -46.1%     0.25
+buy & hold        4.9%  -74.1%     0.24
+strat 2022+       6.5%  -23.5%     0.24
+B&H 2022+         6.8%  -32.7%     0.23
+timing t 0.18 > 3.92 -> FAIL
+excess Sharpe 0.25 > B&H 0.24 -> PASS
+hold-out excess Sharpe 0.24 > B&H 0.23 -> PASS
+MaxDD -46.1% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

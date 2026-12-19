@@ -1,0 +1,13 @@
+W020: WFSEL on Agriculture (DBA) (DBA), 2010-02-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 47%; switches/yr 6.9
+                  CAGR   MaxDD  xSharpe
+strategy          2.1%  -29.9%     0.11
+buy & hold        1.1%  -61.9%     0.04
+strat 2022+       5.3%  -15.4%     0.16
+B&H 2022+         8.6%  -15.9%     0.38
+timing t 0.91 > 3.92 -> FAIL
+excess Sharpe 0.11 > B&H 0.04 -> PASS
+hold-out excess Sharpe 0.16 > B&H 0.38 -> FAIL
+MaxDD -29.9% at least 30% smaller than B&H -61.9% -> PASS
+VERDICT: FAIL

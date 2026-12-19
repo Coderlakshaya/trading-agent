@@ -1,0 +1,13 @@
+W003: WFSEL on S&P 500 (SPY) (SPY), 1996-02-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 65%; switches/yr 5.1
+                  CAGR   MaxDD  xSharpe
+strategy         10.0%  -19.5%     0.68
+buy & hold       10.1%  -55.2%     0.48
+strat 2022+       4.4%  -18.8%     0.09
+B&H 2022+        10.5%  -24.5%     0.43
+timing t 1.13 > 3.92 -> FAIL
+excess Sharpe 0.68 > B&H 0.48 -> PASS
+hold-out excess Sharpe 0.09 > B&H 0.43 -> FAIL
+MaxDD -19.5% at least 30% smaller than B&H -55.2% -> PASS
+VERDICT: FAIL

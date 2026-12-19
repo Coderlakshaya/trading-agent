@@ -1,0 +1,13 @@
+W040: WFLOGIT on Bitcoin (BTC-USD), 2016-11-01 -> 2026-12-19
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.15%/switch
+in market 53%; switches/yr 3.8
+                  CAGR   MaxDD  xSharpe
+strategy         35.5%  -81.7%     0.79
+buy & hold       51.5%  -83.4%     0.92
+strat 2022+       9.7%  -49.6%     0.32
+B&H 2022+         0.4%  -66.9%     0.19
+timing t 0.94 > 3.92 -> FAIL
+excess Sharpe 0.79 > B&H 0.92 -> FAIL
+hold-out excess Sharpe 0.32 > B&H 0.19 -> PASS
+MaxDD -81.7% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

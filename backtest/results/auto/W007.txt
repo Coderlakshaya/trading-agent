@@ -1,0 +1,13 @@
+W007: WFLOGIT on Gold (GLD) (GLD), 2008-01-02 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 60%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -41.2%     0.28
+buy & hold        7.7%  -45.6%     0.42
+strat 2022+       8.2%  -34.9%     0.32
+B&H 2022+        14.5%  -34.9%     0.59
+timing t -0.18 > 3.92 -> FAIL
+excess Sharpe 0.28 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.32 > B&H 0.59 -> FAIL
+MaxDD -41.2% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

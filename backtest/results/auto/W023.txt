@@ -1,0 +1,13 @@
+W023: WFLOGIT on Nifty FMCG (^CNXFMCG), 2014-04-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 65%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.2%  -25.2%     0.03
+buy & hold        8.4%  -35.6%     0.24
+strat 2022+       1.6%  -25.2%    -0.27
+B&H 2022+         5.7%  -35.6%     0.07
+timing t -0.79 > 3.92 -> FAIL
+excess Sharpe 0.03 > B&H 0.24 -> FAIL
+hold-out excess Sharpe -0.27 > B&H 0.07 -> FAIL
+MaxDD -25.2% at least 30% smaller than B&H -35.6% -> FAIL
+VERDICT: FAIL

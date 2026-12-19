@@ -1,0 +1,13 @@
+W026: WFSEL on US 7-10y Treasuries (IEF) (IEF), 2005-08-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 76%; switches/yr 4.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -10.4%     0.30
+buy & hold        3.1%  -23.9%     0.22
+strat 2022+       2.3%   -6.8%    -0.47
+B&H 2022+        -1.5%  -18.8%    -0.66
+timing t 0.85 > 3.92 -> FAIL
+excess Sharpe 0.30 > B&H 0.22 -> PASS
+hold-out excess Sharpe -0.47 > B&H -0.66 -> PASS
+MaxDD -10.4% at least 30% smaller than B&H -23.9% -> PASS
+VERDICT: FAIL

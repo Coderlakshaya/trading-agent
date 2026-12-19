@@ -1,0 +1,13 @@
+W027: WFLOGIT on US Industrials (XLI) (XLI), 2002-02-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 52%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -42.3%     0.26
+buy & hold        9.7%  -62.3%     0.47
+strat 2022+      10.4%  -22.2%     0.51
+B&H 2022+        11.1%  -21.6%     0.46
+timing t -0.41 > 3.92 -> FAIL
+excess Sharpe 0.26 > B&H 0.47 -> FAIL
+hold-out excess Sharpe 0.51 > B&H 0.46 -> PASS
+MaxDD -42.3% at least 30% smaller than B&H -62.3% -> PASS
+VERDICT: FAIL

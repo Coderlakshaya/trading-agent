@@ -1,0 +1,13 @@
+W033: WFLOGIT on Germany (EWG) (EWG), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 59%; switches/yr 4.4
+                  CAGR   MaxDD  xSharpe
+strategy          2.3%  -59.4%     0.10
+buy & hold        4.8%  -67.6%     0.23
+strat 2022+       5.2%  -15.5%     0.15
+B&H 2022+         6.3%  -40.0%     0.21
+timing t -0.62 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.23 -> FAIL
+hold-out excess Sharpe 0.15 > B&H 0.21 -> FAIL
+MaxDD -59.4% at least 30% smaller than B&H -67.6% -> FAIL
+VERDICT: FAIL

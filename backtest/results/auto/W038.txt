@@ -1,0 +1,13 @@
+W038: WFSEL on US Consumer staples (XLP) (XLP), 2002-01-02 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 79%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -23.3%     0.26
+buy & hold        7.8%  -32.4%     0.48
+strat 2022+       3.7%  -16.3%     0.04
+B&H 2022+         5.6%  -16.3%     0.18
+timing t -1.48 > 3.92 -> FAIL
+excess Sharpe 0.26 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.04 > B&H 0.18 -> FAIL
+MaxDD -23.3% at least 30% smaller than B&H -32.4% -> FAIL
+VERDICT: FAIL

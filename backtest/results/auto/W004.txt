@@ -1,0 +1,13 @@
+W004: WFLOGIT on US Utilities (XLU) (XLU), 2002-02-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 57%; switches/yr 4.3
+                  CAGR   MaxDD  xSharpe
+strategy          8.1%  -42.9%     0.53
+buy & hold        8.5%  -46.5%     0.43
+strat 2022+      16.0%  -13.1%     0.95
+B&H 2022+         6.8%  -25.3%     0.24
+timing t 1.23 > 3.92 -> FAIL
+excess Sharpe 0.53 > B&H 0.43 -> PASS
+hold-out excess Sharpe 0.95 > B&H 0.24 -> PASS
+MaxDD -42.9% at least 30% smaller than B&H -46.5% -> FAIL
+VERDICT: FAIL

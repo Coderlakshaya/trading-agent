@@ -1,0 +1,13 @@
+W029: WFLOGIT on US Consumer discretionary (XLY) (XLY), 2002-02-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 52%; switches/yr 3.3
+                  CAGR   MaxDD  xSharpe
+strategy          3.2%  -56.5%     0.17
+buy & hold       10.0%  -59.0%     0.46
+strat 2022+       3.5%  -20.3%     0.05
+B&H 2022+         3.7%  -39.4%     0.11
+timing t -1.10 > 3.92 -> FAIL
+excess Sharpe 0.17 > B&H 0.46 -> FAIL
+hold-out excess Sharpe 0.05 > B&H 0.11 -> FAIL
+MaxDD -56.5% at least 30% smaller than B&H -59.0% -> FAIL
+VERDICT: FAIL

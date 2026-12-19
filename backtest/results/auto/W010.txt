@@ -1,0 +1,13 @@
+W010: WFLOGIT on Sweden (EWD) (EWD), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 50%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy         -0.7%  -65.9%    -0.04
+buy & hold        7.3%  -74.3%     0.32
+strat 2022+       5.0%  -15.8%     0.14
+B&H 2022+         4.1%  -41.7%     0.12
+timing t -1.85 > 3.92 -> FAIL
+excess Sharpe -0.04 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.14 > B&H 0.12 -> PASS
+MaxDD -65.9% at least 30% smaller than B&H -74.3% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W009: WFLOGIT on Thailand (THD) (THD), 2011-05-02 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 62%; switches/yr 3.5
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -43.3%     0.19
+buy & hold        2.2%  -49.3%     0.14
+strat 2022+       5.8%  -29.5%     0.18
+B&H 2022+        -0.2%  -40.2%    -0.11
+timing t 0.66 > 3.92 -> FAIL
+excess Sharpe 0.19 > B&H 0.14 -> PASS
+hold-out excess Sharpe 0.18 > B&H -0.11 -> PASS
+MaxDD -43.3% at least 30% smaller than B&H -49.3% -> FAIL
+VERDICT: FAIL

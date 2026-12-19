@@ -1,0 +1,13 @@
+W005: WFLOGIT on Canada (EWC) (EWC), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 52%; switches/yr 5.0
+                  CAGR   MaxDD  xSharpe
+strategy          1.9%  -44.5%     0.06
+buy & hold        8.3%  -60.8%     0.38
+strat 2022+       1.1%  -30.5%    -0.20
+B&H 2022+        10.2%  -24.8%     0.42
+timing t -1.60 > 3.92 -> FAIL
+excess Sharpe 0.06 > B&H 0.38 -> FAIL
+hold-out excess Sharpe -0.20 > B&H 0.42 -> FAIL
+MaxDD -44.5% at least 30% smaller than B&H -60.8% -> FAIL
+VERDICT: FAIL

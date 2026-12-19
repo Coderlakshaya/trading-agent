@@ -1,0 +1,13 @@
+W024: WFSEL on Hong Kong (EWH) (EWH), 1999-04-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 65%; switches/yr 6.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.8%  -48.8%     0.24
+buy & hold        6.0%  -63.6%     0.28
+strat 2022+       5.9%  -24.0%     0.20
+B&H 2022+         2.1%  -36.3%     0.01
+timing t -0.07 > 3.92 -> FAIL
+excess Sharpe 0.24 > B&H 0.28 -> FAIL
+hold-out excess Sharpe 0.20 > B&H 0.01 -> PASS
+MaxDD -48.8% at least 30% smaller than B&H -63.6% -> FAIL
+VERDICT: FAIL

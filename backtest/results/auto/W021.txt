@@ -1,0 +1,13 @@
+W021: WFLOGIT on Netherlands (EWN) (EWN), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          0.4%  -67.7%     0.01
+buy & hold        5.8%  -65.2%     0.27
+strat 2022+      11.9%  -15.8%     0.50
+B&H 2022+         6.6%  -40.2%     0.22
+timing t -1.44 > 3.92 -> FAIL
+excess Sharpe 0.01 > B&H 0.27 -> FAIL
+hold-out excess Sharpe 0.50 > B&H 0.22 -> PASS
+MaxDD -67.7% at least 30% smaller than B&H -65.2% -> FAIL
+VERDICT: FAIL

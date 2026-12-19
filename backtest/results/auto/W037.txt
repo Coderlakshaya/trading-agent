@@ -1,0 +1,13 @@
+W037: WFSEL on Chile (ECH) (ECH), 2010-12-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 56%; switches/yr 6.5
+                  CAGR   MaxDD  xSharpe
+strategy         -0.3%  -55.0%    -0.03
+buy & hold       -2.4%  -74.1%    -0.03
+strat 2022+       1.1%  -34.9%    -0.00
+B&H 2022+        12.7%  -28.6%     0.44
+timing t 0.23 > 3.92 -> FAIL
+excess Sharpe -0.03 > B&H -0.03 -> PASS
+hold-out excess Sharpe -0.00 > B&H 0.44 -> FAIL
+MaxDD -55.0% at least 30% smaller than B&H -74.1% -> FAIL
+VERDICT: FAIL

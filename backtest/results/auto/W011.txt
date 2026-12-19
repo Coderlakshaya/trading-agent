@@ -1,0 +1,13 @@
+W011: WFLOGIT on Nifty 50 (^NSEI), 2010-12-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 55%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy          7.8%  -40.0%     0.22
+buy & hold        9.9%  -38.4%     0.32
+strat 2022+       6.0%  -22.1%     0.08
+B&H 2022+         8.4%  -16.5%     0.26
+timing t 0.21 > 3.92 -> FAIL
+excess Sharpe 0.22 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.08 > B&H 0.26 -> FAIL
+MaxDD -40.0% at least 30% smaller than B&H -38.4% -> FAIL
+VERDICT: FAIL

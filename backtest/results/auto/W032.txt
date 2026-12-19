@@ -1,0 +1,13 @@
+W032: WFLOGIT on Taiwan (EWT) (EWT), 2003-08-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 67%; switches/yr 2.3
+                  CAGR   MaxDD  xSharpe
+strategy          6.3%  -49.3%     0.33
+buy & hold       10.2%  -62.9%     0.43
+strat 2022+       3.1%  -32.9%     0.03
+B&H 2022+        13.4%  -38.9%     0.45
+timing t -0.50 > 3.92 -> FAIL
+excess Sharpe 0.33 > B&H 0.43 -> FAIL
+hold-out excess Sharpe 0.03 > B&H 0.45 -> FAIL
+MaxDD -49.3% at least 30% smaller than B&H -62.9% -> FAIL
+VERDICT: FAIL

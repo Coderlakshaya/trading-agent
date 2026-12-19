@@ -1,0 +1,13 @@
+W014: WFLOGIT on Australia (EWA) (EWA), 1999-05-03 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 60%; switches/yr 3.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.7%  -48.2%     0.18
+buy & hold        7.4%  -67.0%     0.33
+strat 2022+       6.0%  -21.9%     0.20
+B&H 2022+         5.0%  -24.9%     0.15
+timing t -0.74 > 3.92 -> FAIL
+excess Sharpe 0.18 > B&H 0.33 -> FAIL
+hold-out excess Sharpe 0.20 > B&H 0.15 -> PASS
+MaxDD -48.2% at least 30% smaller than B&H -67.0% -> FAIL
+VERDICT: FAIL
