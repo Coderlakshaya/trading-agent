@@ -1,0 +1,21 @@
+A187: TSMOM on Australia (EWA) (EWA), 1997-03-18 -> 2026-12-18
+rule: Hold while the close is above its level 252 trading days ago, else cash; cost 0.05%/side; cash T-bills
+in market 69%; switches/yr 7.5
+                  CAGR   MaxDD  xSharpe
+strategy          2.5%  -48.9%     0.10
+buy & hold        7.3%  -67.0%     0.32
+strat 2022+      -3.5%  -31.2%    -0.42
+B&H 2022+         5.0%  -24.9%     0.15
+regime table (CAGR strategy / buy & hold), reported only:
+  1995-1999: +0.5% / +4.0%
+  2000-2004: +5.5% / +12.3%
+  2005-2009: +15.1% / +11.4%
+  2010-2014: -2.8% / +4.2%
+  2015-2019: +2.2% / +5.3%
+  2020-2024: -5.8% / +5.1%
+  2025-2029: +5.1% / +8.4%
+timing t -1.30 > 3.68 -> FAIL
+excess Sharpe 0.10 > B&H 0.32 -> FAIL
+hold-out excess Sharpe -0.42 > B&H 0.15 -> FAIL
+MaxDD -48.9% at least 30% smaller than B&H -67.0% -> FAIL
+VERDICT: FAIL

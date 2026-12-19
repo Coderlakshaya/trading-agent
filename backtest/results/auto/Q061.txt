@@ -1,0 +1,13 @@
+Q061: TREND100 on Nifty Energy (^CNXENERGY), 2011-06-24 -> 2026-12-18
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 61%; switches/yr 12.9
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -39.3%     0.19
+buy & hold       10.3%  -41.2%     0.31
+strat 2022+      10.8%  -17.5%     0.39
+B&H 2022+        10.4%  -33.3%     0.32
+timing t 0.02 > 3.84 -> FAIL
+excess Sharpe 0.19 > B&H 0.31 -> FAIL
+hold-out excess Sharpe 0.39 > B&H 0.32 -> PASS
+MaxDD -39.3% at least 30% smaller than B&H -41.2% -> FAIL
+VERDICT: FAIL

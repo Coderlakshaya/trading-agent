@@ -1,0 +1,13 @@
+Q065: TREND50 on Netherlands (EWN) (EWN), 1996-05-29 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 61%; switches/yr 17.8
+                  CAGR   MaxDD  xSharpe
+strategy          3.4%  -66.4%     0.14
+buy & hold        7.1%  -65.2%     0.31
+strat 2022+       8.8%  -16.0%     0.37
+B&H 2022+         6.6%  -40.2%     0.22
+timing t -0.64 > 3.84 -> FAIL
+excess Sharpe 0.14 > B&H 0.31 -> FAIL
+hold-out excess Sharpe 0.37 > B&H 0.22 -> PASS
+MaxDD -66.4% at least 30% smaller than B&H -65.2% -> FAIL
+VERDICT: FAIL

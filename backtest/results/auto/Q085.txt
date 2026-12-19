@@ -1,0 +1,13 @@
+Q085: TREND50 on Indonesia (EIDO) (EIDO), 2010-07-20 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 53%; switches/yr 19.0
+                  CAGR   MaxDD  xSharpe
+strategy         -1.9%  -57.5%    -0.14
+buy & hold       -3.3%  -64.3%    -0.05
+strat 2022+      -2.1%  -20.7%    -0.44
+B&H 2022+       -12.2%  -56.3%    -0.64
+timing t -0.22 > 3.84 -> FAIL
+excess Sharpe -0.14 > B&H -0.05 -> FAIL
+hold-out excess Sharpe -0.44 > B&H -0.64 -> PASS
+MaxDD -57.5% at least 30% smaller than B&H -64.3% -> FAIL
+VERDICT: FAIL

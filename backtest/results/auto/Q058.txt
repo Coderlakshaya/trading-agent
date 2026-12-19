@@ -1,0 +1,13 @@
+Q058: TREND50 on US Tech (XLK) (XLK), 1999-03-08 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 65%; switches/yr 17.3
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -33.5%     0.41
+buy & hold        9.7%  -82.0%     0.41
+strat 2022+      14.2%  -19.7%     0.64
+B&H 2022+        15.1%  -33.1%     0.51
+timing t 0.10 > 3.84 -> FAIL
+excess Sharpe 0.41 > B&H 0.41 -> PASS
+hold-out excess Sharpe 0.64 > B&H 0.51 -> PASS
+MaxDD -33.5% at least 30% smaller than B&H -82.0% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q081: RSI2 on Italy (EWI) (EWI), 1996-12-31 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 13.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -12.0%     0.32
+buy & hold        6.2%  -70.4%     0.28
+strat 2022+       5.7%   -5.7%     0.24
+B&H 2022+        14.6%  -35.0%     0.56
+timing t 1.86 > 3.84 -> FAIL
+excess Sharpe 0.32 > B&H 0.28 -> PASS
+hold-out excess Sharpe 0.24 > B&H 0.56 -> FAIL
+MaxDD -12.0% at least 30% smaller than B&H -70.4% -> PASS
+VERDICT: FAIL

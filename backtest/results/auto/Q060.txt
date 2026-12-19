@@ -1,0 +1,13 @@
+Q060: RSI2 on US Utilities (XLU) (XLU), 1999-10-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 13.1
+                  CAGR   MaxDD  xSharpe
+strategy          2.2%  -15.2%     0.07
+buy & hold        7.7%  -52.3%     0.38
+strat 2022+       2.7%  -13.1%    -0.15
+B&H 2022+         6.8%  -25.3%     0.24
+timing t 0.28 > 3.84 -> FAIL
+excess Sharpe 0.07 > B&H 0.38 -> FAIL
+hold-out excess Sharpe -0.15 > B&H 0.24 -> FAIL
+MaxDD -15.2% at least 30% smaller than B&H -52.3% -> PASS
+VERDICT: FAIL

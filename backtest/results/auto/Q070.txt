@@ -1,0 +1,13 @@
+Q070: TREND100 on Nifty MNC (^CNXMNC), 2011-06-24 -> 2026-12-18
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 67%; switches/yr 8.8
+                  CAGR   MaxDD  xSharpe
+strategy         12.0%  -18.4%     0.59
+buy & hold       13.1%  -36.0%     0.52
+strat 2022+      11.3%   -9.6%     0.58
+B&H 2022+        10.3%  -23.9%     0.38
+timing t 0.91 > 3.84 -> FAIL
+excess Sharpe 0.59 > B&H 0.52 -> PASS
+hold-out excess Sharpe 0.58 > B&H 0.38 -> PASS
+MaxDD -18.4% at least 30% smaller than B&H -36.0% -> PASS
+VERDICT: FAIL

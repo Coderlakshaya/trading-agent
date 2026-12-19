@@ -1,0 +1,13 @@
+Q074: TREND100 on Nifty 50 (^NSEI), 2008-02-08 -> 2026-12-18
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 64%; switches/yr 10.0
+                  CAGR   MaxDD  xSharpe
+strategy         10.5%  -16.2%     0.42
+buy & hold        9.2%  -52.4%     0.26
+strat 2022+       6.5%   -9.5%     0.13
+B&H 2022+         8.4%  -16.5%     0.26
+timing t 1.10 > 3.84 -> FAIL
+excess Sharpe 0.42 > B&H 0.26 -> PASS
+hold-out excess Sharpe 0.13 > B&H 0.26 -> FAIL
+MaxDD -16.2% at least 30% smaller than B&H -52.4% -> PASS
+VERDICT: FAIL

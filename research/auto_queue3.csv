@@ -55,35 +55,35 @@ Q053,53,TREND50,EPOL,Poland (EPOL),intl,done,FAIL,2026-12-16
 Q054,54,RSI2,XLI,US Industrials (XLI),us,done,FAIL,2026-12-16
 Q055,55,RSI2,EWD,Sweden (EWD),intl,done,FAIL,2026-12-16
 Q056,56,TREND50,XLI,US Industrials (XLI),us,done,FAIL,2026-12-16
-Q057,57,TREND100,^CNXPSE,Nifty PSE,india,queued,,2026-12-16
-Q058,58,TREND50,XLK,US Tech (XLK),us,queued,,2026-12-16
-Q059,59,TREND50,EZA,South Africa (EZA),intl,queued,,2026-12-16
-Q060,60,RSI2,XLU,US Utilities (XLU),us,queued,,2026-12-16
-Q061,61,TREND100,^CNXENERGY,Nifty Energy,india,queued,,2026-12-16
-Q062,62,RSI2,XLE,US Energy (XLE),us,queued,,2026-12-16
-Q063,63,TREND50,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
-Q064,64,RSI2,XLP,US Consumer staples (XLP),us,queued,,2026-12-16
-Q065,65,TREND50,EWN,Netherlands (EWN),intl,queued,,2026-12-16
-Q066,66,RSI2,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-16
-Q067,67,TREND50,XLV,US Health care (XLV),us,queued,,2026-12-16
-Q068,68,TREND50,EWD,Sweden (EWD),intl,queued,,2026-12-16
-Q069,69,TREND100,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-16
-Q070,70,TREND100,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
-Q071,71,RSI2,XLF,US Financials (XLF),us,queued,,2026-12-16
-Q072,72,RSI2,VGK,Europe (VGK),intl,queued,,2026-12-16
-Q073,73,TREND100,^CNXAUTO,Nifty Auto,india,queued,,2026-12-16
-Q074,74,TREND100,^NSEI,Nifty 50,india,queued,,2026-12-16
-Q075,75,TREND100,^CNXMETAL,Nifty Metal,india,queued,,2026-12-16
-Q076,76,RSI2,EWQ,France (EWQ),intl,queued,,2026-12-16
-Q077,77,TREND100,^NSEBANK,Nifty Bank,india,queued,,2026-12-16
-Q078,78,LOWVOL_US_SECTOR,-,3 lowest-volatility of 9 US sector ETFs,us,queued,,2026-12-16
-Q079,79,TREND50,EWK,Belgium (EWK),intl,queued,,2026-12-16
-Q080,80,RSI2,XLK,US Tech (XLK),us,queued,,2026-12-16
-Q081,81,RSI2,EWI,Italy (EWI),intl,queued,,2026-12-16
-Q082,82,RSI2,^CNXMNC,Nifty MNC,india,queued,,2026-12-16
-Q083,83,TREND50,EWQ,France (EWQ),intl,queued,,2026-12-16
-Q084,84,TREND50,TUR,Turkey (TUR),intl,queued,,2026-12-16
-Q085,85,TREND50,EIDO,Indonesia (EIDO),intl,queued,,2026-12-16
-Q086,86,RSI2,EWL,Switzerland (EWL),intl,queued,,2026-12-16
-Q087,87,RSI2,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-16
-Q088,88,TREND50,ECH,Chile (ECH),intl,queued,,2026-12-16
+Q057,57,TREND100,^CNXPSE,Nifty PSE,india,done,FAIL,2026-12-16
+Q058,58,TREND50,XLK,US Tech (XLK),us,done,FAIL,2026-12-16
+Q059,59,TREND50,EZA,South Africa (EZA),intl,done,FAIL,2026-12-16
+Q060,60,RSI2,XLU,US Utilities (XLU),us,done,FAIL,2026-12-16
+Q061,61,TREND100,^CNXENERGY,Nifty Energy,india,done,FAIL,2026-12-16
+Q062,62,RSI2,XLE,US Energy (XLE),us,done,FAIL,2026-12-16
+Q063,63,TREND50,^NSMIDCP,Nifty Next 50,india,done,FAIL,2026-12-16
+Q064,64,RSI2,XLP,US Consumer staples (XLP),us,done,FAIL,2026-12-16
+Q065,65,TREND50,EWN,Netherlands (EWN),intl,done,FAIL,2026-12-16
+Q066,66,RSI2,^CNXPSUBANK,Nifty PSU Bank,india,done,FAIL,2026-12-16
+Q067,67,TREND50,XLV,US Health care (XLV),us,done,FAIL,2026-12-16
+Q068,68,TREND50,EWD,Sweden (EWD),intl,done,FAIL,2026-12-16
+Q069,69,TREND100,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-16
+Q070,70,TREND100,^CNXMNC,Nifty MNC,india,done,FAIL,2026-12-16
+Q071,71,RSI2,XLF,US Financials (XLF),us,done,FAIL,2026-12-16
+Q072,72,RSI2,VGK,Europe (VGK),intl,done,FAIL,2026-12-16
+Q073,73,TREND100,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-16
+Q074,74,TREND100,^NSEI,Nifty 50,india,done,FAIL,2026-12-16
+Q075,75,TREND100,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-16
+Q076,76,RSI2,EWQ,France (EWQ),intl,done,FAIL,2026-12-16
+Q077,77,TREND100,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-16
+Q078,78,LOWVOL_US_SECTOR,-,3 lowest-volatility of 9 US sector ETFs,us,done,FAIL,2026-12-16
+Q079,79,TREND50,EWK,Belgium (EWK),intl,done,FAIL,2026-12-16
+Q080,80,RSI2,XLK,US Tech (XLK),us,done,FAIL,2026-12-16
+Q081,81,RSI2,EWI,Italy (EWI),intl,done,FAIL,2026-12-16
+Q082,82,RSI2,^CNXMNC,Nifty MNC,india,done,FAIL,2026-12-16
+Q083,83,TREND50,EWQ,France (EWQ),intl,done,FAIL,2026-12-16
+Q084,84,TREND50,TUR,Turkey (TUR),intl,done,FAIL,2026-12-16
+Q085,85,TREND50,EIDO,Indonesia (EIDO),intl,done,FAIL,2026-12-16
+Q086,86,RSI2,EWL,Switzerland (EWL),intl,done,FAIL,2026-12-16
+Q087,87,RSI2,^NSMIDCP,Nifty Next 50,india,done,FAIL,2026-12-16
+Q088,88,TREND50,ECH,Chile (ECH),intl,done,FAIL,2026-12-16

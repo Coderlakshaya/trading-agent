@@ -1,0 +1,13 @@
+Q062: RSI2 on US Energy (XLE) (XLE), 1999-10-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 11%; switches/yr 14.2
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -24.5%     0.28
+buy & hold        8.5%  -71.3%     0.36
+strat 2022+       7.3%  -15.2%     0.33
+B&H 2022+        20.8%  -26.0%     0.71
+timing t 1.30 > 3.84 -> FAIL
+excess Sharpe 0.28 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.33 > B&H 0.71 -> FAIL
+MaxDD -24.5% at least 30% smaller than B&H -71.3% -> PASS
+VERDICT: FAIL

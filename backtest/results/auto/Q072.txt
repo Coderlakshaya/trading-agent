@@ -1,0 +1,13 @@
+Q072: RSI2 on Europe (VGK) (VGK), 2005-12-22 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 9%; switches/yr 12.9
+                  CAGR   MaxDD  xSharpe
+strategy          2.8%  -13.4%     0.19
+buy & hold        5.9%  -63.6%     0.29
+strat 2022+       6.1%  -11.2%     0.34
+B&H 2022+         7.2%  -32.3%     0.25
+timing t 0.96 > 3.84 -> FAIL
+excess Sharpe 0.19 > B&H 0.29 -> FAIL
+hold-out excess Sharpe 0.34 > B&H 0.25 -> PASS
+MaxDD -13.4% at least 30% smaller than B&H -63.6% -> PASS
+VERDICT: FAIL

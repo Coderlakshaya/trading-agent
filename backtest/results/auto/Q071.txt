@@ -1,0 +1,13 @@
+Q071: RSI2 on US Financials (XLF) (XLF), 1999-10-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 11%; switches/yr 14.4
+                  CAGR   MaxDD  xSharpe
+strategy          4.4%  -11.8%     0.38
+buy & hold        6.1%  -82.7%     0.28
+strat 2022+       5.2%   -6.9%     0.22
+B&H 2022+         8.9%  -25.8%     0.34
+timing t 1.89 > 3.84 -> FAIL
+excess Sharpe 0.38 > B&H 0.28 -> PASS
+hold-out excess Sharpe 0.22 > B&H 0.34 -> FAIL
+MaxDD -11.8% at least 30% smaller than B&H -82.7% -> PASS
+VERDICT: FAIL

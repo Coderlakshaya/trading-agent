@@ -1,0 +1,13 @@
+Q078: 3 lowest-volatility of 9 US sector ETFs, 2000-01-03 -> 2026-12-18
+rule: Each month hold the 3 US sector ETFs with the lowest 1-year daily volatility, equal weight; benchmark: equal weight of all eligible members; cost 0.05%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-18): XLF, XLP, XLU
+                  CAGR   MaxDD  xSharpe
+strategy          8.6%  -37.8%     0.50
+benchmark         8.8%  -53.5%     0.45
+strat 2022+       6.3%  -15.1%     0.23
+bench 2022+      10.0%  -17.0%     0.45
+Sharpe-difference z 0.59 > 3.84 -> FAIL
+hold-out excess Sharpe 0.23 > benchmark 0.45 -> FAIL
+MaxDD -37.8% at least 20% smaller than benchmark -53.5% -> PASS
+CAGR 8.6% no more than 2 points below benchmark 8.8% -> PASS
+VERDICT: FAIL

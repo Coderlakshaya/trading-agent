@@ -1,0 +1,13 @@
+Q086: RSI2 on Switzerland (EWL) (EWL), 1996-12-31 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 12.7
+                  CAGR   MaxDD  xSharpe
+strategy          3.2%  -13.7%     0.18
+buy & hold        7.9%  -51.6%     0.36
+strat 2022+       1.7%  -13.1%    -0.31
+B&H 2022+         5.1%  -28.8%     0.14
+timing t 0.98 > 3.84 -> FAIL
+excess Sharpe 0.18 > B&H 0.36 -> FAIL
+hold-out excess Sharpe -0.31 > B&H 0.14 -> FAIL
+MaxDD -13.7% at least 30% smaller than B&H -51.6% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,19 @@
+A190: TREND200 on Oil (USO) (USO), 2007-01-26 -> 2026-12-18
+rule: Hold while the close is above its 200-day SMA, else cash; cost 0.05%/side; cash T-bills
+in market 51%; switches/yr 10.1
+                  CAGR   MaxDD  xSharpe
+strategy          0.6%  -76.1%     0.07
+buy & hold       -4.8%  -98.2%     0.02
+strat 2022+       5.6%  -57.1%     0.21
+B&H 2022+        20.5%  -36.2%     0.58
+regime table (CAGR strategy / buy & hold), reported only:
+  2005-2009: +20.8% / -4.7%
+  2010-2014: -9.1% / -12.3%
+  2015-2019: -11.6% / -8.9%
+  2020-2024: +6.9% / -5.9%
+  2025-2029: +18.3% / +35.4%
+timing t 0.46 > 3.68 -> FAIL
+excess Sharpe 0.07 > B&H 0.02 -> PASS
+hold-out excess Sharpe 0.21 > B&H 0.58 -> FAIL
+MaxDD -76.1% at least 30% smaller than B&H -98.2% -> FAIL
+VERDICT: FAIL

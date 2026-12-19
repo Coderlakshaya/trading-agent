@@ -1,0 +1,20 @@
+A186: RSI2 on Brazil (EWZ) (EWZ), 2001-05-01 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/side; cash T-bills
+in market 10%; switches/yr 12.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.1%  -30.4%     0.35
+buy & hold        6.7%  -77.2%     0.31
+strat 2022+       0.7%  -26.9%    -0.30
+B&H 2022+         8.6%  -34.5%     0.29
+regime table (CAGR strategy / buy & hold), reported only:
+  2000-2004: -1.8% / +14.1%
+  2005-2009: +21.1% / +31.2%
+  2010-2014: +0.8% / -10.6%
+  2015-2019: +5.6% / +8.1%
+  2020-2024: -1.9% / -7.4%
+  2025-2029: +8.2% / +20.9%
+timing t 1.59 > 3.68 -> FAIL
+excess Sharpe 0.35 > B&H 0.31 -> PASS
+hold-out excess Sharpe -0.30 > B&H 0.29 -> FAIL
+MaxDD -30.4% at least 30% smaller than B&H -77.2% -> PASS
+VERDICT: FAIL

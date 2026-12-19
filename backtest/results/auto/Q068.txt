@@ -1,0 +1,13 @@
+Q068: TREND50 on Sweden (EWD) (EWD), 1996-05-29 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 61%; switches/yr 18.7
+                  CAGR   MaxDD  xSharpe
+strategy          3.8%  -57.5%     0.17
+buy & hold        8.3%  -74.3%     0.34
+strat 2022+      -2.6%  -27.4%    -0.34
+B&H 2022+         4.1%  -41.7%     0.12
+timing t -0.70 > 3.84 -> FAIL
+excess Sharpe 0.17 > B&H 0.34 -> FAIL
+hold-out excess Sharpe -0.34 > B&H 0.12 -> FAIL
+MaxDD -57.5% at least 30% smaller than B&H -74.3% -> FAIL
+VERDICT: FAIL

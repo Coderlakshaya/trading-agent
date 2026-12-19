@@ -1,0 +1,13 @@
+Q087: RSI2 on Nifty Next 50 (^NSMIDCP), 2008-07-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/switch
+in market 12%; switches/yr 16.5
+                  CAGR   MaxDD  xSharpe
+strategy          6.6%  -10.6%     0.16
+buy & hold       14.5%  -53.0%     0.49
+strat 2022+       4.2%  -10.6%    -0.17
+B&H 2022+        11.9%  -26.7%     0.41
+timing t 0.99 > 3.84 -> FAIL
+excess Sharpe 0.16 > B&H 0.49 -> FAIL
+hold-out excess Sharpe -0.17 > B&H 0.41 -> FAIL
+MaxDD -10.6% at least 30% smaller than B&H -53.0% -> PASS
+VERDICT: FAIL

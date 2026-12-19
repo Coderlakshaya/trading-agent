@@ -1,0 +1,13 @@
+Q064: RSI2 on US Consumer staples (XLP) (XLP), 1999-10-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 12%; switches/yr 15.8
+                  CAGR   MaxDD  xSharpe
+strategy          3.5%  -11.2%     0.32
+buy & hold        7.5%  -35.9%     0.42
+strat 2022+       5.3%   -4.5%     0.27
+B&H 2022+         5.6%  -16.3%     0.18
+timing t 1.81 > 3.84 -> FAIL
+excess Sharpe 0.32 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.27 > B&H 0.18 -> PASS
+MaxDD -11.2% at least 30% smaller than B&H -35.9% -> PASS
+VERDICT: FAIL

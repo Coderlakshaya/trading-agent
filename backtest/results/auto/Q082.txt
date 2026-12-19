@@ -1,0 +1,13 @@
+Q082: RSI2 on Nifty MNC (^CNXMNC), 2011-11-23 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/switch
+in market 13%; switches/yr 16.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -11.6%    -0.21
+buy & hold       13.9%  -36.0%     0.56
+strat 2022+       4.6%   -6.5%    -0.19
+B&H 2022+        10.3%  -23.9%     0.38
+timing t -0.51 > 3.84 -> FAIL
+excess Sharpe -0.21 > B&H 0.56 -> FAIL
+hold-out excess Sharpe -0.19 > B&H 0.38 -> FAIL
+MaxDD -11.6% at least 30% smaller than B&H -36.0% -> PASS
+VERDICT: FAIL

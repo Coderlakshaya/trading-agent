@@ -1,0 +1,13 @@
+Q079: TREND50 on Belgium (EWK) (EWK), 1996-05-29 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 61%; switches/yr 17.1
+                  CAGR   MaxDD  xSharpe
+strategy          5.3%  -42.0%     0.27
+buy & hold        6.1%  -74.1%     0.27
+strat 2022+       4.1%  -13.7%     0.06
+B&H 2022+         6.8%  -32.7%     0.23
+timing t 0.41 > 3.84 -> FAIL
+excess Sharpe 0.27 > B&H 0.27 -> PASS
+hold-out excess Sharpe 0.06 > B&H 0.23 -> FAIL
+MaxDD -42.0% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

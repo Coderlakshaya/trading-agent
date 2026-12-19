@@ -1,0 +1,13 @@
+Q066: RSI2 on Nifty PSU Bank (^CNXPSUBANK), 2011-11-23 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.10%/switch
+in market 11%; switches/yr 13.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -27.0%    -0.15
+buy & hold        8.5%  -75.4%     0.24
+strat 2022+       0.5%  -21.2%    -0.33
+B&H 2022+        31.7%  -29.7%     0.95
+timing t -0.45 > 3.84 -> FAIL
+excess Sharpe -0.15 > B&H 0.24 -> FAIL
+hold-out excess Sharpe -0.33 > B&H 0.95 -> FAIL
+MaxDD -27.0% at least 30% smaller than B&H -75.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+Q080: RSI2 on US Tech (XLK) (XLK), 1999-10-08 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 14.2
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -14.1%     0.34
+buy & hold        9.1%  -82.0%     0.39
+strat 2022+       8.7%  -10.5%     0.50
+B&H 2022+        15.1%  -33.1%     0.51
+timing t 1.64 > 3.84 -> FAIL
+excess Sharpe 0.34 > B&H 0.39 -> FAIL
+hold-out excess Sharpe 0.50 > B&H 0.51 -> FAIL
+MaxDD -14.1% at least 30% smaller than B&H -82.0% -> PASS
+VERDICT: FAIL

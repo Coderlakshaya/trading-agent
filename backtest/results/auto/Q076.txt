@@ -1,0 +1,13 @@
+Q076: RSI2 on France (EWQ) (EWQ), 1996-12-31 -> 2026-12-18
+rule: Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5; cost 0.05%/switch
+in market 10%; switches/yr 13.8
+                  CAGR   MaxDD  xSharpe
+strategy          4.9%  -12.6%     0.39
+buy & hold        6.6%  -61.4%     0.29
+strat 2022+       4.1%  -11.3%     0.04
+B&H 2022+         4.2%  -31.5%     0.11
+timing t 2.26 > 3.84 -> FAIL
+excess Sharpe 0.39 > B&H 0.29 -> PASS
+hold-out excess Sharpe 0.04 > B&H 0.11 -> FAIL
+MaxDD -12.6% at least 30% smaller than B&H -61.4% -> PASS
+VERDICT: FAIL

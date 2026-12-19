@@ -1,0 +1,13 @@
+Q073: TREND100 on Nifty Auto (^CNXAUTO), 2011-12-12 -> 2026-12-18
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 65%; switches/yr 10.6
+                  CAGR   MaxDD  xSharpe
+strategy         12.5%  -28.7%     0.51
+buy & hold       15.3%  -62.4%     0.52
+strat 2022+      16.2%  -20.3%     0.74
+B&H 2022+        21.8%  -28.2%     0.83
+timing t 0.42 > 3.84 -> FAIL
+excess Sharpe 0.51 > B&H 0.52 -> FAIL
+hold-out excess Sharpe 0.74 > B&H 0.83 -> FAIL
+MaxDD -28.7% at least 30% smaller than B&H -62.4% -> PASS
+VERDICT: FAIL

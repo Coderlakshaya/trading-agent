@@ -1,0 +1,13 @@
+Q075: TREND100 on Nifty Metal (^CNXMETAL), 2011-12-12 -> 2026-12-18
+rule: Hold while the close is above its 100-day SMA, else cash; cost 0.10%/switch
+in market 57%; switches/yr 10.5
+                  CAGR   MaxDD  xSharpe
+strategy         14.1%  -33.1%     0.50
+buy & hold       10.3%  -64.3%     0.30
+strat 2022+       9.4%  -26.2%     0.27
+B&H 2022+        16.7%  -33.7%     0.52
+timing t 1.65 > 3.84 -> FAIL
+excess Sharpe 0.50 > B&H 0.30 -> PASS
+hold-out excess Sharpe 0.27 > B&H 0.52 -> FAIL
+MaxDD -33.1% at least 30% smaller than B&H -64.3% -> PASS
+VERDICT: FAIL

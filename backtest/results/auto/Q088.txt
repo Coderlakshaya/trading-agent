@@ -1,0 +1,13 @@
+Q088: TREND50 on Chile (ECH) (ECH), 2008-02-04 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 51%; switches/yr 15.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -37.0%     0.27
+buy & hold        0.7%  -74.1%     0.11
+strat 2022+       2.6%  -27.6%     0.03
+B&H 2022+        12.7%  -28.6%     0.44
+timing t 1.20 > 3.84 -> FAIL
+excess Sharpe 0.27 > B&H 0.11 -> PASS
+hold-out excess Sharpe 0.03 > B&H 0.44 -> FAIL
+MaxDD -37.0% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

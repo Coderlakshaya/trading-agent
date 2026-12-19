@@ -1,0 +1,13 @@
+Q083: TREND50 on France (EWQ) (EWQ), 1996-05-29 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 62%; switches/yr 19.0
+                  CAGR   MaxDD  xSharpe
+strategy          1.3%  -49.6%     0.02
+buy & hold        6.8%  -61.4%     0.30
+strat 2022+      -1.5%  -24.4%    -0.36
+B&H 2022+         4.2%  -31.5%     0.11
+timing t -1.40 > 3.84 -> FAIL
+excess Sharpe 0.02 > B&H 0.30 -> FAIL
+hold-out excess Sharpe -0.36 > B&H 0.11 -> FAIL
+MaxDD -49.6% at least 30% smaller than B&H -61.4% -> FAIL
+VERDICT: FAIL

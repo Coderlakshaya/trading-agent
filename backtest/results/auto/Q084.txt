@@ -1,0 +1,13 @@
+Q084: TREND50 on Turkey (TUR) (TUR), 2008-06-09 -> 2026-12-18
+rule: Hold while the close is above its 50-day SMA, else cash; cost 0.05%/switch
+in market 50%; switches/yr 15.2
+                  CAGR   MaxDD  xSharpe
+strategy          5.9%  -47.2%     0.31
+buy & hold       -0.3%  -72.3%     0.14
+strat 2022+      11.2%  -25.2%     0.42
+B&H 2022+        12.8%  -33.8%     0.41
+timing t 1.13 > 3.84 -> FAIL
+excess Sharpe 0.31 > B&H 0.14 -> PASS
+hold-out excess Sharpe 0.42 > B&H 0.41 -> PASS
+MaxDD -47.2% at least 30% smaller than B&H -72.3% -> PASS
+VERDICT: FAIL
