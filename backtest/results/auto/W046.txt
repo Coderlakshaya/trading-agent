@@ -1,0 +1,13 @@
+W046: WFSEL on US Consumer discretionary (XLY) (XLY), 2002-01-02 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 63%; switches/yr 8.8
+                  CAGR   MaxDD  xSharpe
+strategy          5.2%  -38.1%     0.32
+buy & hold       10.1%  -59.0%     0.47
+strat 2022+      -4.8%  -32.5%    -0.55
+B&H 2022+         3.7%  -39.4%     0.11
+timing t -0.82 > 3.92 -> FAIL
+excess Sharpe 0.32 > B&H 0.47 -> FAIL
+hold-out excess Sharpe -0.55 > B&H 0.11 -> FAIL
+MaxDD -38.1% at least 30% smaller than B&H -59.0% -> PASS
+VERDICT: FAIL

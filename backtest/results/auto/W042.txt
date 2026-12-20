@@ -1,0 +1,13 @@
+W042: WFSEL on China large caps (FXI) (FXI), 2007-11-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 55%; switches/yr 8.4
+                  CAGR   MaxDD  xSharpe
+strategy         -2.3%  -50.6%    -0.10
+buy & hold       -2.1%  -71.3%     0.06
+strat 2022+      -3.2%  -26.3%    -0.46
+B&H 2022+        -1.1%  -46.1%    -0.01
+timing t -0.72 > 3.92 -> FAIL
+excess Sharpe -0.10 > B&H 0.06 -> FAIL
+hold-out excess Sharpe -0.46 > B&H -0.01 -> FAIL
+MaxDD -50.6% at least 30% smaller than B&H -71.3% -> FAIL
+VERDICT: FAIL

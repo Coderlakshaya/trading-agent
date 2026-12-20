@@ -1,0 +1,13 @@
+W048: WFSEL on Europe (VGK) (VGK), 2008-04-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 62%; switches/yr 6.2
+                  CAGR   MaxDD  xSharpe
+strategy          2.3%  -49.0%     0.14
+buy & hold        4.8%  -61.0%     0.26
+strat 2022+       7.3%  -13.7%     0.30
+B&H 2022+         7.2%  -32.3%     0.25
+timing t -0.45 > 3.92 -> FAIL
+excess Sharpe 0.14 > B&H 0.26 -> FAIL
+hold-out excess Sharpe 0.30 > B&H 0.25 -> PASS
+MaxDD -49.0% at least 30% smaller than B&H -61.0% -> FAIL
+VERDICT: FAIL

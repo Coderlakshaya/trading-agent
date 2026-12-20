@@ -1,0 +1,13 @@
+W049: WFSEL on Turkey (TUR) (TUR), 2011-04-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 53%; switches/yr 9.4
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -52.6%     0.10
+buy & hold       -2.3%  -72.3%     0.05
+strat 2022+       0.8%  -43.6%     0.02
+B&H 2022+        12.8%  -33.8%     0.41
+timing t 0.46 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.05 -> PASS
+hold-out excess Sharpe 0.02 > B&H 0.41 -> FAIL
+MaxDD -52.6% at least 30% smaller than B&H -72.3% -> FAIL
+VERDICT: FAIL
