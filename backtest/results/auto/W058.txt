@@ -1,0 +1,13 @@
+W058: WFSEL on US Utilities (XLU) (XLU), 2002-01-02 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 83%; switches/yr 3.7
+                  CAGR   MaxDD  xSharpe
+strategy          6.1%  -26.8%     0.37
+buy & hold        8.3%  -46.5%     0.42
+strat 2022+       2.4%  -23.2%    -0.02
+B&H 2022+         6.8%  -25.3%     0.24
+timing t -0.58 > 3.92 -> FAIL
+excess Sharpe 0.37 > B&H 0.42 -> FAIL
+hold-out excess Sharpe -0.02 > B&H 0.24 -> FAIL
+MaxDD -26.8% at least 30% smaller than B&H -46.5% -> PASS
+VERDICT: FAIL

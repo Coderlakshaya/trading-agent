@@ -48,15 +48,15 @@ W046,46,WFSEL,XLY,US Consumer discretionary (XLY),us,done,FAIL,2026-12-19
 W047,47,WFSEL,EIDO,Indonesia (EIDO),intl,done,FAIL,2026-12-19
 W048,48,WFSEL,VGK,Europe (VGK),intl,done,FAIL,2026-12-19
 W049,49,WFSEL,TUR,Turkey (TUR),intl,done,FAIL,2026-12-19
-W050,50,WFLOGIT,^CRSLDX,Nifty 500,india,queued,,2026-12-19
-W051,51,WFLOGIT,EWP,Spain (EWP),intl,queued,,2026-12-19
-W052,52,WFSEL,EWN,Netherlands (EWN),intl,queued,,2026-12-19
-W053,53,WFSEL,XLV,US Health care (XLV),us,queued,,2026-12-19
-W054,54,WFSEL,TLT,US 20y+ Treasuries (TLT),bond,queued,,2026-12-19
-W055,55,WFLOGIT,^CNXIT,Nifty IT,india,queued,,2026-12-19
-W056,56,WFSEL,EWC,Canada (EWC),intl,queued,,2026-12-19
-W057,57,WFLOGIT,EFA,Developed ex-US (EFA),intl,queued,,2026-12-19
-W058,58,WFSEL,XLU,US Utilities (XLU),us,queued,,2026-12-19
+W050,50,WFLOGIT,^CRSLDX,Nifty 500,india,done,FAIL,2026-12-19
+W051,51,WFLOGIT,EWP,Spain (EWP),intl,done,FAIL,2026-12-19
+W052,52,WFSEL,EWN,Netherlands (EWN),intl,done,FAIL,2026-12-19
+W053,53,WFSEL,XLV,US Health care (XLV),us,done,FAIL,2026-12-19
+W054,54,WFSEL,TLT,US 20y+ Treasuries (TLT),bond,done,FAIL,2026-12-19
+W055,55,WFLOGIT,^CNXIT,Nifty IT,india,done,FAIL,2026-12-19
+W056,56,WFSEL,EWC,Canada (EWC),intl,done,FAIL,2026-12-19
+W057,57,WFLOGIT,EFA,Developed ex-US (EFA),intl,done,FAIL,2026-12-19
+W058,58,WFSEL,XLU,US Utilities (XLU),us,done,FAIL,2026-12-19
 W059,59,WFLOGIT,EWI,Italy (EWI),intl,queued,,2026-12-19
 W060,60,WFSEL,EWJ,Japan (EWJ),intl,queued,,2026-12-19
 W061,61,WFSEL,^CNXPSUBANK,Nifty PSU Bank,india,queued,,2026-12-19

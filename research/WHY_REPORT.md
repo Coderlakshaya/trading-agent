@@ -1,4 +1,4 @@
-# Why report (auto-generated 2026-12-20; 417 automated tests, 1 passed)
+# Why report (auto-generated 2026-12-21; 426 automated tests, 1 passed)
 
 Descriptive only: this never changes a verdict or a rule. An event listed next to a drawdown was *happening at the time*; that is a hypothesis about the cause, not proof. Any idea from here must be tested as a new, pre-registered queue (`docs/rounds/auto-research.md`). Events come from the fixed list in `research/events.csv`.
 
@@ -6,11 +6,11 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 
 - Strongest template so far: RSI2 (median t 1.07; the bars are 3.68 for queue 1, 3.78 for queue 2, 3.84 for queue 3 and 3.92 for queue 4).
 - Asset class where timing works best: crypto (median t 1.39); worst: reit (median t -0.80).
-- Most common reason to fail: timing edge (t-stat) (416 of 417 tests).
-- 264 of 417 strategies cut the drawdown enough but had no real timing edge: they protect in crashes and give the gain back by missing rallies.
-- Typical way strategies fall behind buy-and-hold: partly in cash (257 of 417).
-- Event that hurt the most strategies: COVID-19 crash (77 tests lost over 5% during it).
-- In 125 of 417 tests the strategy's worst crash was deeper than just holding the asset.
+- Most common reason to fail: timing edge (t-stat) (425 of 426 tests).
+- 268 of 426 strategies cut the drawdown enough but had no real timing edge: they protect in crashes and give the gain back by missing rallies.
+- Typical way strategies fall behind buy-and-hold: partly in cash (262 of 426).
+- Event that hurt the most strategies: COVID-19 crash (83 tests lost over 5% during it).
+- In 130 of 426 tests the strategy's worst crash was deeper than just holding the asset.
 
 ### Pass rate and median timing t by template and asset class
 
@@ -25,95 +25,95 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | TREND50 | 0/4 · t 0.4 | 0/5 · t 1.1 | – | 0/17 · t 1.3 | 0/30 · t -0.3 | 0/1 · t -1.9 | 0/13 · t -1.3 |
 | TSMOM | 0/4 · t -0.2 | 0/5 · t 0.5 | 0/1 · t 2.3 | 0/9 · t 0.4 | 0/14 · t -0.3 | 0/1 · t -0.7 | 0/4 · t 0.0 |
 | VOLFILT | 0/4 · t -0.4 | 0/5 · t 0.3 | 0/1 · t 0.6 | 0/9 · t -0.0 | 0/14 · t -0.2 | 0/1 · t -0.0 | 0/4 · t -0.5 |
-| WFLOGIT | 0/2 · t 0.2 | 0/2 · t -0.3 | 0/1 · t 0.9 | 0/5 · t -0.3 | 0/10 · t -0.6 | 0/1 · t -0.1 | 0/5 · t -0.1 |
-| WFSEL | 0/1 · t 0.8 | 0/1 · t 0.9 | – | 0/5 · t -0.3 | 0/11 · t -0.3 | – | 0/4 · t -0.5 |
+| WFLOGIT | 0/2 · t 0.2 | 0/2 · t -0.3 | 0/1 · t 0.9 | 0/7 · t -0.0 | 0/12 · t -0.6 | 0/1 · t -0.1 | 0/5 · t -0.1 |
+| WFSEL | 0/2 · t 0.4 | 0/1 · t 0.9 | – | 0/5 · t -0.3 | 0/13 · t -0.3 | – | 0/6 · t -0.6 |
 
 ### Why tests failed (a test can fail several criteria)
 
 | Criterion | Failed |
 |---|---|
-| timing edge (t-stat) | 416 |
-| 2022+ hold-out Sharpe | 286 |
-| full-period Sharpe | 257 |
-| drawdown cut | 152 |
+| timing edge (t-stat) | 425 |
+| 2022+ hold-out Sharpe | 294 |
+| full-period Sharpe | 266 |
+| drawdown cut | 157 |
 
 ### What the worst drawdowns looked like
 
 | Kind | Tests |
 |---|---|
-| crash | 242 |
-| grind | 110 |
-| whipsaw | 36 |
+| crash | 249 |
+| grind | 111 |
+| whipsaw | 37 |
 | volatile | 29 |
 
 ### Events during which strategies lost the most (over 5%, inside their worst drawdown)
 
 | Event | Tests |
 |---|---|
-| COVID-19 crash | 77 |
-| Global financial crisis | 75 |
-| US credit downgrade and euro debt crisis | 71 |
+| COVID-19 crash | 83 |
+| Global financial crisis | 79 |
+| US credit downgrade and euro debt crisis | 73 |
+| China stock crash and yuan devaluation | 60 |
 | Dot-com crash | 57 |
-| China stock crash and yuan devaluation | 57 |
+| Fed rate hikes and inflation shock | 51 |
 | Oil price collapse | 48 |
-| Fed rate hikes and inflation shock | 48 |
-| Euro debt crisis (Greece) and US flash crash | 40 |
+| Euro debt crisis (Greece) and US flash crash | 41 |
 
-## This week's tests (2026-12-20)
+## This week's tests (2026-12-21)
 
-### W041 · WFSEL on Mexico (EWW) → FAIL (t -1.74)
-
-- **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe, drawdown cut
-- **Worst drawdown -72%** (2010-04-14 → 2020-03-23, 9.9 years): market crash: the asset fell -45%; the strategy lost -72%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: COVID-19 crash (-46%), Oil price collapse (-31%), Euro debt crisis (Greece) and US flash crash (-24%), US credit downgrade and euro debt crisis (-17%), China stock crash and yuan devaluation (-15%), Taper tantrum (Fed hints at slower bond buying) (-8%).
-- **Worst 12 months vs buy-and-hold (-123%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +137%, strategy +15%.
-
-### W042 · WFSEL on China large caps (FXI) → FAIL (t -0.72)
+### W050 · WFLOGIT on Nifty 500 → FAIL (t -0.03)
 
 - **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe, drawdown cut
-- **Worst drawdown -51%** (2021-02-17 → 2025-04-08, 4.1 years): market crash: the asset fell -40%; the strategy lost -50%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: China tech crackdown (-38%), US tariff shock (-17%), Fed rate hikes and inflation shock (-9%).
-- **Worst 12 months vs buy-and-hold (-101%)** (2008-10-28 → 2009-10-27): partly in cash during a rise: asset +129%, strategy +28%. Fell furthest behind during: Lehman Brothers collapse (-37%), Global financial crisis (-23%).
+- **Worst drawdown -36%** (2019-06-03 → 2020-03-23, 0.8 years): market crash: the asset fell -36%; the strategy lost -35%, so it protected a little. Biggest losses during: COVID-19 crash (-32%).
+- **Worst 12 months vs buy-and-hold (-59%)** (2009-03-12 → 2010-03-25): partly in cash during a rise: asset +118%, strategy +59%.
 
-### W043 · WFSEL on Emerging markets (EEM) → FAIL (t -0.77)
+### W051 · WFLOGIT on Spain (EWP) → FAIL (t 0.23)
 
 - **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe, drawdown cut
-- **Worst drawdown -47%** (2007-10-31 → 2015-12-11, 8.1 years): market crash: the asset fell -32%; the strategy lost -46%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: Oil price collapse (-29%), Global financial crisis (-25%), China stock crash and yuan devaluation (-24%), Euro debt crisis (Greece) and US flash crash (-8%), Taper tantrum (Fed hints at slower bond buying) (-7%).
-- **Worst 12 months vs buy-and-hold (-124%)** (2008-11-21 → 2009-11-20): missed the rally: the asset rose +128% but the strategy was in cash 80% of the time (late re-entry after a sell signal). Fell furthest behind during: Lehman Brothers collapse (-26%), Global financial crisis (-15%).
+- **Worst drawdown -64%** (2008-04-21 → 2012-07-24, 4.3 years): market crash: the asset fell -58%; the strategy lost -64%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: Global financial crisis (-47%), Lehman Brothers collapse (-25%), US credit downgrade and euro debt crisis (-18%).
+- **Worst 12 months vs buy-and-hold (-101%)** (2008-11-21 → 2009-11-20): missed the rally: the asset rose +89% but the strategy was in cash 69% of the time (late re-entry after a sell signal). Fell furthest behind during: Lehman Brothers collapse (-19%), Global financial crisis (-6%).
 
-### W044 · WFLOGIT on Nifty PSE → FAIL (t 0.38)
+### W052 · WFSEL on Netherlands (EWN) → FAIL (t 0.14)
 
 - **Failed on:** timing edge (t-stat), full-period Sharpe, drawdown cut
-- **Worst drawdown -41%** (2017-08-07 → 2020-03-24, 2.6 years): market crash: the asset fell -51%; the strategy lost -40%, so it protected a little. Biggest losses during: COVID-19 crash (-26%).
-- **Worst 12 months vs buy-and-hold (-83%)** (2023-05-22 → 2024-06-03): partly in cash during a rise: asset +139%, strategy +56%.
+- **Worst drawdown -47%** (2000-06-14 → 2001-09-21, 1.3 years): market crash: the asset fell -44%; the strategy lost -47%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: Dot-com crash (-47%), September 11 attacks (-20%).
+- **Worst 12 months vs buy-and-hold (-70%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +98%, strategy +29%.
 
-### W045 · WFLOGIT on Europe (VGK) → FAIL (t -0.26)
-
-- **Failed on:** timing edge (t-stat), full-period Sharpe
-- **Worst drawdown -41%** (2014-07-03 → 2020-03-18, 5.7 years): market crash: the asset fell -27%; the strategy lost -41%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: COVID-19 crash (-29%), China stock crash and yuan devaluation (-8%), Fed tightening and US-China trade war sell-off (-8%).
-- **Worst 12 months vs buy-and-hold (-80%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +83%, strategy +3%.
-
-### W046 · WFSEL on US Consumer discretionary (XLY) → FAIL (t -0.82)
+### W053 · WFSEL on US Health care (XLV) → FAIL (t -0.55)
 
 - **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe
-- **Worst drawdown -38%** (2007-02-20 → 2009-07-07, 2.4 years): market crash: the asset fell -43%; the strategy lost -38%, so it protected a little. Biggest losses during: Global financial crisis (-23%).
-- **Worst 12 months vs buy-and-hold (-84%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +101%, strategy +17%.
+- **Worst drawdown -25%** (2007-12-10 → 2009-08-06, 1.7 years): market crash: the asset fell -23%; the strategy lost -25%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: Global financial crisis (-24%), Lehman Brothers collapse (-7%).
+- **Worst 12 months vs buy-and-hold (-45%)** (2020-03-24 → 2021-03-23): partly in cash during a rise: asset +56%, strategy +11%. Fell furthest behind during: COVID-19 crash (-34%).
 
-### W047 · WFSEL on Indonesia (EIDO) → FAIL (t -0.54)
+### W054 · WFSEL on US 20y+ Treasuries (TLT) → FAIL (t -0.07)
+
+- **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe
+- **Worst drawdown -31%** (2020-03-09 → 2026-10-05, 6.6 years): market crash: the asset fell -43%; the strategy lost -29%, so it protected a little. Biggest losses during: Fed rate hikes and inflation shock (-14%).
+- **Worst 12 months vs buy-and-hold (-15%)** (2023-10-04 → 2024-10-03): missed the rally: the asset rose +18% but the strategy was in cash 92% of the time (late re-entry after a sell signal).
+
+### W055 · WFLOGIT on Nifty IT → FAIL (t 0.40)
+
+- **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe
+- **Worst drawdown -30%** (2020-03-05 → 2020-03-23, 0.0 years): market crash: the asset fell -30%; the strategy lost -30%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: COVID-19 crash (-30%).
+- **Worst 12 months vs buy-and-hold (-52%)** (2012-07-27 → 2013-08-05): missed the rally: the asset rose +44% but the strategy was in cash 60% of the time (late re-entry after a sell signal). Fell furthest behind during: Taper tantrum (Fed hints at slower bond buying) (-21%).
+
+### W056 · WFSEL on Canada (EWC) → FAIL (t -1.33)
 
 - **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe, drawdown cut
-- **Worst drawdown -49%** (2019-03-05 → 2026-03-20, 7.0 years): market crash: the asset fell -30%; the strategy lost -49%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: COVID-19 crash (-11%).
-- **Worst 12 months vs buy-and-hold (-79%)** (2020-03-24 → 2021-03-23): missed the rally: the asset rose +92% but the strategy was in cash 60% of the time (late re-entry after a sell signal). Fell furthest behind during: COVID-19 crash (-37%).
+- **Worst drawdown -65%** (2007-11-06 → 2020-03-23, 12.4 years): market crash: the asset fell -36%; the strategy lost -64%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: COVID-19 crash (-43%), Global financial crisis (-32%), Euro debt crisis (Greece) and US flash crash (-20%), Fed tightening and US-China trade war sell-off (-19%), China stock crash and yuan devaluation (-8%), Lehman Brothers collapse (-7%).
+- **Worst 12 months vs buy-and-hold (-95%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +101%, strategy +6%.
 
-### W048 · WFSEL on Europe (VGK) → FAIL (t -0.45)
+### W057 · WFLOGIT on Developed ex-US (EFA) → FAIL (t -1.49)
 
-- **Failed on:** timing edge (t-stat), full-period Sharpe, drawdown cut
-- **Worst drawdown -49%** (2014-07-03 → 2020-05-14, 5.9 years): slow grind down: asset -12%, strategy -49%. Biggest losses during: COVID-19 crash (-37%), China stock crash and yuan devaluation (-9%), Fed tightening and US-China trade war sell-off (-7%).
-- **Worst 12 months vs buy-and-hold (-51%)** (2009-03-10 → 2010-03-09): missed the rally: the asset rose +83% but the strategy was in cash 50% of the time (late re-entry after a sell signal).
+- **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe, drawdown cut
+- **Worst drawdown -46%** (2007-08-08 → 2020-03-23, 12.6 years): slow grind down: asset -13%, strategy -45%. Biggest losses during: Global financial crisis (-40%), COVID-19 crash (-33%), Fed tightening and US-China trade war sell-off (-8%), China stock crash and yuan devaluation (-8%), Lehman Brothers collapse (-7%).
+- **Worst 12 months vs buy-and-hold (-75%)** (2009-03-10 → 2010-03-09): partly in cash during a rise: asset +78%, strategy +3%.
 
-### W049 · WFSEL on Turkey (TUR) → FAIL (t 0.46)
+### W058 · WFSEL on US Utilities (XLU) → FAIL (t -0.58)
 
-- **Failed on:** timing edge (t-stat), 2022+ hold-out Sharpe, drawdown cut
-- **Worst drawdown -53%** (2021-02-19 → 2022-07-14, 1.4 years): market crash: the asset fell -36%; the strategy lost -53%, so it lost MORE than just holding: it sold late and bought back late. Biggest losses during: Fed rate hikes and inflation shock (-24%).
-- **Worst 12 months vs buy-and-hold (-81%)** (2021-12-20 → 2022-12-19): partly in cash during a rise: asset +120%, strategy +39%. Fell furthest behind during: Fed rate hikes and inflation shock (-32%).
+- **Failed on:** timing edge (t-stat), full-period Sharpe, 2022+ hold-out Sharpe
+- **Worst drawdown -27%** (2020-02-18 → 2024-04-16, 4.2 years): whipsaw: 8 switches/yr vs 4 normally, in a sideways market (asset +2%); false signals and costs piled up. Biggest losses during: COVID-19 crash (-11%), Fed rate hikes and inflation shock (-11%).
+- **Worst 12 months vs buy-and-hold (-52%)** (2020-03-24 → 2021-03-23): whipsaw: 23 switches/yr; asset +44%, strategy -8%. Fell furthest behind during: COVID-19 crash (-27%).
 
 ## All automated tests
 
@@ -202,14 +202,14 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | A085 | TREND200 on Developed ex-US (EFA) | FAIL | 0.21 | -28% (2018) | grind | -61% (2010) | partly in cash |
 | A086 | TREND200 on US 7-10y Treasuries (IEF) | FAIL | -0.27 | -14% (2020) | grind | -12% (2010) | whipsaw |
 | A087 | TREND200 on US real estate (VNQ) | FAIL | -0.96 | -51% (2007) | crash | -86% (2010) | partly in cash |
-| A088 | RSI2 on Hong Kong (EWH) | FAIL | -0.02 | -36% (2009) | grind | -106% (1999) | missed rally |
+| A088 | RSI2 on Hong Kong (EWH) | FAIL | -0.02 | -37% (2009) | grind | -106% (1999) | missed rally |
 | A089 | TREND50 on Hong Kong (EWH) | FAIL | -0.65 | -47% (1999) | crash | -106% (1999) | partly in cash |
 | A090 | TSMOM on Nifty Bank | FAIL | -1.50 | -32% (2019) | grind | -153% (2010) | partly in cash |
 | A091 | RSI2 on Canada (EWC) | FAIL | 1.74 | -29% (2007) | volatile | -102% (2010) | missed rally |
 | A092 | GOLDEN on Agriculture (DBA) | FAIL | 1.08 | -45% (2008) | crash | -28% (2009) | missed rally |
 | A093 | RSI2 on US 7-10y Treasuries (IEF) | FAIL | 1.23 | -4% (2003) | grind | -17% (2020) | missed rally |
 | A094 | GOLDEN on Developed ex-US (EFA) | FAIL | -0.32 | -35% (2010) | grind | -62% (2010) | partly in cash |
-| A095 | TREND50 on Agriculture (DBA) | FAIL | 1.25 | -32% (2008) | crash | -35% (2009) | partly in cash |
+| A095 | TREND50 on Agriculture (DBA) | FAIL | 1.25 | -33% (2008) | crash | -35% (2009) | partly in cash |
 | A096 | TREND50 on S&P 500 (SPY) | FAIL | -1.53 | -40% (1999) | crash | -54% (2021) | partly in cash |
 | A097 | TSMOM on Canada (EWC) | FAIL | -0.28 | -42% (2011) | whipsaw | -88% (2010) | missed rally |
 | A098 | TREND50 on South Korea (EWY) | FAIL | 0.07 | -41% (2002) | crash | -133% (2009) | partly in cash |
@@ -221,7 +221,7 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | A104 | GOLDEN on UK (EWU) | FAIL | -0.24 | -47% (2010) | whipsaw | -59% (2010) | partly in cash |
 | A105 | TREND50 on Nifty Bank | FAIL | 0.93 | -47% (2008) | crash | -94% (2010) | partly in cash |
 | A106 | RSI2 on UK (EWU) | PASS | 3.84 | -12% (2010) | volatile | -66% (2010) | missed rally |
-| A107 | RSI2 on South Korea (EWY) | FAIL | 1.73 | -22% (2011) | grind | -238% (2026) | missed rally |
+| A107 | RSI2 on South Korea (EWY) | FAIL | 1.73 | -21% (2011) | grind | -238% (2026) | missed rally |
 | A108 | TREND200 on Canada (EWC) | FAIL | -0.40 | -37% (2000) | crash | -70% (2021) | partly in cash |
 | A109 | TSMOM on Nifty Auto | FAIL | 0.49 | -34% (2024) | grind | -91% (2021) | partly in cash |
 | A110 | RSI2 on Nifty Realty | FAIL | -1.07 | -46% (2020) | crash | -152% (2024) | missed rally |
@@ -351,12 +351,12 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | B049 | VOLFILT on US real estate (VNQ) | FAIL | -0.04 | -31% (2007) | crash | -86% (2010) | partly in cash |
 | B050 | FASTBACK on Nifty 50 | FAIL | 0.07 | -27% (2008) | crash | -53% (2009) | partly in cash |
 | B051 | VOLFILT on India MSCI (INDA) | FAIL | -0.59 | -32% (2014) | grind | -71% (2021) | partly in cash |
-| B052 | FASTBACK on Mexico (EWW) | FAIL | -0.66 | -59% (1997) | crash | -72% (2000) | partly in cash |
+| B052 | FASTBACK on Mexico (EWW) | FAIL | -0.66 | -60% (1997) | crash | -72% (2000) | partly in cash |
 | B053 | VOLFILT on Emerging markets (EEM) | FAIL | -0.23 | -46% (2010) | grind | -83% (2009) | partly in cash |
 | B054 | SAFE200 on South Korea (EWY) | FAIL | 0.81 | -40% (2021) | crash | -109% (2009) | partly in cash |
 | B055 | SAFE200 on China large caps (FXI) | FAIL | -0.01 | -57% (2018) | crash | -94% (2009) | partly in cash |
 | B056 | VOLFILT on Nifty Realty | FAIL | -0.03 | -39% (2014) | crash | -110% (2024) | partly in cash |
-| B057 | FASTBACK on Agriculture (DBA) | FAIL | 1.39 | -46% (2008) | crash | -33% (2009) | whipsaw |
+| B057 | FASTBACK on Agriculture (DBA) | FAIL | 1.39 | -47% (2008) | crash | -33% (2009) | whipsaw |
 | B058 | VOLFILT on Mexico (EWW) | FAIL | -0.40 | -46% (2013) | crash | -100% (2000) | whipsaw |
 | B059 | VOLFILT on Japan (EWJ) | FAIL | -0.23 | -52% (2004) | grind | -53% (1999) | partly in cash |
 | B060 | VOLFILT on US 20y+ Treasuries (TLT) | FAIL | -2.19 | -44% (2020) | crash | -45% (2008) | missed rally |
@@ -419,8 +419,8 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | Q012 | TREND50 on Nifty PSU Bank | FAIL | 1.45 | -40% (2015) | crash | -65% (2017) | whipsaw |
 | Q013 | TREND100 on Nifty Financial Services | FAIL | -0.20 | -23% (2015) | grind | -54% (2021) | partly in cash |
 | Q015 | TREND50 on Nifty PSE | FAIL | 1.61 | -29% (2014) | crash | -45% (2021) | partly in cash |
-| Q016 | RSI2 on Singapore (EWS) | FAIL | 2.49 | -27% (2012) | grind | -151% (1999) | missed rally |
-| Q017 | RSI2 on Belgium (EWK) | FAIL | 0.83 | -22% (2014) | grind | -97% (2004) | missed rally |
+| Q016 | RSI2 on Singapore (EWS) | FAIL | 2.49 | -26% (2012) | grind | -151% (1999) | missed rally |
+| Q017 | RSI2 on Belgium (EWK) | FAIL | 0.83 | -25% (2014) | grind | -97% (2004) | missed rally |
 | Q018 | RSI2 on US Consumer discretionary (XLY) | FAIL | 3.26 | -15% (2011) | volatile | -82% (2010) | missed rally |
 | Q019 | TREND50 on US Materials (XLB) | FAIL | -1.61 | -39% (2007) | crash | -70% (2021) | partly in cash |
 | Q021 | TREND100 on Nifty FMCG | FAIL | -1.17 | -26% (2018) | volatile | -36% (2021) | partly in cash |
@@ -485,7 +485,7 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | Q083 | TREND50 on France (EWQ) | FAIL | -1.40 | -50% (2009) | grind | -56% (2010) | partly in cash |
 | Q084 | TREND50 on Turkey (TUR) | FAIL | 1.13 | -47% (2021) | crash | -122% (2009) | partly in cash |
 | Q085 | TREND50 on Indonesia (EIDO) | FAIL | -0.22 | -57% (2011) | crash | -61% (2016) | partly in cash |
-| Q086 | RSI2 on Switzerland (EWL) | FAIL | 0.98 | -14% (2010) | grind | -69% (2010) | missed rally |
+| Q086 | RSI2 on Switzerland (EWL) | FAIL | 0.98 | -13% (2010) | grind | -69% (2010) | missed rally |
 | Q087 | RSI2 on Nifty Next 50 | FAIL | 0.99 | -11% (2022) | grind | -181% (2010) | missed rally |
 | Q088 | TREND50 on Chile (ECH) | FAIL | 1.20 | -37% (2021) | grind | -55% (2009) | partly in cash |
 | W001 | WFLOGIT on US Financials (XLF) | FAIL | 0.06 | -49% (2018) | crash | -143% (2010) | missed rally |
@@ -493,7 +493,7 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | W003 | WFSEL on S&P 500 (SPY) | FAIL | 1.13 | -19% (2021) | whipsaw | -57% (2021) | partly in cash |
 | W004 | WFLOGIT on US Utilities (XLU) | FAIL | 1.23 | -43% (2002) | crash | -45% (2004) | missed rally |
 | W005 | WFLOGIT on Canada (EWC) | FAIL | -1.60 | -44% (2000) | crash | -94% (2010) | missed rally |
-| W006 | WFSEL on Spain (EWP) | FAIL | 0.25 | -46% (2000) | crash | -58% (2013) | missed rally |
+| W006 | WFSEL on Spain (EWP) | FAIL | 0.25 | -41% (2009) | crash | -58% (2013) | missed rally |
 | W007 | WFLOGIT on Gold (GLD) | FAIL | -0.18 | -41% (2012) | crash | -44% (2009) | partly in cash |
 | W008 | WFLOGIT on Nifty Pharma | FAIL | -0.34 | -27% (2018) | crash | -68% (2021) | partly in cash |
 | W009 | WFLOGIT on Thailand (THD) | FAIL | 0.66 | -43% (2013) | crash | -30% (2026) | partly in cash |
@@ -536,3 +536,12 @@ Descriptive only: this never changes a verdict or a rule. An event listed next t
 | W047 | WFSEL on Indonesia (EIDO) | FAIL | -0.54 | -49% (2019) | crash | -79% (2021) | missed rally |
 | W048 | WFSEL on Europe (VGK) | FAIL | -0.45 | -49% (2014) | grind | -51% (2010) | missed rally |
 | W049 | WFSEL on Turkey (TUR) | FAIL | 0.46 | -53% (2021) | crash | -81% (2022) | partly in cash |
+| W050 | WFLOGIT on Nifty 500 | FAIL | -0.03 | -36% (2019) | crash | -59% (2010) | partly in cash |
+| W051 | WFLOGIT on Spain (EWP) | FAIL | 0.23 | -64% (2008) | crash | -101% (2009) | missed rally |
+| W052 | WFSEL on Netherlands (EWN) | FAIL | 0.14 | -47% (2000) | crash | -70% (2010) | partly in cash |
+| W053 | WFSEL on US Health care (XLV) | FAIL | -0.55 | -25% (2007) | crash | -45% (2021) | partly in cash |
+| W054 | WFSEL on US 20y+ Treasuries (TLT) | FAIL | -0.07 | -31% (2020) | crash | -15% (2024) | missed rally |
+| W055 | WFLOGIT on Nifty IT | FAIL | 0.40 | -30% (2020) | crash | -52% (2013) | missed rally |
+| W056 | WFSEL on Canada (EWC) | FAIL | -1.33 | -65% (2007) | crash | -95% (2010) | partly in cash |
+| W057 | WFLOGIT on Developed ex-US (EFA) | FAIL | -1.49 | -46% (2007) | grind | -75% (2010) | partly in cash |
+| W058 | WFSEL on US Utilities (XLU) | FAIL | -0.58 | -27% (2020) | whipsaw | -52% (2021) | whipsaw |

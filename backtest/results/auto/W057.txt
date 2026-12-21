@@ -1,0 +1,13 @@
+W057: WFLOGIT on Developed ex-US (EFA) (EFA), 2004-10-01 -> 2026-12-18
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 55%; switches/yr 3.5
+                  CAGR   MaxDD  xSharpe
+strategy          1.1%  -46.3%     0.02
+buy & hold        6.4%  -61.0%     0.32
+strat 2022+       6.3%  -11.9%     0.24
+B&H 2022+         7.6%  -28.7%     0.28
+timing t -1.49 > 3.92 -> FAIL
+excess Sharpe 0.02 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.24 > B&H 0.28 -> FAIL
+MaxDD -46.3% at least 30% smaller than B&H -61.0% -> FAIL
+VERDICT: FAIL

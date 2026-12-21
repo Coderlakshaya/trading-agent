@@ -1,0 +1,13 @@
+W056: WFSEL on Canada (EWC) (EWC), 1999-04-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 62%; switches/yr 7.8
+                  CAGR   MaxDD  xSharpe
+strategy          3.2%  -65.0%     0.15
+buy & hold        8.7%  -60.8%     0.40
+strat 2022+       5.5%  -16.4%     0.18
+B&H 2022+        10.2%  -24.8%     0.42
+timing t -1.33 > 3.92 -> FAIL
+excess Sharpe 0.15 > B&H 0.40 -> FAIL
+hold-out excess Sharpe 0.18 > B&H 0.42 -> FAIL
+MaxDD -65.0% at least 30% smaller than B&H -60.8% -> FAIL
+VERDICT: FAIL

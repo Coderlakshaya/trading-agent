@@ -1,0 +1,13 @@
+W054: WFSEL on US 20y+ Treasuries (TLT) (TLT), 2005-08-01 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 72%; switches/yr 3.8
+                  CAGR   MaxDD  xSharpe
+strategy          2.3%  -30.7%     0.10
+buy & hold        2.6%  -48.4%     0.13
+strat 2022+      -2.6%  -14.5%    -0.85
+B&H 2022+        -8.2%  -39.8%    -0.73
+timing t -0.07 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.13 -> FAIL
+hold-out excess Sharpe -0.85 > B&H -0.73 -> FAIL
+MaxDD -30.7% at least 30% smaller than B&H -48.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W053: WFSEL on US Health care (XLV) (XLV), 2002-01-02 -> 2026-12-18
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 71%; switches/yr 7.5
+                  CAGR   MaxDD  xSharpe
+strategy          6.0%  -25.0%     0.41
+buy & hold        9.6%  -39.2%     0.52
+strat 2022+       0.2%  -23.8%    -0.23
+B&H 2022+         6.5%  -17.1%     0.23
+timing t -0.55 > 3.92 -> FAIL
+excess Sharpe 0.41 > B&H 0.52 -> FAIL
+hold-out excess Sharpe -0.23 > B&H 0.23 -> FAIL
+MaxDD -25.0% at least 30% smaller than B&H -39.2% -> PASS
+VERDICT: FAIL
