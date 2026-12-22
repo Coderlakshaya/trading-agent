@@ -1,0 +1,13 @@
+W062: WFLOGIT on India MSCI (INDA) (INDA), 2015-04-01 -> 2026-12-21
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 32%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -43.3%     0.24
+buy & hold        5.5%  -45.1%     0.26
+strat 2022+       4.9%  -16.4%     0.13
+B&H 2022+         3.0%  -22.7%     0.01
+timing t 0.61 > 3.92 -> FAIL
+excess Sharpe 0.24 > B&H 0.26 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.01 -> PASS
+MaxDD -43.3% at least 30% smaller than B&H -45.1% -> FAIL
+VERDICT: FAIL

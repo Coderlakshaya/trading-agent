@@ -1,0 +1,13 @@
+W066: WFSEL on South Africa (EZA) (EZA), 2006-03-01 -> 2026-12-21
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 61%; switches/yr 5.4
+                  CAGR   MaxDD  xSharpe
+strategy          2.1%  -46.2%     0.14
+buy & hold        4.6%  -64.6%     0.25
+strat 2022+       7.8%  -36.3%     0.27
+B&H 2022+        10.1%  -34.9%     0.34
+timing t -0.46 > 3.92 -> FAIL
+excess Sharpe 0.14 > B&H 0.25 -> FAIL
+hold-out excess Sharpe 0.27 > B&H 0.34 -> FAIL
+MaxDD -46.2% at least 30% smaller than B&H -64.6% -> FAIL
+VERDICT: FAIL

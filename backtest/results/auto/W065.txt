@@ -1,0 +1,13 @@
+W065: WFLOGIT on France (EWQ) (EWQ), 1999-05-03 -> 2026-12-21
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 55%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          2.0%  -52.8%     0.09
+buy & hold        5.4%  -61.4%     0.26
+strat 2022+       8.7%  -12.8%     0.39
+B&H 2022+         4.5%  -31.5%     0.12
+timing t -0.72 > 3.92 -> FAIL
+excess Sharpe 0.09 > B&H 0.26 -> FAIL
+hold-out excess Sharpe 0.39 > B&H 0.12 -> PASS
+MaxDD -52.8% at least 30% smaller than B&H -61.4% -> FAIL
+VERDICT: FAIL

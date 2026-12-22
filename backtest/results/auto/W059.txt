@@ -1,0 +1,13 @@
+W059: WFLOGIT on Italy (EWI) (EWI), 1999-05-03 -> 2026-12-21
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 52%; switches/yr 4.4
+                  CAGR   MaxDD  xSharpe
+strategy         -1.4%  -82.4%    -0.07
+buy & hold        4.4%  -70.4%     0.22
+strat 2022+       7.0%  -30.2%     0.27
+B&H 2022+        15.1%  -35.0%     0.58
+timing t -1.59 > 3.92 -> FAIL
+excess Sharpe -0.07 > B&H 0.22 -> FAIL
+hold-out excess Sharpe 0.27 > B&H 0.58 -> FAIL
+MaxDD -82.4% at least 30% smaller than B&H -70.4% -> FAIL
+VERDICT: FAIL
