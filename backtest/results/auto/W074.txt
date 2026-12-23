@@ -1,0 +1,13 @@
+W074: WFSEL on Nifty Realty (^CNXREALTY), 2013-09-02 -> 2026-12-23
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 56%; switches/yr 12.1
+                  CAGR   MaxDD  xSharpe
+strategy         11.1%  -45.1%     0.35
+buy & hold       15.2%  -56.4%     0.44
+strat 2022+      19.4%  -24.2%     0.76
+B&H 2022+        14.5%  -43.4%     0.44
+timing t 0.23 > 3.92 -> FAIL
+excess Sharpe 0.35 > B&H 0.44 -> FAIL
+hold-out excess Sharpe 0.76 > B&H 0.44 -> PASS
+MaxDD -45.1% at least 30% smaller than B&H -56.4% -> FAIL
+VERDICT: FAIL

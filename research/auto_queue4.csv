@@ -66,15 +66,15 @@ W064,64,WFLOGIT,FXI,China large caps (FXI),intl,done,FAIL,2026-12-19
 W065,65,WFLOGIT,EWQ,France (EWQ),intl,done,FAIL,2026-12-19
 W066,66,WFSEL,EZA,South Africa (EZA),intl,done,FAIL,2026-12-19
 W067,67,WFLOGIT,^CNXENERGY,Nifty Energy,india,done,FAIL,2026-12-19
-W068,68,WFLOGIT,EZA,South Africa (EZA),intl,queued,,2026-12-19
-W069,69,WFSEL,EWL,Switzerland (EWL),intl,queued,,2026-12-19
-W070,70,WFSEL,^NSEBANK,Nifty Bank,india,queued,,2026-12-19
-W071,71,WFSEL,^NSEMDCP50,Nifty Midcap 50,india,queued,,2026-12-19
-W072,72,WFSEL,EWQ,France (EWQ),intl,queued,,2026-12-19
-W073,73,WFLOGIT,IWM,Russell 2000 (IWM),us,queued,,2026-12-19
-W074,74,WFSEL,^CNXREALTY,Nifty Realty,india,queued,,2026-12-19
-W075,75,WFSEL,QQQ,Nasdaq-100 (QQQ),us,queued,,2026-12-19
-W076,76,WFSEL,DIA,Dow 30 (DIA),us,queued,,2026-12-19
+W068,68,WFLOGIT,EZA,South Africa (EZA),intl,done,FAIL,2026-12-19
+W069,69,WFSEL,EWL,Switzerland (EWL),intl,done,FAIL,2026-12-19
+W070,70,WFSEL,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-19
+W071,71,WFSEL,^NSEMDCP50,Nifty Midcap 50,india,skipped,suspect data: a 180% daily move (2007-09-25),2026-12-19
+W072,72,WFSEL,EWQ,France (EWQ),intl,done,FAIL,2026-12-19
+W073,73,WFLOGIT,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-19
+W074,74,WFSEL,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-19
+W075,75,WFSEL,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-19
+W076,76,WFSEL,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-19
 W077,77,WFLOGIT,LQD,US corporate bonds (LQD),bond,queued,,2026-12-19
 W078,78,WFSEL,XLI,US Industrials (XLI),us,queued,,2026-12-19
 W079,79,WFSEL,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-19

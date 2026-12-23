@@ -1,0 +1,13 @@
+W073: WFLOGIT on Russell 2000 (IWM) (IWM), 2003-07-01 -> 2026-12-21
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 55%; switches/yr 3.9
+                  CAGR   MaxDD  xSharpe
+strategy          0.0%  -51.8%    -0.01
+buy & hold        9.4%  -58.6%     0.42
+strat 2022+       4.8%  -23.8%     0.13
+B&H 2022+         5.1%  -27.5%     0.16
+timing t -2.27 > 3.92 -> FAIL
+excess Sharpe -0.01 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.16 -> FAIL
+MaxDD -51.8% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

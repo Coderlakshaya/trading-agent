@@ -1,0 +1,13 @@
+W069: WFSEL on Switzerland (EWL) (EWL), 1999-04-01 -> 2026-12-21
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 68%; switches/yr 5.1
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -39.1%     0.24
+buy & hold        6.9%  -51.6%     0.33
+strat 2022+       5.9%  -13.5%     0.21
+B&H 2022+         5.2%  -28.8%     0.15
+timing t -0.34 > 3.92 -> FAIL
+excess Sharpe 0.24 > B&H 0.33 -> FAIL
+hold-out excess Sharpe 0.21 > B&H 0.15 -> PASS
+MaxDD -39.1% at least 30% smaller than B&H -51.6% -> FAIL
+VERDICT: FAIL

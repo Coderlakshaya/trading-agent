@@ -1,0 +1,13 @@
+W070: WFSEL on Nifty Bank (^NSEBANK), 2010-11-01 -> 2026-12-23
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 72%; switches/yr 9.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.3%  -52.0%     0.01
+buy & hold       10.9%  -47.9%     0.33
+strat 2022+       4.4%  -24.4%    -0.01
+B&H 2022+        12.5%  -18.3%     0.46
+timing t -1.42 > 3.92 -> FAIL
+excess Sharpe 0.01 > B&H 0.33 -> FAIL
+hold-out excess Sharpe -0.01 > B&H 0.46 -> FAIL
+MaxDD -52.0% at least 30% smaller than B&H -47.9% -> FAIL
+VERDICT: FAIL
