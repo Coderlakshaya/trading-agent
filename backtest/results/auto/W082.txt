@@ -1,0 +1,13 @@
+W082: WFSEL on Nifty IT (^CNXIT), 2010-11-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 70%; switches/yr 8.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.9%  -40.2%     0.10
+buy & hold       10.4%  -44.0%     0.31
+strat 2022+      -1.2%  -22.0%    -0.39
+B&H 2022+        -4.1%  -44.0%    -0.32
+timing t -0.80 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.31 -> FAIL
+hold-out excess Sharpe -0.39 > B&H -0.32 -> FAIL
+MaxDD -40.2% at least 30% smaller than B&H -44.0% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W077: WFLOGIT on US corporate bonds (LQD) (LQD), 2005-09-01 -> 2026-12-23
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 50%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          1.6%  -21.5%     0.00
+buy & hold        3.7%  -25.0%     0.27
+strat 2022+      -1.0%  -18.9%    -0.76
+B&H 2022+        -0.9%  -22.7%    -0.52
+timing t -1.06 > 3.92 -> FAIL
+excess Sharpe 0.00 > B&H 0.27 -> FAIL
+hold-out excess Sharpe -0.76 > B&H -0.52 -> FAIL
+MaxDD -21.5% at least 30% smaller than B&H -25.0% -> FAIL
+VERDICT: FAIL

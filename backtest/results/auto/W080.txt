@@ -1,0 +1,13 @@
+W080: WFLOGIT on US Consumer staples (XLP) (XLP), 2002-02-01 -> 2026-12-23
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 47%; switches/yr 3.9
+                  CAGR   MaxDD  xSharpe
+strategy          5.8%  -17.1%     0.48
+buy & hold        7.9%  -32.4%     0.48
+strat 2022+       7.7%  -13.4%     0.41
+B&H 2022+         5.6%  -16.3%     0.18
+timing t 1.00 > 3.92 -> FAIL
+excess Sharpe 0.48 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.41 > B&H 0.18 -> PASS
+MaxDD -17.1% at least 30% smaller than B&H -32.4% -> PASS
+VERDICT: FAIL

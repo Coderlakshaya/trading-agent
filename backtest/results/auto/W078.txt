@@ -1,0 +1,13 @@
+W078: WFSEL on US Industrials (XLI) (XLI), 2002-01-02 -> 2026-12-23
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 75%; switches/yr 5.3
+                  CAGR   MaxDD  xSharpe
+strategy          5.0%  -31.3%     0.29
+buy & hold        9.5%  -62.3%     0.46
+strat 2022+       8.1%  -22.0%     0.32
+B&H 2022+        11.5%  -21.6%     0.47
+timing t -1.05 > 3.92 -> FAIL
+excess Sharpe 0.29 > B&H 0.46 -> FAIL
+hold-out excess Sharpe 0.32 > B&H 0.47 -> FAIL
+MaxDD -31.3% at least 30% smaller than B&H -62.3% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W083: WFLOGIT on Japan (EWJ) (EWJ), 1999-05-03 -> 2026-12-23
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 49%; switches/yr 3.4
+                  CAGR   MaxDD  xSharpe
+strategy          4.9%  -36.9%     0.27
+buy & hold        4.0%  -58.9%     0.20
+strat 2022+       8.2%  -16.5%     0.34
+B&H 2022+         8.5%  -28.1%     0.31
+timing t 0.95 > 3.92 -> FAIL
+excess Sharpe 0.27 > B&H 0.20 -> PASS
+hold-out excess Sharpe 0.34 > B&H 0.31 -> PASS
+MaxDD -36.9% at least 30% smaller than B&H -58.9% -> PASS
+VERDICT: FAIL

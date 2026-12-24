@@ -1,0 +1,13 @@
+W085: WFSEL on Nifty MNC (^CNXMNC), 2014-03-03 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 70%; switches/yr 8.9
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -27.3%     0.44
+buy & hold       14.1%  -36.0%     0.57
+strat 2022+       9.4%  -10.8%     0.40
+B&H 2022+         9.7%  -23.9%     0.34
+timing t -0.10 > 3.92 -> FAIL
+excess Sharpe 0.44 > B&H 0.57 -> FAIL
+hold-out excess Sharpe 0.40 > B&H 0.34 -> PASS
+MaxDD -27.3% at least 30% smaller than B&H -36.0% -> FAIL
+VERDICT: FAIL

@@ -75,15 +75,15 @@ W073,73,WFLOGIT,IWM,Russell 2000 (IWM),us,done,FAIL,2026-12-19
 W074,74,WFSEL,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-19
 W075,75,WFSEL,QQQ,Nasdaq-100 (QQQ),us,done,FAIL,2026-12-19
 W076,76,WFSEL,DIA,Dow 30 (DIA),us,done,FAIL,2026-12-19
-W077,77,WFLOGIT,LQD,US corporate bonds (LQD),bond,queued,,2026-12-19
-W078,78,WFSEL,XLI,US Industrials (XLI),us,queued,,2026-12-19
-W079,79,WFSEL,^NSMIDCP,Nifty Next 50,india,queued,,2026-12-19
-W080,80,WFLOGIT,XLP,US Consumer staples (XLP),us,queued,,2026-12-19
-W081,81,WFLOGIT,^CNXAUTO,Nifty Auto,india,queued,,2026-12-19
-W082,82,WFSEL,^CNXIT,Nifty IT,india,queued,,2026-12-19
-W083,83,WFLOGIT,EWJ,Japan (EWJ),intl,queued,,2026-12-19
-W084,84,WFLOGIT,EWW,Mexico (EWW),intl,queued,,2026-12-19
-W085,85,WFSEL,^CNXMNC,Nifty MNC,india,queued,,2026-12-19
+W077,77,WFLOGIT,LQD,US corporate bonds (LQD),bond,done,FAIL,2026-12-19
+W078,78,WFSEL,XLI,US Industrials (XLI),us,done,FAIL,2026-12-19
+W079,79,WFSEL,^NSMIDCP,Nifty Next 50,india,done,FAIL,2026-12-19
+W080,80,WFLOGIT,XLP,US Consumer staples (XLP),us,done,FAIL,2026-12-19
+W081,81,WFLOGIT,^CNXAUTO,Nifty Auto,india,done,FAIL,2026-12-19
+W082,82,WFSEL,^CNXIT,Nifty IT,india,done,FAIL,2026-12-19
+W083,83,WFLOGIT,EWJ,Japan (EWJ),intl,done,FAIL,2026-12-19
+W084,84,WFLOGIT,EWW,Mexico (EWW),intl,done,FAIL,2026-12-19
+W085,85,WFSEL,^CNXMNC,Nifty MNC,india,done,FAIL,2026-12-19
 W086,86,WFLOGIT,^CNXMNC,Nifty MNC,india,queued,,2026-12-19
 W087,87,WFSEL,^CNXCONSUM,Nifty Consumption,india,queued,,2026-12-19
 W088,88,WFLOGIT,EWM,Malaysia (EWM),intl,queued,,2026-12-19

@@ -1,0 +1,13 @@
+W081: WFLOGIT on Nifty Auto (^CNXAUTO), 2014-10-01 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 54%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy         10.3%  -49.0%     0.33
+buy & hold       11.2%  -62.4%     0.34
+strat 2022+      12.8%  -20.2%     0.53
+B&H 2022+        21.3%  -28.2%     0.81
+timing t 0.77 > 3.92 -> FAIL
+excess Sharpe 0.33 > B&H 0.34 -> FAIL
+hold-out excess Sharpe 0.53 > B&H 0.81 -> FAIL
+MaxDD -49.0% at least 30% smaller than B&H -62.4% -> FAIL
+VERDICT: FAIL
