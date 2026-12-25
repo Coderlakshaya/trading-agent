@@ -208,7 +208,7 @@ class Floor:
         self.diary(sym, b, now)
         n = len(b)
         m.update(price=b.c[-1], prev=next((b.c[j] for j in range(n - 1, -1, -1) if b.sess[j] != b.sess[-1]), b.o[0]),
-                 spark=[round(float(x), 6) for x in b.c[-60:]], sess=b.sess[-1])
+                 spark=[round(float(x), 6) for x in b.c[-60:]], spark_t=[t.isoformat() for t in b.t[-60:]], sess=b.sess[-1])
 
     @staticmethod
     def _same_way(x, t, z):
@@ -365,11 +365,11 @@ class Floor:
         tr, oc = by("trade"), by("outcome")
         s = lb.stats([e["net"] for e in tr])
         gross = sum(e["gross"] for e in tr) / len(tr) if tr else 0
-        L = [f"# Practice floor report, {start.astimezone(IST):%d %b %Y}", "",
-             f"{len(by('pattern'))} candle patterns, {len(by('move'))} unusual moves, {len(tr)} paper trades.", ""]
+        L = [f"# Market Monitor report, {start.astimezone(IST):%d %b %Y}", "",
+             f"{len(by('pattern'))} candle patterns, {len(by('move'))} unusual moves, {len(tr)} simulated trades.", ""]
         if tr:
             L += [f"Trades: {s['hit']:.0%} won after costs. Average {gross:+.3%} before costs, {s['avg']:+.3%} after.",
-                  f"Practice account: {sum(e['account'] for e in tr if e.get('counted', True)):+.2%}.", ""]
+                  f"Simulated result: {sum(e['account'] for e in tr if e.get('counted', True)):+.2%}.", ""]
             for r in lb.TRADERS:
                 x = lb.stats([e["net"] for e in tr if e["bot"] == r])
                 if x["n"]:
@@ -428,7 +428,7 @@ class Floor:
             opened = lb.is_open(desk, now)
             status = "closed" if not opened else "live" if age < timedelta(minutes=75) else "no new prices"
             mk.append({"sym": s, "name": name, "desk": desk, "status": status, "price": m["price"], "change": m["price"] / m["prev"] - 1,
-                       "dir": m["dir"], "since": m["dir_since"], **{k: m.get(k) for k in ("day_dir", "day_since", "strip", "chg", "odds")}, "reading": self.reading(s), "spark": m["spark"],
+                       "dir": m["dir"], "since": m["dir_since"], **{k: m.get(k) for k in ("day_dir", "day_since", "strip", "chg", "odds")}, "reading": self.reading(s), "spark": m["spark"], "spark_t": m.get("spark_t"),
                        "last": m["last"], "paused": s in paused, "benched": [r for r in lb.TRADERS if self.benched(r, s)],
                        "open": [{"bot": r, **t["pos"], "now": t["pos"]["dir"] * (m["price"] / t["pos"]["entry"] - 1)}
                                 for r, t in m["traders"].items() if t["pos"]]})
@@ -453,10 +453,10 @@ class Floor:
                 done = publish.publish(["journal/live_controls.json"])
                 if "pushed" not in done and "nothing new" not in done:
                     return f"{lb.MARKETS[sym][0]}: saved here, but GitHub did not get it. {done}"
-            return (f"{lb.MARKETS[sym][0]}: " + ("no new paper trades from the next round. Open ones still finish." if p[0].lower() == "pause"
+            return (f"{lb.MARKETS[sym][0]}: " + ("no new trades from the next round. Open ones still finish." if p[0].lower() == "pause"
                                                 else "its traders are back at work."))
         if not self.st["started"]:
-            return "The practice floor has not run yet. Start it on the laptop: python agent/live_floor.py"
+            return "Market Monitor has not run yet."
         now = datetime.now(UTC)
         if p and p[0].lower() == "report":
             return self.report(now - timedelta(hours=24), now)[:3800]
@@ -474,17 +474,17 @@ class Floor:
             L = [f"{m['name']} ({m['status']}): {m['price']:,.2f}, {m['change']:+.2%} on the day", m["reading"]]
             if m.get("odds"):
                 L.append(odds_text(m))
-            L += [f"Paper trade open: {o['bot']} {ARROW[o['dir']]} from {o['entry']:,.2f}, now {o['now']:+.2%}, stop {o['stop']:,.2f}" for o in m["open"]]
+            L += [f"Simulated trade open: {o['bot']} {ARROW[o['dir']]} from {o['entry']:,.2f}, now {o['now']:+.2%}, stop {o['stop']:,.2f}" for o in m["open"]]
             L += [describe(e) for e in reversed(self.events) if e["sym"] == sym][:6]
             return "\n".join(L)
         live = [m for m in d["markets"] if m["status"] == "live"]
-        L = [f"Practice floor: {lb.N_BOTS} bots, {len(live)} of {len(lb.MARKETS)} markets live"
+        L = [f"Market Monitor: {lb.N_BOTS} agents, {len(live)} of {len(lb.MARKETS)} markets live"
              + (f". NOT RUNNING: last round was {age:.0f} minutes ago." if age > LATE else "")]
         L += [f"- {m['name']} {m['change']:+.2%}: {m['reading']}" for m in live]
-        L.append(f"Paper trades so far: {d['trades']}, practice account {d['account']:+.2%}, open now: {sum(len(m.get('open', [])) for m in d['markets'])}")
+        L.append(f"Simulated trades so far: {d['trades']}, result {d['account']:+.2%}, open now: {sum(len(m.get('open', [])) for m in d['markets'])}")
         ready = [w for w in d["worth"] if w["ready"]]
         L.append("Worth a real test: " + ", ".join(f"{w['what']} on {d['names'][w['sym']]}" for w in ready) if ready else
-                 "Trades with proof behind them right now: none. Everything here is practice.")
+                 "Strategies that have passed so far: none. All trades are simulated.")
         return "\n".join(L)
 
 
@@ -523,7 +523,7 @@ def describe(e):
     if k == "move":
         return f"{t} unusual {e['ret']:+.2%} candle" + (f". News then: {e['news'][0]['title']}" if e["news"] else "")
     if k == "open":
-        return f"{t} {e['bot']} paper {'buy' if e['dir'] > 0 else 'short'} at {e['entry']:,.2f}"
+        return f"{t} {e['bot']} agent {'buy' if e['dir'] > 0 else 'short'} at {e['entry']:,.2f}"
     if k == "trade":
         return f"{t} {e['bot']} closed ({e['exit_why']}): {e['net']:+.2%} after costs"
     return f"{t} day ended {e['ret']:+.2%}"

@@ -1,4 +1,4 @@
-# The live practice floor
+# Market Monitor
 
 A team of rule-based bots that watches 16 markets on 15-minute candles, trades on paper during the day, and writes down what happened and what the news said. It runs on GitHub Actions, so no computer has to stay on. It costs nothing and contains no code that can place an order.
 

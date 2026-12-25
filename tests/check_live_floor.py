@@ -104,7 +104,7 @@ def drive(stops, folder):
             f = lf.Floor()
         f.now = T0 + i * lb.BAR + timedelta(minutes=3)
         f.round(f.now)
-        assert "Practice floor" in f.text() and "Bitcoin" in f.text("btc") and "report" in f.text("report")
+        assert "Market Monitor" in f.text() and "Bitcoin" in f.text("btc") and "report" in f.text("report")
     return sorted((json.loads(x) for x in lf.EVENTS.read_text().splitlines()), key=lambda e: e["id"])
 
 

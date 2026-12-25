@@ -1,4 +1,4 @@
-name: Live practice floor
+name: Market Monitor
 
 # One round of the intraday paper bots, planned every 30 minutes. GitHub may start it late or skip one:
 # the next round works through every candle since the last, so nothing is lost.
