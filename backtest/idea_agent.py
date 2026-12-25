@@ -111,6 +111,8 @@ def systematic(qn: int, seen: set):
     pool = [dict({"filter": "none"}, **s) for s in GRID]
     done_keys = {k for k, _ in seen}
     fresh = [s for s in pool if g.key(s) not in done_keys]
+    if len(fresh) < 6:                                   # every rule tried somewhere: take them to untested markets
+        fresh += [s for s in pool if g.key(s) in done_keys and any((g.key(s), m) not in seen for m in MARKETS)]
     rng.shuffle(fresh)
     by_tf = {tf: [s for s in fresh if s["tf"] == tf] for tf in ("W", "M", "D")}
     picks = []
