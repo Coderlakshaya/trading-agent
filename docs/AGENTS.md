@@ -23,7 +23,8 @@ The research runs by itself every day on GitHub Actions. No real money is used a
 - Telegram `/agents` shows the status of each agent and desk.
 - `python backtest/swarm.py --status` shows the same locally.
 - To ask for a new queue now, run the *Daily automated research* workflow with **ideas** ticked.
-- To let Claude write the ideas, add the secret yourself in your terminal: `gh secret set ANTHROPIC_API_KEY`. Never paste a key in chat.
+- To register ideas written in a Claude session, with no API key: read `python backtest/idea_agent.py --lessons`, write them as JSON, then run `python backtest/idea_agent.py --proposal ideas.json`. They get the same review and pre-registration.
+- To let Claude write the ideas through the paid API, add the secret yourself in your terminal: `gh secret set ANTHROPIC_API_KEY`. Never paste a key in chat.
 
 ## Known limits
 

@@ -12,6 +12,11 @@ agent/grammar.py, and registers them BEFORE any of them is run on real data:
 
     python backtest/idea_agent.py --dry-run    # show what it would register, write nothing
     python backtest/idea_agent.py              # register the next queue and commit it
+    python backtest/idea_agent.py --lessons    # what earlier tests found (read this before writing a proposal)
+    python backtest/idea_agent.py --proposal ideas.json   # register ideas written by hand or in a Claude session
+
+A proposal is {"mode": "who wrote it", "rationale": "...", "tests": [{"spec": {...}, "markets": [...], "why": "..."}]}.
+It goes through the same review and registration, and needs no API key.
 """
 import argparse
 import csv
@@ -199,14 +204,20 @@ def review(prop: dict, seen: set):
     return keep, dropped
 
 
-def register(dry_run=False, force=False) -> str:
+def register(dry_run=False, force=False, proposal=None) -> str:
     st = state()
     qn = max([4] + [int(k) for k in st["queues"]]) + 1
     seen = tested()
     try:
-        prop = claude(qn, seen) if (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")) \
-            else systematic(qn, seen)
+        if proposal:
+            prop = json.loads(Path(proposal).read_text())
+            prop.setdefault("mode", "written proposal")
+        else:
+            prop = claude(qn, seen) if (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")) \
+                else systematic(qn, seen)
     except Exception as e:                        # no key, API error or bad reply: never stop the research
+        if proposal:
+            raise
         prop = systematic(qn, seen)
         prop["mode"] += f"; Claude unavailable: {str(e)[:120]}"
     keep, dropped = review(prop, seen)
@@ -286,5 +297,7 @@ def commit(paths, title, body) -> str:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--proposal", help="JSON file with ideas to review and register")
+    ap.add_argument("--lessons", action="store_true")
     a = ap.parse_args()
-    print(register(dry_run=a.dry_run))
+    print(lessons() if a.lessons else register(dry_run=a.dry_run, proposal=a.proposal))
