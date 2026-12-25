@@ -1,6 +1,6 @@
 id,order,template,symbol,label,asset_class,status,note,registered
 G5-001,1,S0001,HYG,US high yield (HYG),bond,done,never tested systematic exploration,2026-12-25
-G5-002,2,S0001,USO,Oil (USO),commodity,queued,never tested: systematic exploration,2026-12-25
+G5-002,2,S0001,USO,Oil (USO),commodity,done,never tested: systematic exploration,2026-12-25
 G5-003,3,S0001,BTC-USD,Bitcoin,crypto,done,never tested systematic exploration,2026-12-25
 G5-004,4,S0001,^CRSLDX,Nifty 500,india,done,never tested systematic exploration,2026-12-25
 G5-005,5,S0001,FXI,China large caps (FXI),intl,queued,never tested: systematic exploration,2026-12-25
@@ -11,11 +11,11 @@ G5-009,9,S0001,THD,Thailand (THD),intl,queued,never tested: systematic explorati
 G5-010,10,S0001,EZA,South Africa (EZA),intl,queued,never tested: systematic exploration,2026-12-25
 G5-011,11,S0002,IEF,US 7-10y Treasuries (IEF),bond,queued,never tested: systematic exploration,2026-12-25
 G5-012,12,S0002,GLD,Gold (GLD),commodity,queued,never tested: systematic exploration,2026-12-25
-G5-013,13,S0002,BTC-USD,Bitcoin,crypto,queued,never tested: systematic exploration,2026-12-25
-G5-014,14,S0002,^CNXMNC,Nifty MNC,india,queued,never tested: systematic exploration,2026-12-25
+G5-013,13,S0002,BTC-USD,Bitcoin,crypto,done,never tested: systematic exploration,2026-12-25
+G5-014,14,S0002,^CNXMNC,Nifty MNC,india,done,never tested: systematic exploration,2026-12-25
 G5-015,15,S0002,EWY,South Korea (EWY),intl,queued,never tested: systematic exploration,2026-12-25
 G5-016,16,S0002,VNQ,US real estate (VNQ),reit,queued,never tested: systematic exploration,2026-12-25
-G5-017,17,S0002,XLB,US Materials (XLB),us,queued,never tested: systematic exploration,2026-12-25
+G5-017,17,S0002,XLB,US Materials (XLB),us,done,never tested: systematic exploration,2026-12-25
 G5-018,18,S0002,EWH,Hong Kong (EWH),intl,queued,never tested: systematic exploration,2026-12-25
 G5-019,19,S0002,EEM,Emerging markets (EEM),intl,queued,never tested: systematic exploration,2026-12-25
 G5-020,20,S0002,EWD,Sweden (EWD),intl,queued,never tested: systematic exploration,2026-12-25

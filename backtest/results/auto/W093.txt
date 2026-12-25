@@ -1,0 +1,13 @@
+W093: WFSEL on Italy (EWI) (EWI), 1999-04-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 65%; switches/yr 5.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -46.5%     0.23
+buy & hold        4.4%  -70.4%     0.22
+strat 2022+      10.5%  -18.7%     0.46
+B&H 2022+        15.8%  -35.0%     0.61
+timing t 0.27 > 3.92 -> FAIL
+excess Sharpe 0.23 > B&H 0.22 -> PASS
+hold-out excess Sharpe 0.46 > B&H 0.61 -> FAIL
+MaxDD -46.5% at least 30% smaller than B&H -70.4% -> PASS
+VERDICT: FAIL

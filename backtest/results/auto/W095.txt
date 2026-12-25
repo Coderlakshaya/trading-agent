@@ -1,0 +1,13 @@
+W095: WFSEL on Singapore (EWS) (EWS), 1999-04-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 55%; switches/yr 9.0
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -42.7%     0.25
+buy & hold        6.9%  -63.8%     0.31
+strat 2022+      10.4%  -22.3%     0.49
+B&H 2022+         9.5%  -26.2%     0.38
+timing t -0.13 > 3.92 -> FAIL
+excess Sharpe 0.25 > B&H 0.31 -> FAIL
+hold-out excess Sharpe 0.49 > B&H 0.38 -> PASS
+MaxDD -42.7% at least 30% smaller than B&H -63.8% -> PASS
+VERDICT: FAIL

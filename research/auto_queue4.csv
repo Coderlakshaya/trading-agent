@@ -89,11 +89,11 @@ W087,87,WFSEL,^CNXCONSUM,Nifty Consumption,india,done,FAIL,2026-12-19
 W088,88,WFLOGIT,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-19
 W089,89,WFLOGIT,^NSEBANK,Nifty Bank,india,done,FAIL,2026-12-19
 W090,90,WFSEL,INDA,India MSCI (INDA),intl,done,FAIL,2026-12-19
-W091,91,WFSEL,^CNXENERGY,Nifty Energy,india,queued,,2026-12-19
-W092,92,WFSEL,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,queued,,2026-12-19
-W093,93,WFSEL,EWI,Italy (EWI),intl,queued,,2026-12-19
-W094,94,WFSEL,EWM,Malaysia (EWM),intl,queued,,2026-12-19
-W095,95,WFSEL,EWS,Singapore (EWS),intl,queued,,2026-12-19
+W091,91,WFSEL,^CNXENERGY,Nifty Energy,india,done,FAIL,2026-12-19
+W092,92,WFSEL,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026-12-19
+W093,93,WFSEL,EWI,Italy (EWI),intl,done,FAIL,2026-12-19
+W094,94,WFSEL,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-19
+W095,95,WFSEL,EWS,Singapore (EWS),intl,done,FAIL,2026-12-19
 W096,96,WFLOGIT,XLB,US Materials (XLB),us,queued,,2026-12-19
 W097,97,WFSEL,EPOL,Poland (EPOL),intl,queued,,2026-12-19
 W098,98,WFSEL,BTC-USD,Bitcoin,crypto,queued,,2026-12-19

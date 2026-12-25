@@ -1,0 +1,13 @@
+G5-002: S0001 on Oil (USO) (USO), 2006-10-16 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 52%; switches/yr 4.9
+                  CAGR   MaxDD  xSharpe
+strategy          4.7%  -66.0%     0.25
+buy & hold       -5.5%  -98.2%    -0.00
+strat 2022+       6.9%  -56.8%     0.25
+B&H 2022+        20.3%  -36.2%     0.57
+timing t 1.48 > 3.94 -> FAIL
+excess Sharpe 0.25 > B&H -0.00 -> PASS
+hold-out excess Sharpe 0.25 > B&H 0.57 -> FAIL
+MaxDD -66.0% at least 30% smaller than B&H -98.2% -> PASS
+VERDICT: FAIL

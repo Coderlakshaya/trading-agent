@@ -1,0 +1,13 @@
+W092: WFSEL on Nifty Financial Services (NIFTY_FIN_SERVICE.NS), 2014-11-03 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 78%; switches/yr 6.9
+                  CAGR   MaxDD  xSharpe
+strategy         14.7%  -17.7%     0.63
+buy & hold       12.7%  -43.5%     0.41
+strat 2022+       9.3%  -17.4%     0.30
+B&H 2022+        10.6%  -19.7%     0.36
+timing t 0.95 > 3.92 -> FAIL
+excess Sharpe 0.63 > B&H 0.41 -> PASS
+hold-out excess Sharpe 0.30 > B&H 0.36 -> FAIL
+MaxDD -17.7% at least 30% smaller than B&H -43.5% -> PASS
+VERDICT: FAIL

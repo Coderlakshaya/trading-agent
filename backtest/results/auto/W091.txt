@@ -1,0 +1,13 @@
+W091: WFSEL on Nifty Energy (^CNXENERGY), 2014-03-03 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 78%; switches/yr 7.8
+                  CAGR   MaxDD  xSharpe
+strategy         10.2%  -31.2%     0.33
+buy & hold       13.5%  -41.2%     0.45
+strat 2022+      11.6%  -20.1%     0.41
+B&H 2022+        10.1%  -33.3%     0.31
+timing t -0.31 > 3.92 -> FAIL
+excess Sharpe 0.33 > B&H 0.45 -> FAIL
+hold-out excess Sharpe 0.41 > B&H 0.31 -> PASS
+MaxDD -31.2% at least 30% smaller than B&H -41.2% -> FAIL
+VERDICT: FAIL
