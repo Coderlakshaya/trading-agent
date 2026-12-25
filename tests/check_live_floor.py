@@ -89,6 +89,55 @@ assert e["exit_why"] == "target" and abs(e["gross"] - 0.003) < 1e-12
 print("3. trade arithmetic: ok")
 
 
+import live_universe as uni                              # noqa: E402
+
+days = pd.bdate_range("2024-01-01", periods=400, tz="UTC")
+px = lambda k: pd.Series(100 * np.cumprod(1 + k * np.sin(np.arange(400) / 9) / 50 + 0.001 * k), index=days)          # noqa: E731
+r = uni.row(px(1))
+assert abs(r["day"] - (px(1).iloc[-1] / px(1).iloc[-2] - 1)) < 1e-5 and abs(r["month"] - (px(1).iloc[-1] / px(1).iloc[-22] - 1)) < 1e-5
+b = uni.breadth([{**r, "day": x, "trend": t} for x, t in ((0.01, "bull"), (-0.02, "bear"), (None, None))])
+assert (b["n"], b["bull"], b["bear"], b["day_up"], b["day_down"], b["day"]) == (3, 1, 1, 1, 1, -0.005)
+m = uni.links({"a": px(1), "b": px(1) * 3, "c": 1 / px(1)})["corr"]
+assert m[0][1] == 1 and m[0][2] < -0.95
+got = uni.refresh({}, lambda s, **k: {x: pd.DataFrame({"Close": px(1)}) for x in s[:-1]}, lambda d, t: False, T0)
+assert sum(v["all"]["n"] for v in got.values()) == uni.N_NAMES - 1              # one name without prices is left out, nothing breaks
+assert uni.refresh(got, lambda s, **k: {}, lambda d, t: True, T0) == got       # no prices at all: the old figures stay
+print("5. breadth and links: ok")
+
+
+o = {"date": "2026-12-24", "price": 99.0, "prev": 100.0}
+assert lb.today(98, 97, "2026-12-24", False, o) == (99.0, 99 / 100 - 1) and lb.today(98, 97, "2026-12-24", True, o) == (98, 98 / 100 - 1)
+assert lb.today(98, 97, "2026-12-25", True, o) == (98, 98 / 99 - 1) and lb.today(98, 97, "2026-12-24", True, None) == (98, 98 / 97 - 1)
+import live_candles as lc                               # noqa: E402
+
+bb = {s: lb.Bars(lb.closed_bars(fake(3000, i), lb.MARKETS[s][1], T0 + timedelta(days=99)), s) for i, s in enumerate(("BTC-USD", "SPY", "^NSEI"))}
+for s, x in bb.items():
+    for n in (1, 4, 16, 0):
+        df, ends, _ = lc.group(x, n)
+        assert df.High.max() == x.h.max() and df.Low.min() == x.l.min() and df.Close.iloc[-1] == x.c[-1] and df.Open.iloc[0] == x.o[0]
+        assert all(lb.session_time(a, x.desk).date() == lb.session_time(e - lb.BAR, x.desk).date() for a, e in zip(df.index.to_pydatetime(), ends))
+        assert len(df) == {1: len(x), 0: len(set(x.sess))}.get(n, len(df))
+same = {"BTC-USD": bb["BTC-USD"], "ETH-USD": lb.Bars(lb.closed_bars(fake(3000, 0), "Crypto", T0 + timedelta(days=99)), "ETH-USD")}
+c = lc.build(same)["BTC-USD"]["1 hour"]
+assert abs(c["change"] - (same["BTC-USD"].c[-1] / same["BTC-USD"].c[-5] - 1)) < 1e-5
+c = c["candles"]
+assert len(c) == lc.SHOW and all(x[7][0][0] == lc.SYMS.index("ETH-USD") for x in c if x[7]) and any(x[7] for x in c)       # a twin moves together
+asked = []
+nw = lc.news({}, bb, lambda q, r, n, when: asked.append(q) or [{"title": "x"}], bb["SPY"].t[-1])
+assert len(asked) == lc.NEWS_ROUND and all("after:" in q for q in asked)
+for s, x in bb.items():                                 # the words about the next trade must agree with the rule
+    for i in range(300, len(x) - 1):
+        for r in ("breakout", "scalp"):
+            say = lb.waiting(r, x, i, lb.new_trader())
+            d = lb.entry(r, x, i + 1) if x.sess[i] == x.sess[i + 1] and x.left[i] >= 60 else 0
+            if r == "breakout" and d:
+                level = float(say.split("above " if d > 0 else "below ")[1].split(",  ")[0].split(", sells")[0].split(": ")[0].replace(",", ""))
+                assert (x.c[i + 1] - level) * d > -0.01
+            if r == "scalp" and "sideways" not in say and d and lb.direction(x, i) == lb.direction(x, i + 1):
+                assert ("buys" in say) == (d > 0)
+print("6. charts and words: ok")
+
+
 def drive(stops, folder):
     """Run the orchestrator over fake prices, starting it afresh at every index in `stops`."""
     lf.DIR = Path(folder)
@@ -96,6 +145,7 @@ def drive(stops, folder):
     prices = {s: fake(1500, i) for i, s in enumerate(lb.MARKETS)}
     lf.Floor.headlines = lambda self, sym, now: []
     lf.Floor.world_news = lambda self, now: None
+    lc.news = lambda store, *a: store
     lf.Floor.download = lambda self, syms, **kw: {} if kw["interval"] == "1d" else {
         s: prices[s][prices[s].index <= self.now] for s in syms}
     f = lf.Floor()

@@ -1,11 +1,11 @@
-"""The orchestrator of the live practice floor: wakes each market's bots in market hours, logs what they see, looks up
+"""The orchestrator of Market Monitor: wakes each market's bots in market hours, logs what they see, looks up
 the news behind big moves, scores every bot and writes a daily report. Paper only: there is no order code here.
 
     python agent/live_floor.py              # run it (dashboard at http://localhost:8765); stop with Ctrl+C
     python agent/live_floor.py --once       # one round, no dashboard
     python agent/live_floor.py --cloud      # the same, as GitHub Actions runs it (.github/workflows/live-floor.yml)
     python agent/live_floor.py --status     # what the orchestrator would answer now
-Telegram: /floor, /floor report, /floor btc, /floor news, /floor ipo, /floor sectors, /floor pause btc, /floor resume btc
+Telegram: /floor, /floor report, /floor btc, /floor india (or us, europe, asia, crypto), /floor news, /floor ipo, /floor sectors, /floor pause btc, /floor resume btc
 Normally GitHub runs it and keeps its files on the live-floor branch. A copy run by hand on a computer writes to
 journal/live/ (git-ignored) and is separate. How it works: docs/LIVE_FLOOR.md
 """
@@ -24,7 +24,9 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "agent"), str(ROOT / "backtest")]
 import live_bots as lb  # noqa: E402
+import live_candles as lc  # noqa: E402
 import live_finance as fin  # noqa: E402
+import live_universe as uni  # noqa: E402
 
 DIR = ROOT / "journal" / "live"
 STATE, EVENTS, DATA = DIR / "state.json", DIR / "events.jsonl", DIR / "data.json"
@@ -323,6 +325,25 @@ class Floor:
             self.world_news(now)
         except Exception as e:
             print("news failed:", e)
+        try:
+            old = _read(STATE.with_name("stocks.json"), {})
+            new = uni.refresh(old, self.download, lb.is_open, now)
+            if new:
+                _write(STATE.with_name("stocks.json"), new)
+                self.st["breadth"] = {r: {"at": v["at"], "all": v["all"], "sectors": v["sectors"]} for r, v in new.items()}
+            got = self.download(list(lb.MARKETS), period="10d", interval="1d")
+            for s in got:
+                c = got[s]["Close"].dropna()
+                if len(c) > 1:
+                    self.st.setdefault("official", {})[s] = {"date": c.index[-1].date().isoformat(), "price": float(c.iloc[-1]), "prev": float(c.iloc[-2])}
+        except Exception as e:
+            print("breadth failed, keeping the last figures:", type(e).__name__, e)
+        try:
+            _write(STATE.with_name("candles.json"), lc.build(self.bars, _read(STATE.with_name("candles.json"), {})))
+            import market_journal
+            _write(STATE.with_name("news.json"), lc.news(_read(STATE.with_name("news.json"), {}), self.bars, market_journal.rss, now))
+        except Exception as e:
+            print("charts failed, keeping the last ones:", type(e).__name__, e)
         self.last_round = now
         n = len(self.new)
         self.flush()
@@ -332,11 +353,15 @@ class Floor:
 
     def daily(self, now):
         """Once a day: the long-term direction from daily candles, and a fresh 60-day study of every pattern and trader."""
+        closes = {}
         for s, x in self.download(list(lb.MARKETS), period="15y", interval="1d").items():
             local = lb.session_time(now, lb.MARKETS[s][1]).date()
             c = x["Close"][[d.date() < local for d in x.index]]
+            closes[s] = c
             if len(c) >= 200 and s in self.st["markets"]:
                 self.st["markets"][s].update(fin.long_view(c, lb.MARKETS[s][1] == "Crypto"))
+        if len(closes) == len(lb.MARKETS):
+            self.st["links"] = uni.links(closes)
         import market_journal
         rows = fin.sectors(self.download, market_journal.WATCH)
         if rows:
@@ -427,16 +452,20 @@ class Floor:
             age = now - datetime.fromisoformat(m["last"])
             opened = lb.is_open(desk, now)
             status = "closed" if not opened else "live" if age < timedelta(minutes=75) else "no new prices"
-            mk.append({"sym": s, "name": name, "desk": desk, "status": status, "price": m["price"], "change": m["price"] / m["prev"] - 1,
+            price, change = lb.today(m["price"], m["prev"], lb.session_time(datetime.fromisoformat(m["last"]), desk).date().isoformat(),
+                                     status == "live", self.st.get("official", {}).get(s))
+            mk.append({"sym": s, "name": name, "desk": desk, "status": status, "price": price, "change": change,
                        "dir": m["dir"], "since": m["dir_since"], **{k: m.get(k) for k in ("day_dir", "day_since", "strip", "chg", "odds")}, "reading": self.reading(s), "spark": m["spark"], "spark_t": m.get("spark_t"),
                        "last": m["last"], "paused": s in paused, "benched": [r for r in lb.TRADERS if self.benched(r, s)],
                        "open": [{"bot": r, **t["pos"], "now": t["pos"]["dir"] * (m["price"] / t["pos"]["entry"] - 1)}
-                                for r, t in m["traders"].items() if t["pos"]]})
+                                for r, t in m["traders"].items() if t["pos"]],
+                       "waiting": {r: lb.waiting(r, self.bars[s], len(self.bars[s]) - 1, t) for r, t in m["traders"].items()} if s in self.bars else {}})
         feed = sorted((e for e in self.events), key=lambda e: e["t"])[-150:][::-1]
         return {"at": now.isoformat(), "started": self.st["started"], "bots": lb.N_BOTS, "every": EVERY, "markets": mk, "feed": feed,
                 "names": {s: m[0] for s, m in lb.MARKETS.items()}, "account": self.account(), "trades": len(self.trades()),
                 "live": live, "patterns_live": pat, "pattern_info": lb.PATTERNS, "study": self.st.get("study"),
-                "worth": self.worth_testing(), "world": self.st.get("world"), "ipos": self.st.get("ipos"), "sectors": self.st.get("sectors"), "reports": self.st["reports"][-14:]}
+                "worth": self.worth_testing(), "world": self.st.get("world"), "ipos": self.st.get("ipos"), "sectors": self.st.get("sectors"),
+                "breadth": self.st.get("breadth"), "links": self.st.get("links"), "names_watched": uni.N_NAMES, "reports": self.st["reports"][-14:]}
 
     def text(self, arg=""):
         """The orchestrator's answer to /floor."""
@@ -461,6 +490,8 @@ class Floor:
         if p and p[0].lower() == "report":
             return self.report(now - timedelta(hours=24), now)[:3800]
         d = _read(DATA, None) or self.snapshot(now)
+        if p and p[0].lower() in [r.lower().split()[0] for r in uni.UNIVERSE] and len(p) == 1 and d.get("breadth"):
+            return breadth_text(next(r for r in uni.UNIVERSE if r.lower().split()[0] == p[0].lower()), d)
         if p and p[0].lower() in ("news", "ipo", "ipos", "sectors"):
             return desk_text(p[0].lower(), d)
         age = (now - datetime.fromisoformat(d["at"])).total_seconds() / 60
@@ -493,6 +524,17 @@ def odds_text(m):
     word = {"bull": "bullish", "bear": "bearish", "sideways": "sideways"}[m["day_dir"]]
     return (f"Measured odds: when the daily trend was {word} like now, it was higher a month later {o['up']:.0%} of the time "
             f"(any day: {o['normal']:.0%}); worst month {o['worst']:+.0%}. Past only, not a promise.")
+
+
+def breadth_text(region, d):
+    b = d["breadth"].get(region)
+    if not b:
+        return f"{region}: no data yet."
+    a = b["all"]
+    L = [f"{region}: {a['bull']} of {a['n']} bullish, {a['bear']} bearish on the daily chart. Last day: {a['day_up']} up, {a['day_down']} down, average {a['day']:+.2%}."]
+    L += [f"- {g}: {s['day']:+.2%} on the day, {s['month']:+.1%} in a month, {s['bull']} of {s['n']} bullish"
+          for g, s in sorted(b["sectors"].items(), key=lambda x: -(x[1]["day"] or 0)) if s["day"] is not None and s["month"] is not None]
+    return "\n".join(L)
 
 
 def desk_text(what, d):
@@ -532,10 +574,11 @@ def describe(e):
 # ---------- running ----------
 
 class Web(BaseHTTPRequestHandler):
-    """Read-only, this computer only, and only these two addresses."""
+    """Read-only, this computer only, and only these addresses."""
 
     def do_GET(self):
-        path, kind = {"/": (PAGE, "text/html"), "/data.json": (DATA, "application/json")}.get(self.path.split("?")[0], (None, None))
+        path, kind = {"/": (PAGE, "text/html"), **{f"/{n}.json": (STATE.with_name(f"{n}.json"), "application/json")
+                                                                  for n in ("data", "stocks", "candles", "news")}}.get(self.path.split("?")[0], (None, None))
         if not path or not path.exists():
             self.send_error(404)
             return
@@ -571,7 +614,7 @@ def run():
     try:
         web = ThreadingHTTPServer(("127.0.0.1", PORT), Web)      # also stops a second copy from running
     except OSError:
-        sys.exit(f"Port {PORT} is busy: the practice floor is probably running already. See http://localhost:{PORT}")
+        sys.exit(f"Port {PORT} is busy: Market Monitor is probably running already. See http://localhost:{PORT}")
     threading.Thread(target=web.serve_forever, daemon=True).start()
     print(f"Practice floor: {lb.N_BOTS} bots on {len(lb.MARKETS)} markets. Paper only. Dashboard: http://localhost:{PORT}  (Ctrl+C stops it)")
     floor = Floor()

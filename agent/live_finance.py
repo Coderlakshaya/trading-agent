@@ -1,4 +1,4 @@
-"""The finance agent and the IPO agent of the live practice floor.
+"""The finance agent and the IPO agent of Market Monitor.
 
 - topics:   headlines on banks, big companies, new technology, growing industries, central banks and mutual funds (Google News)
 - sectors:  which industries really rose or fell over a month and a year (prices, not opinions)

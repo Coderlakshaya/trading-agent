@@ -18,6 +18,9 @@ A round is planned every 30 minutes ([live-floor.yml](../.github/workflows/live-
 | Scalp | 16 | Up to 10 trades a day with the market's direction, out at a small profit |
 | Finance | 1 | News on banks, companies, technology, industries, central banks and funds; which sectors really moved |
 | IPO | 1 | Open and announced IPOs from NSE |
+| Breadth | 6 | Trend and change of 580 names by market and sector: Nifty 100, S&P 100, FTSE 100, DAX, CAC 40, Hang Seng, 60 of the Nikkei 225, 25 commodities, 30 coins. Watched, not traded |
+| Links | 1 | Which of the 16 markets rose and fell in the same weeks over the last year |
+| Charts | 1 | Candles of 15 minutes, 1 hour, 4 hours and 1 day for the 16 markets, with patterns, markets that moved along and that day's headlines |
 
 "Bot" means a small set of rules, not a separate AI. None of them invents rules by itself.
 
@@ -35,6 +38,8 @@ A round is planned every 30 minutes ([live-floor.yml](../.github/workflows/live-
 - Prices come from a free feed and are 2 to 21 minutes late. This is far too slow for high-frequency trading.
 - GitHub often starts scheduled runs late and sometimes skips one. The next round works through every candle since the last one (up to 60 days back), so the trades are the same; they are only written down later. News is not looked up for moves older than 3 hours.
 - Indices cannot be bought directly, and short selling has rules and costs that the paper trades ignore.
+- The lists of companies were read in December 2026 and do not follow later index changes. Companies have daily figures only; the shorter candles are for the 16 markets.
+- Headlines for older days fill in a few per round, back to 45 days. "Moved together" says nothing about which market leads.
 - Holidays are not known in advance: the market shows "no new prices".
 - Headlines are possible reasons for a move, never proven ones.
 - "Up a month later" is a count from the past. When it is close to the figure for any day, the trend adds nothing.

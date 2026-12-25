@@ -14,7 +14,7 @@ CLI:
   python agent/assistant.py serve                    # Telegram bot + daily check
 Telegram: /trade <sym> buy [capital] [risk%] /bought /sold /review   (Trade Co-pilot)
           /goal <target> <years> [have] /harvest   (investor autopilot)
-          /floor [market | report | news | ipo | sectors | pause <market> | resume <market>]   (live practice floor)
+          /floor [market | report | news | ipo | sectors | pause <market> | resume <market>]   (Market Monitor)
           /agents /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
 """
@@ -221,7 +221,7 @@ def handle(text: str, cfg_loader) -> str:
         sys.path.insert(0, str(ROOT / "backtest"))
         import swarm
         return swarm.status_text()
-    if cmd == "/floor":                                       # orchestrator of the live practice floor
+    if cmd == "/floor":                                       # orchestrator of Market Monitor
         import live_floor
         if CLOUD:
             live_floor.use_cloud_copy()

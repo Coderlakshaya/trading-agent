@@ -1,4 +1,4 @@
-"""The bots of the live practice floor: 7 for each of 16 markets (112 in all). Rules only, no orders, no real money.
+"""The trading and watching agents of Market Monitor: 7 for each of 16 markets (112 in all). Rules only, no orders, no real money.
 
 Per market, on closed 15-minute candles:
   direction   bull, bear or sideways, from where the price is against its 50- and 200-candle averages
@@ -58,7 +58,7 @@ MARKETS = {  # symbol: (name, desk, news search, news region)
     "BTC-USD": ("Bitcoin", "Crypto", "bitcoin price", "US"),
     "ETH-USD": ("Ethereum", "Crypto", "ethereum price", "US"),
 }
-N_BOTS = len(MARKETS) * len(ROLES) + 2      # plus the finance agent and the IPO agent (live_finance.py)
+N_BOTS = len(MARKETS) * len(ROLES) + 10     # plus finance and IPO (live_finance.py), 6 breadth agents and links (live_universe.py), charts (live_candles.py)
 PATTERNS = {  # name: (expected direction, plain meaning)
     "Bullish engulfing": (1, "a green candle swallows the red one before it"),
     "Bearish engulfing": (-1, "a red candle swallows the green one before it"),
@@ -212,6 +212,51 @@ def entry(role, b, i):
         way = {"bull": 1, "bear": -1}.get(direction(b, i), 0)
         return way if (c[i] - b.o[i]) * way > 0 else 0
     return 0
+
+
+def waiting(role, b, i, st):
+    """In words: what this trader does next, given candle i. It describes the rule in `entry` and decides nothing."""
+    pr = lambda x: f"{x:,.2f}"                                                    # noqa: E731
+    if st["pos"]:
+        return "In a trade. It gets out at its target, at its stop, or at the end of the day."
+    if st["pending"]:
+        return f"Signal found: it {'buys' if st['pending']['dir'] > 0 else 'sells short'} when the next candle opens."
+    if st["sess"] == b.sess[i] and st["n"] >= MAX_TRADES[role]:
+        return f"Done for today: it already took its {MAX_TRADES[role]} trades."
+    if b.left[i] < 60:
+        return "Too close to the end of the day for a new trade."
+    if role == "breakout":
+        if b.k[i] < 3:
+            return "Waits until the first hour is over, to know its high and low."
+        s = i - b.k[i]
+        hi, lo = b.h[s:s + 4].max(), b.l[s:s + 4].min()
+        where = "above that range now" if b.c[i] > hi else "below that range now" if b.c[i] < lo else "inside that range now"
+        return f"Buys if a candle crosses above {pr(hi)}, sells short if one crosses below {pr(lo)}: the first hour's high and low. The price is {where}."
+    if role == "dip":
+        m, sd = b.sma[20][i], b.sd20[i]
+        if not sd > 0:
+            return "Needs more candles first."
+        return f"Buys if the price drops unusually far, to about {pr(m - 2 * sd)}. Sells short if it jumps to about {pr(m + 2 * sd)}."
+    if role == "trend":
+        d = b.sma[10][i] - b.sma[40][i]
+        if math.isnan(d):
+            return "Needs more candles first."
+        return (f"Its fast average is {'above' if d > 0 else 'below'} its slow one by {abs(d) / b.c[i]:.2%}. "
+                f"{'Sells short' if d > 0 else 'Buys'} when they cross.")
+    way = direction(b, i)
+    return ("The 15-minute trend is sideways, so it stays out." if way == "sideways" else
+            f"The 15-minute trend is {way}ish: it {'buys after the next green' if way == 'bull' else 'sells short after the next red'} candle.")
+
+
+def today(price, prev, sess, live, official):
+    """Price and today's change against the official close. The last 15-minute candle misses the closing auction, so it can differ."""
+    if official and official["date"] >= sess:
+        if not live:
+            return official["price"], official["price"] / official["prev"] - 1
+        prev = official["prev"] if official["date"] == sess else prev
+    elif official:
+        prev = official["price"]
+    return price, price / prev - 1
 
 
 def new_trader():
