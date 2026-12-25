@@ -1,0 +1,28 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+G6-001,1,S0007,SPY,S&P 500 (SPY),us,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-002,2,S0007,QQQ,Nasdaq-100 (QQQ),us,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-003,3,S0007,DIA,Dow 30 (DIA),us,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-004,4,S0007,EWU,UK (EWU),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-005,5,S0007,EWG,Germany (EWG),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-006,6,S0007,EWQ,France (EWQ),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-007,7,S0007,EWA,Australia (EWA),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-008,8,S0007,EWC,Canada (EWC),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-009,9,S0007,EWL,Switzerland (EWL),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-010,10,S0007,EWN,Netherlands (EWN),intl,queued,Forced or nervous selling inside an uptrend pays buyers who supply liquidity; tests whether that premium also exists over weeks,2026-12-25
+G6-011,11,S0008,DBC,Commodities (DBC),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
+G6-012,12,S0008,USO,Oil (USO),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
+G6-013,13,S0008,DBA,Agriculture (DBA),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
+G6-014,14,S0008,SLV,Silver (SLV),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
+G6-015,15,S0008,GLD,Gold (GLD),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
+G6-016,16,S0008,BTC-USD,Bitcoin,crypto,queued,"Bitcoin's supply cannot respond to price and new buyers tend to arrive in waves, so big moves may persist",2026-12-25
+G6-017,17,S0009,^CNXMETAL,Nifty Metal,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-018,18,S0009,^CNXREALTY,Nifty Realty,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-019,19,S0009,^CNXPSUBANK,Nifty PSU Bank,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-020,20,S0009,^CNXINFRA,Nifty Infrastructure,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-021,21,S0009,^CNXAUTO,Nifty Auto,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-022,22,S0009,^CNXPSE,Nifty PSE,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
+G6-023,23,S0010,XLP,US Consumer staples (XLP),us,queued,"In defensive sectors during calm markets, a sharp drop is more often flow than news, so it should reverse",2026-12-25
+G6-024,24,S0010,XLU,US Utilities (XLU),us,queued,"In defensive sectors during calm markets, a sharp drop is more often flow than news, so it should reverse",2026-12-25
+G6-025,25,S0010,XLV,US Health care (XLV),us,queued,"In defensive sectors during calm markets, a sharp drop is more often flow than news, so it should reverse",2026-12-25
+G6-026,26,S0010,^CNXFMCG,Nifty FMCG,india,queued,"In defensive sectors during calm markets, a sharp drop is more often flow than news, so it should reverse",2026-12-25
+G6-027,27,S0010,^CNXPHARMA,Nifty Pharma,india,queued,"In defensive sectors during calm markets, a sharp drop is more often flow than news, so it should reverse",2026-12-25

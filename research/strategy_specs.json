@@ -65,5 +65,54 @@
   "text": "Daily bars: hold while the 20-bar average is above the 100-bar average; else cash",
   "queue": 5,
   "registered": "2026-12-25"
+ },
+ "S0007": {
+  "spec": {
+   "entry": "dip",
+   "k": 2,
+   "lo": 10.0,
+   "x": 3,
+   "filter": "above200",
+   "tf": "W"
+  },
+  "text": "Weekly bars: buy when RSI(2) is below 10.0, sell after a close above the 3-bar average; only while the close is above its 40-bar average; else cash",
+  "queue": 6,
+  "registered": "2026-12-25"
+ },
+ "S0008": {
+  "spec": {
+   "entry": "breakout",
+   "n": 52,
+   "m": 26,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: buy on a close at a new 52-bar high, sell on a close at a new 26-bar low; else cash",
+  "queue": 6,
+  "registered": "2026-12-25"
+ },
+ "S0009": {
+  "spec": {
+   "entry": "breakout",
+   "n": 12,
+   "m": 6,
+   "filter": "none",
+   "tf": "M"
+  },
+  "text": "Monthly bars: buy on a close at a new 12-bar high, sell on a close at a new 6-bar low; else cash",
+  "queue": 6,
+  "registered": "2026-12-25"
+ },
+ "S0010": {
+  "spec": {
+   "entry": "zscore",
+   "n": 20,
+   "z": 2.0,
+   "filter": "lowvol",
+   "tf": "D"
+  },
+  "text": "Daily bars: buy when the close is 2.0 standard deviations below its 20-bar average, sell back at the average; only while volatility is below its 80th percentile of the past year; else cash",
+  "queue": 6,
+  "registered": "2026-12-25"
  }
 }
