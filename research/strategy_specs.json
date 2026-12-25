@@ -1,0 +1,69 @@
+{
+ "S0001": {
+  "spec": {
+   "entry": "momentum",
+   "n": 26,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: hold while the close is above its level 26 bars earlier; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ },
+ "S0002": {
+  "spec": {
+   "entry": "trend",
+   "n": 6,
+   "filter": "none",
+   "tf": "M"
+  },
+  "text": "Monthly bars: hold while the close is above its 6-bar average; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ },
+ "S0003": {
+  "spec": {
+   "entry": "momentum",
+   "n": 63,
+   "filter": "none",
+   "tf": "D"
+  },
+  "text": "Daily bars: hold while the close is above its level 63 bars earlier; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ },
+ "S0004": {
+  "spec": {
+   "entry": "trend",
+   "n": 20,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: hold while the close is above its 20-bar average; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ },
+ "S0005": {
+  "spec": {
+   "entry": "momentum",
+   "n": 6,
+   "filter": "none",
+   "tf": "M"
+  },
+  "text": "Monthly bars: hold while the close is above its level 6 bars earlier; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ },
+ "S0006": {
+  "spec": {
+   "entry": "cross",
+   "f": 20,
+   "s": 100,
+   "filter": "none",
+   "tf": "D"
+  },
+  "text": "Daily bars: hold while the 20-bar average is above the 100-bar average; else cash",
+  "queue": 5,
+  "registered": "2026-12-25"
+ }
+}
