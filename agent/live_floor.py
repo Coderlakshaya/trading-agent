@@ -1,0 +1,560 @@
+"""The orchestrator of the live practice floor: wakes each market's bots in market hours, logs what they see, looks up
+the news behind big moves, scores every bot and writes a daily report. Paper only: there is no order code here.
+
+    python agent/live_floor.py              # run it (dashboard at http://localhost:8765); stop with Ctrl+C
+    python agent/live_floor.py --once       # one round, no dashboard
+    python agent/live_floor.py --status     # what the orchestrator would answer now
+Telegram: /floor, /floor report, /floor btc, /floor news, /floor ipo, /floor sectors, /floor pause btc, /floor resume btc
+Everything it writes stays on this computer, in journal/live/ (git-ignored). How it works: docs/LIVE_FLOOR.md
+"""
+import argparse
+import json
+import os
+import sys
+import threading
+import time
+from datetime import datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "agent"), str(ROOT / "backtest")]
+import live_bots as lb  # noqa: E402
+import live_finance as fin  # noqa: E402
+
+DIR = ROOT / "journal" / "live"
+STATE, EVENTS, DATA, CONTROLS = DIR / "state.json", DIR / "events.jsonl", DIR / "data.json", DIR / "controls.json"
+PAGE = ROOT / "agent" / "live_dashboard.html"
+IST, UTC = ZoneInfo("Asia/Kolkata"), lb.UTC
+PORT = int(os.environ.get("FLOOR_PORT", "8765"))
+EVERY = 300                 # seconds between rounds
+FRESH = timedelta(hours=3)  # news is only looked up for moves this recent: later headlines would not explain them
+BENCH_N = 30                # live trades before the orchestrator judges a trader bot
+ARROW = {1: "up", -1: "down"}
+
+
+def _read(path, default):
+    try:
+        return json.loads(path.read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def _write(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, default=str))
+    tmp.replace(path)
+
+
+def load_events():
+    seen, out = set(), []
+    if EVENTS.exists():
+        for line in EVENTS.read_text().splitlines():
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:                   # a line cut short by a crash
+                continue
+            if e["id"] not in seen:
+                seen.add(e["id"])
+                out.append(e)
+    return out
+
+
+def ist(t):
+    return datetime.fromisoformat(t).astimezone(IST)
+
+
+def find_market(text):
+    q = text.strip().lower()
+    alias = {"btc": "BTC-USD", "eth": "ETH-USD", "oil": "CL=F", "banknifty": "^NSEBANK", "sensex": "^NSEI", "nasdaq": "QQQ"}
+    if q in alias:
+        return alias[q]
+    hits = [s for s, m in lb.MARKETS.items() if q and (q in s.lower() or q in m[0].lower())]
+    return hits[0] if hits else None
+
+
+# ---------- the orchestrator ----------
+
+class Floor:
+    def __init__(self):
+        self.st = _read(STATE, {"started": None, "markets": {}, "reports": []})
+        self.events = load_events()
+        self.ids = {e["id"] for e in self.events}
+        self.new = []
+        self.bars = {}
+        self.news_at = {}
+        self.last_round = None
+
+    # --- data and news ---
+
+    def download(self, symbols, **kw):
+        import yfinance as yf
+        d = yf.download(symbols, group_by="ticker", progress=False, threads=True, auto_adjust=True, **kw)
+        out = {}
+        for s in symbols:
+            try:
+                x = d[s].dropna(subset=["Close"])
+            except KeyError:
+                continue
+            if len(x):
+                out[s] = x
+        return out
+
+    def headlines(self, sym, now):
+        """Up to 3 headlines, at most one lookup per market per hour."""
+        if sym in self.news_at and now - self.news_at[sym] < timedelta(hours=1):
+            return self.st["markets"][sym].get("news", [])
+        import market_journal
+        self.news_at[sym] = now
+        _, _, q, region = lb.MARKETS[sym]
+        n = self.st["markets"][sym]["news"] = market_journal.rss(q, region, 3)
+        return n
+
+    def world_news(self, now):
+        w = self.st.get("world", {})
+        if w and now - datetime.fromisoformat(w["at"]) < timedelta(hours=1):
+            return
+        import market_journal
+        items = fin.topics(market_journal.rss)
+        if items:
+            self.st["world"] = {"at": now.isoformat(), "items": items}
+        try:
+            self.st["ipos"] = {"at": now.isoformat(), "items": fin.ipos()}
+        except Exception as e:                             # the old list stays, with its date
+            print("IPO list failed:", type(e).__name__)
+
+    # --- logging ---
+
+    def log(self, sym, e):
+        e = {"sym": sym, **e}
+        e["id"] = "|".join(str(e.get(k, "")) for k in ("sym", "type", "bot", "t", "name"))
+        if e["id"] not in self.ids:
+            self.ids.add(e["id"])
+            self.events.append(e)
+            self.new.append(e)
+
+    def flush(self):
+        DIR.mkdir(parents=True, exist_ok=True)
+        with EVENTS.open("a") as f:
+            for e in sorted(self.new, key=lambda e: e["t"]):
+                f.write(json.dumps(e) + "\n")
+        self.new = []
+        _write(STATE, self.st)
+
+    # --- one market, one candle at a time ---
+
+    def market(self, sym, b, now, paused):
+        ms = self.st["markets"]
+        if sym not in ms:                                  # first time: start from now, history is not counted as live
+            i = j = len(b) - 1
+            while j and lb.direction(b, j - 1) == lb.direction(b, i):
+                j -= 1
+            ms[sym] = {"last": b.t[i].isoformat(), "dir": lb.direction(b, i), "dir_since": b.t[j].isoformat(), "waiting": [],
+                       "traders": {r: lb.new_trader() for r in lb.TRADERS}, "diary": b.sess[i], "news": []}
+        m = ms[sym]
+        for r in lb.TRADERS:
+            m["traders"].setdefault(r, lb.new_trader())
+        last = datetime.fromisoformat(m["last"])
+        for i in range(len(b)):
+            if b.t[i] <= last:
+                continue
+            t = b.t[i].isoformat()
+            late = now - b.t[i] > FRESH
+            d = lb.direction(b, i)
+            if d != m["dir"]:
+                self.log(sym, {"type": "direction", "bot": "direction", "t": t, "from": m["dir"], "to": d, "price": b.c[i]})
+                m.update(dir=d, dir_since=t)
+            for p in lb.patterns(b, i):
+                self.log(sym, {"type": "pattern", "bot": "candles", "t": t, "name": p, "dir": lb.PATTERNS[p][0], "price": b.c[i]})
+                m["waiting"].append({"t": t, "name": p})
+            z = lb.big_move(b, i)
+            if z:
+                also = [lb.MARKETS[s][0] for s, x in self.bars.items() if s != sym and self._same_way(x, b.t[i], z)]
+                self.log(sym, {"type": "move", "bot": "moves", "t": t, "ret": b.c[i] / b.o[i] - 1, "z": z, "price": b.c[i], "also": also,
+                               "late": late, "news": [] if late else self.headlines(sym, now)})
+            for r in lb.TRADERS:
+                for e in lb.step(m["traders"][r], r, b, i):
+                    if e["type"] == "trade":
+                        e["counted"] = not self.benched(r, sym)
+                    self.log(sym, {**e, "late": late})
+                if sym in paused:
+                    m["traders"][r]["pending"] = None
+            m["last"] = t
+        self.outcomes(sym, b)
+        self.diary(sym, b, now)
+        n = len(b)
+        m.update(price=b.c[-1], prev=next((b.c[j] for j in range(n - 1, -1, -1) if b.sess[j] != b.sess[-1]), b.o[0]),
+                 spark=[round(float(x), 6) for x in b.c[-60:]], sess=b.sess[-1])
+
+    @staticmethod
+    def _same_way(x, t, z):
+        try:
+            j = x.t.index(t)
+        except ValueError:
+            return False
+        return abs(x.z[j]) >= 2 and x.z[j] * z > 0
+
+    def outcomes(self, sym, b):
+        """Go back to each pattern an hour later and write down whether it did what the textbook says."""
+        m, keep = self.st["markets"][sym], []
+        at = {t: i for i, t in enumerate(b.t)}
+        for w in m["waiting"]:
+            i = at.get(datetime.fromisoformat(w["t"]))
+            if i is None:
+                continue
+            r = lb.outcome(b, i)
+            if r is not None:
+                self.log(sym, {"type": "outcome", "bot": "candles", "t": w["t"], "name": w["name"], "ret": r,
+                               "right": bool(r * lb.PATTERNS[w["name"]][0] > 0)})
+            elif len(b) <= i + lb.HOLD and b.sess[-1] == b.sess[i]:
+                keep.append(w)                             # the hour is not over yet
+        m["waiting"] = keep
+
+    def diary(self, sym, b, now):
+        """One entry per finished session: where it went, when, the biggest candle, and the headlines of that day."""
+        m, desk = self.st["markets"][sym], b.desk
+        done = sorted(set(b.sess))
+        over = desk != "Crypto" and not lb.is_open(desk, now) and now - b.t[-1] > timedelta(hours=1)
+        if not over:
+            done = done[:-1]
+        for s in done:
+            if s <= m["diary"]:
+                continue
+            ix = [i for i in range(len(b)) if b.sess[i] == s]
+            i0, i1 = ix[0], ix[-1]
+            prev = b.c[i0 - 1] if i0 else b.o[i0]
+            hi, lo = max(ix, key=lambda i: b.h[i]), min(ix, key=lambda i: b.l[i])
+            big = max(ix, key=lambda i: abs(b.c[i] / b.o[i] - 1))
+            end = b.t[i1] + lb.BAR
+            self.log(sym, {"type": "diary", "bot": "orchestrator", "t": end.isoformat(), "name": s, "ret": b.c[i1] / prev - 1,
+                           "gap": b.o[i0] / prev - 1, "high_t": b.t[hi].isoformat(), "low_t": b.t[lo].isoformat(),
+                           "big_t": b.t[big].isoformat(), "big": b.c[big] / b.o[big] - 1,
+                           "news": self.headlines(sym, now) if now - end < timedelta(hours=8) else []})
+            m["diary"] = s
+
+    def leftovers(self, now):
+        """A half day can end with a trade open: close it at the last price seen once the market is shut."""
+        for sym, m in self.st["markets"].items():
+            desk, end = lb.MARKETS[sym][1], datetime.fromisoformat(m["last"]) + lb.BAR
+            if lb.is_open(desk, now) or now - end < timedelta(hours=2):
+                continue
+            for r, t in m["traders"].items():
+                t["pending"] = None
+                if t["pos"] and "price" in m:
+                    e = lb._close(t, sym, r, m["price"], end, "session ended")
+                    self.log(sym, {**e, "counted": not self.benched(r, sym), "late": now - end > FRESH})
+
+    # --- scoring: how the orchestrator learns which bots to trust ---
+
+    def trades(self, role=None, sym=None):
+        return [e for e in self.events if e["type"] == "trade" and role in (None, e["bot"]) and sym in (None, e["sym"])]
+
+    def benched(self, role, sym):
+        s = lb.stats([e["net"] for e in self.trades(role, sym)])
+        return s["n"] >= BENCH_N and s["avg"] < 0
+
+    def worth_testing(self):
+        """Only what held up on the 60-day history AND in at least 30 live cases. Usually empty, and that is the point."""
+        out, hist = [], self.st.get("study") or {}
+        for kind, key in (("traders", "bot"), ("patterns", "name")):
+            for name, v in hist.get(kind, {}).items():
+                for sym, s in v["by"].items():
+                    if s["verdict"] != "worth a real test":
+                        continue
+                    live = ([e["net"] for e in self.trades(name, sym)] if key == "bot" else
+                            [e["ret"] * lb.PATTERNS[name][0] - lb.DESKS[lb.MARKETS[sym][1]]["cost"] for e in self.events
+                             if e["type"] == "outcome" and e["sym"] == sym and e["name"] == name])
+                    ls = lb.stats(live)
+                    out.append({"what": name, "sym": sym, "history": s, "live": ls, "ready": ls["n"] >= 30 and ls["avg"] > 0})
+        return out
+
+    # --- the round ---
+
+    def round(self, now=None):
+        now = now or datetime.now(UTC)
+        first = self.last_round is None or now - self.last_round > timedelta(minutes=30)      # just started, or the laptop slept
+        awake = [d for d in lb.DESKS if first or lb.is_open(d, now) or lb.is_open(d, now - timedelta(minutes=60))]
+        syms = [s for s, m in lb.MARKETS.items() if m[1] in awake]
+        raw = self.download(syms, period="60d", interval="15m")
+        if not raw:
+            raise RuntimeError("no prices came back (internet or Yahoo problem)")
+        self.st["started"] = self.st["started"] or now.isoformat()
+        for s, x in raw.items():
+            df = lb.closed_bars(x, lb.MARKETS[s][1], now)
+            if len(df) > 250:
+                self.bars[s] = lb.Bars(df, s)
+        paused = _read(CONTROLS, {}).get("paused", [])
+        for s in raw:
+            if s in self.bars:
+                self.market(s, self.bars[s], now, paused)
+        self.leftovers(now)
+        today = now.date().isoformat()
+        if self.st.get("daily_at") != today:
+            try:
+                self.daily(now)
+                self.st["daily_at"] = today
+            except Exception as e:
+                print("daily part failed, will retry:", e)
+        try:
+            self.world_news(now)
+        except Exception as e:
+            print("news failed:", e)
+        self.last_round = now
+        n = len(self.new)
+        self.flush()
+        self.reports(now)
+        _write(DATA, self.snapshot(now))
+        return n, awake
+
+    def daily(self, now):
+        """Once a day: the long-term direction from daily candles, and a fresh 60-day study of every pattern and trader."""
+        for s, x in self.download(list(lb.MARKETS), period="15y", interval="1d").items():
+            local = lb.session_time(now, lb.MARKETS[s][1]).date()
+            c = x["Close"][[d.date() < local for d in x.index]]
+            if len(c) >= 200 and s in self.st["markets"]:
+                self.st["markets"][s].update(fin.long_view(c, lb.MARKETS[s][1] == "Crypto"))
+        import market_journal
+        rows = fin.sectors(self.download, market_journal.WATCH)
+        if rows:
+            self.st["sectors"] = {"at": now.isoformat(), "items": rows}
+        if len(self.bars) == len(lb.MARKETS) or "study" not in self.st:
+            self.st["study"] = {**lb.study(self.bars), "at": now.isoformat(), "markets": len(self.bars)}
+
+    # --- what people see ---
+
+    def reports(self, now):
+        """A report for each day that ended at 3:00 AM India time, after the US close."""
+        end = now.astimezone(IST).replace(hour=3, minute=0, second=0, microsecond=0)
+        if now.astimezone(IST) < end + timedelta(minutes=20):
+            end -= timedelta(days=1)
+        name = (end - timedelta(days=1)).date().isoformat()
+        if name in self.st["reports"] or ist(self.st["started"]) >= end:
+            return
+        (DIR / "reports").mkdir(parents=True, exist_ok=True)
+        (DIR / "reports" / f"{name}.md").write_text(self.report(end - timedelta(days=1), end))
+        self.st["reports"].append(name)
+        _write(STATE, self.st)
+
+    def report(self, start, end):
+        ev = [e for e in self.events if start <= datetime.fromisoformat(e["t"]) < end]
+        by = lambda k: [e for e in ev if e["type"] == k]                                      # noqa: E731
+        tr, oc = by("trade"), by("outcome")
+        s = lb.stats([e["net"] for e in tr])
+        gross = sum(e["gross"] for e in tr) / len(tr) if tr else 0
+        L = [f"# Practice floor report, {start.astimezone(IST):%d %b %Y}", "",
+             f"{len(by('pattern'))} candle patterns, {len(by('move'))} unusual moves, {len(tr)} paper trades.", ""]
+        if tr:
+            L += [f"Trades: {s['hit']:.0%} won after costs. Average {gross:+.3%} before costs, {s['avg']:+.3%} after.",
+                  f"Practice account: {sum(e['account'] for e in tr if e.get('counted', True)):+.2%}.", ""]
+            for r in lb.TRADERS:
+                x = lb.stats([e["net"] for e in tr if e["bot"] == r])
+                if x["n"]:
+                    L.append(f"- {r}: {x['n']} trades, {x['hit']:.0%} won, average {x['avg']:+.3%} after costs")
+            L.append("")
+        if oc:
+            L += [f"Candle patterns were right {sum(e['right'] for e in oc)} of {len(oc)} times an hour later "
+                  "(a coin toss gives about half).", ""]
+        if by("diary"):
+            L.append("## How each market went")
+            for e in by("diary"):
+                L.append(f"- **{lb.MARKETS[e['sym']][0]}** {e['ret']:+.2%} (opened {e['gap']:+.2%}); high at {ist(e['high_t']):%H:%M}, low at "
+                         f"{ist(e['low_t']):%H:%M}, biggest candle {e['big']:+.2%} at {ist(e['big_t']):%H:%M} IST")
+                L += [f"  - {h['title']} ({h['source']})" for h in e["news"][:2]]
+            L.append("")
+        if by("move"):
+            L.append("## Unusual moves and what the news said")
+            for e in by("move")[-15:]:
+                L.append(f"- {ist(e['t']):%H:%M} {lb.MARKETS[e['sym']][0]} {e['ret']:+.2%} in 15 minutes"
+                         + (f", together with {', '.join(e['also'])}" if e["also"] else ""))
+                L += [f"  - {h['title']} ({h['source']})" for h in e["news"][:2]]
+            L.append("")
+        L.append("Headlines are from the same time. They are possible reasons, not proven ones.")
+        return "\n".join(L)
+
+    def account(self):
+        return sum(e["account"] for e in self.trades() if e.get("counted", True))
+
+    def reading(self, sym):
+        """How far the market's own bots agree. A description, not a forecast."""
+        m = self.st["markets"][sym]
+        a, d = m["dir"], m.get("day_dir", "sideways")
+        if a == d != "sideways":
+            return f"{'Up' if a == 'bull' else 'Down'} on both 15-minute and daily charts"
+        if "sideways" in (a, d):
+            return "No clear direction" if a == d else f"Only the {'15-minute' if d == 'sideways' else 'daily'} chart is {'up' if 'bull' in (a, d) else 'down'}"
+        return "15-minute and daily charts disagree"
+
+    def snapshot(self, now):
+        paused, live, mk = _read(CONTROLS, {}).get("paused", []), {}, []
+        for r in lb.TRADERS:
+            t = self.trades(r)
+            live[r] = {**lb.stats([e["net"] for e in t]), "gross": sum(e["gross"] for e in t) / len(t) if t else 0,
+                       "gross_hit": sum(e["gross"] > 0 for e in t) / len(t) if t else 0}
+        pat = {p: {"n": 0, "right": 0} for p in lb.PATTERNS}
+        for e in self.events:
+            if e["type"] == "outcome":
+                pat[e["name"]]["n"] += 1
+                pat[e["name"]]["right"] += e["right"]
+        for s, (name, desk, _, _) in lb.MARKETS.items():
+            m = self.st["markets"].get(s)
+            if not m:
+                mk.append({"sym": s, "name": name, "desk": desk, "status": "no data"})
+                continue
+            age = now - datetime.fromisoformat(m["last"])
+            opened = lb.is_open(desk, now)
+            status = "closed" if not opened else "live" if age < timedelta(minutes=75) else "no new prices"
+            mk.append({"sym": s, "name": name, "desk": desk, "status": status, "price": m["price"], "change": m["price"] / m["prev"] - 1,
+                       "dir": m["dir"], "since": m["dir_since"], **{k: m.get(k) for k in ("day_dir", "day_since", "strip", "chg", "odds")}, "reading": self.reading(s), "spark": m["spark"],
+                       "last": m["last"], "paused": s in paused, "benched": [r for r in lb.TRADERS if self.benched(r, s)],
+                       "open": [{"bot": r, **t["pos"], "now": t["pos"]["dir"] * (m["price"] / t["pos"]["entry"] - 1)}
+                                for r, t in m["traders"].items() if t["pos"]]})
+        feed = sorted((e for e in self.events), key=lambda e: e["t"])[-150:][::-1]
+        return {"at": now.isoformat(), "started": self.st["started"], "bots": lb.N_BOTS, "every": EVERY, "markets": mk, "feed": feed,
+                "names": {s: m[0] for s, m in lb.MARKETS.items()}, "account": self.account(), "trades": len(self.trades()),
+                "live": live, "patterns_live": pat, "pattern_info": lb.PATTERNS, "study": self.st.get("study"),
+                "worth": self.worth_testing(), "world": self.st.get("world"), "ipos": self.st.get("ipos"), "sectors": self.st.get("sectors"), "reports": self.st["reports"][-14:]}
+
+    def text(self, arg=""):
+        """The orchestrator's answer to /floor."""
+        p = arg.split()
+        if p and p[0].lower() in ("pause", "resume"):
+            sym = find_market(" ".join(p[1:]))
+            if not sym:
+                return f"Which market? e.g. /floor {p[0]} btc"
+            c = _read(CONTROLS, {})
+            c["paused"] = sorted((set(c.get("paused", [])) | {sym}) if p[0].lower() == "pause" else set(c.get("paused", [])) - {sym})
+            _write(CONTROLS, c)
+            return (f"{lb.MARKETS[sym][0]}: " + ("no new paper trades from the next round. Open ones still finish." if p[0].lower() == "pause"
+                                                else "its traders are back at work."))
+        if not self.st["started"]:
+            return "The practice floor has not run yet. Start it on the laptop: python agent/live_floor.py"
+        now = datetime.now(UTC)
+        if p and p[0].lower() == "report":
+            return self.report(now - timedelta(hours=24), now)[:3800]
+        d = _read(DATA, None) or self.snapshot(now)
+        if p and p[0].lower() in ("news", "ipo", "ipos", "sectors"):
+            return desk_text(p[0].lower(), d)
+        age = (now - datetime.fromisoformat(d["at"])).total_seconds() / 60
+        if arg.strip():
+            sym = find_market(arg)
+            if not sym:
+                return "I don't watch that market. I watch: " + ", ".join(m[0] for m in lb.MARKETS.values())
+            m = next(x for x in d["markets"] if x["sym"] == sym)
+            if "price" not in m:
+                return f"{m['name']}: no data yet."
+            L = [f"{m['name']} ({m['status']}): {m['price']:,.2f}, {m['change']:+.2%} on the day", m["reading"]]
+            if m.get("odds"):
+                L.append(odds_text(m))
+            L += [f"Paper trade open: {o['bot']} {ARROW[o['dir']]} from {o['entry']:,.2f}, now {o['now']:+.2%}, stop {o['stop']:,.2f}" for o in m["open"]]
+            L += [describe(e) for e in reversed(self.events) if e["sym"] == sym][:6]
+            return "\n".join(L)
+        live = [m for m in d["markets"] if m["status"] == "live"]
+        L = [f"Practice floor: {lb.N_BOTS} bots, {len(live)} of {len(lb.MARKETS)} markets live"
+             + (f". NOT RUNNING: last round was {age:.0f} minutes ago." if age > 15 else "")]
+        L += [f"- {m['name']} {m['change']:+.2%}: {m['reading']}" for m in live]
+        L.append(f"Paper trades so far: {d['trades']}, practice account {d['account']:+.2%}, open now: {sum(len(m.get('open', [])) for m in d['markets'])}")
+        ready = [w for w in d["worth"] if w["ready"]]
+        L.append("Worth a real test: " + ", ".join(f"{w['what']} on {d['names'][w['sym']]}" for w in ready) if ready else
+                 "Trades with proof behind them right now: none. Everything here is practice.")
+        return "\n".join(L)
+
+
+def odds_text(m):
+    o = m["odds"]
+    word = {"bull": "bullish", "bear": "bearish", "sideways": "sideways"}[m["day_dir"]]
+    return (f"Measured odds: when the daily trend was {word} like now, it was higher a month later {o['up']:.0%} of the time "
+            f"(any day: {o['normal']:.0%}); worst month {o['worst']:+.0%}. Past only, not a promise.")
+
+
+def desk_text(what, d):
+    if what == "news":
+        w = d.get("world")
+        return "\n".join(f"{x['topic']}: {x['items'][0]['title']} ({x['items'][0]['source']})" for x in w["items"]) if w else "No news yet."
+    if what == "sectors":
+        w = d.get("sectors")
+        return "Industries by last month (last year):\n" + "\n".join(
+            f"{x['where']} {x['name']}: {x['month']:+.1%}" + (f" ({x['year']:+.0%})" if x["year"] is not None else "")
+            for x in w["items"]) if w else "No sector data yet."
+    w = d.get("ipos")
+    if not w:
+        return "No IPO list yet."
+    return "IPOs on NSE (a list, not a recommendation):\n" + ("\n".join(
+        f"{x['name']}: {x['opens']} to {x['closes']}, {x['price']}, {x['kind']}" for x in w["items"]) or "none announced right now")
+
+
+def describe(e):
+    t = f"{ist(e['t']):%d %b %H:%M}"
+    k = e["type"]
+    if k == "direction":
+        return f"{t} direction changed: {e['from']} to {e['to']}"
+    if k == "pattern":
+        return f"{t} {e['name']} (textbook says {ARROW[e['dir']]})"
+    if k == "outcome":
+        return f"{t} {e['name']} was {'right' if e['right'] else 'wrong'}: {e['ret']:+.2%} an hour later"
+    if k == "move":
+        return f"{t} unusual {e['ret']:+.2%} candle" + (f". News then: {e['news'][0]['title']}" if e["news"] else "")
+    if k == "open":
+        return f"{t} {e['bot']} paper {'buy' if e['dir'] > 0 else 'short'} at {e['entry']:,.2f}"
+    if k == "trade":
+        return f"{t} {e['bot']} closed ({e['exit_why']}): {e['net']:+.2%} after costs"
+    return f"{t} day ended {e['ret']:+.2%}"
+
+
+# ---------- running ----------
+
+class Web(BaseHTTPRequestHandler):
+    """Read-only, this computer only, and only these two addresses."""
+
+    def do_GET(self):
+        path, kind = {"/": (PAGE, "text/html"), "/data.json": (DATA, "application/json")}.get(self.path.split("?")[0], (None, None))
+        if not path or not path.exists():
+            self.send_error(404)
+            return
+        body = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", f"{kind}; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
+
+
+def run():
+    try:
+        web = ThreadingHTTPServer(("127.0.0.1", PORT), Web)      # also stops a second copy from running
+    except OSError:
+        sys.exit(f"Port {PORT} is busy: the practice floor is probably running already. See http://localhost:{PORT}")
+    threading.Thread(target=web.serve_forever, daemon=True).start()
+    print(f"Practice floor: {lb.N_BOTS} bots on {len(lb.MARKETS)} markets. Paper only. Dashboard: http://localhost:{PORT}  (Ctrl+C stops it)")
+    floor = Floor()
+    while True:
+        try:
+            n, awake = floor.round()
+            print(f"{datetime.now(IST):%d %b %H:%M} round done: {n} new log entries; awake: {', '.join(awake)}", flush=True)
+        except Exception as e:                             # start again from the last saved state, so nothing is half done
+            print(f"{datetime.now(IST):%d %b %H:%M} round failed, trying again: {type(e).__name__}: {e}", flush=True)
+            floor = Floor()
+        time.sleep(EVERY - time.time() % EVERY + 5)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--once", action="store_true")
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    if a.status:
+        print(Floor().text())
+    elif a.once:
+        f = Floor()
+        print(f.round())
+        print(f.text())
+    else:
+        try:
+            run()
+        except KeyboardInterrupt:
+            print("stopped")

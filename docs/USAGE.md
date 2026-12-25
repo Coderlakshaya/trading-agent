@@ -36,6 +36,8 @@ The full rules and results are in [docs/rounds/](rounds/).
 
 Send `/agents` on Telegram to see the status of each agent and desk. See [AGENTS.md](AGENTS.md) for how they work.
 
+For intraday practice, run `.venv/bin/python agent/live_floor.py`, open http://localhost:8765 and send `/floor` on Telegram. See [LIVE_FLOOR.md](LIVE_FLOOR.md).
+
 ## Trade Co-pilot
 
 Before a trade, send `/trade TATAMOTORS buy 100000 1` (symbol, side, capital, % of capital you accept to lose). The reply is a checklist:

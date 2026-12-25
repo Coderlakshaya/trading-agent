@@ -19,3 +19,6 @@ __pycache__/
 # personal data: never commit
 portfolio.json
 journal/my_trades.csv
+
+# live practice floor: logs stay on this computer
+journal/live/

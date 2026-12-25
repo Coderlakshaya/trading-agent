@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice floor</title>
+<style>
+:root{--bg:#f6f7f5;--card:#fff;--ink:#16201c;--dim:#5b6762;--line:#dde2de;--up:#2a78d6;--down:#e34948;--flat:#b9c0bc;--tint:#eaf1ee;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#111614;--card:#1a211e;--ink:#eaf0ed;--dim:#9aa8a2;--line:#2c3631;--up:#3987e5;--down:#e66767;--flat:#56615c;--tint:#202a26;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1320px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0;letter-spacing:-.01em}h2{font-size:18px;margin:36px 0 4px}
+p{margin:4px 0}.dim{color:var(--dim)}.small{font-size:13px}
+#alert{display:none;margin:14px 0 0;padding:10px 14px;border:1px solid var(--down);border-radius:8px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:18px 0 0}
+.sum>div{background:var(--card);padding:12px 16px}.sum b{display:block;font-size:22px;font-weight:600}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:500;color:var(--dim);font-size:13px;text-align:left;white-space:nowrap}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desk td{background:var(--tint);font-size:13px;padding:5px 12px}
+.tr{white-space:nowrap}.tr i{font-style:normal;margin-right:5px}.bull i{color:var(--up)}.bear i{color:var(--down)}.sideways i{color:var(--dim)}
+.strip{display:flex;gap:1px;height:16px;width:130px}.strip span{flex:1;background:var(--flat)}.strip .bull{background:var(--up)}.strip .bear{background:var(--down)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:0 24px;align-items:start}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px 16px;margin-top:10px}
+.row{padding:9px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.log{max-height:520px;overflow:auto}#log .row{display:grid;grid-template-columns:92px 1fr;gap:10px}
+a{color:inherit;text-decoration-color:var(--dim);text-underline-offset:3px}select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.bar{display:grid;grid-template-columns:minmax(130px,180px) 1fr 62px 62px;gap:10px;align-items:center;padding:4px 0;font-size:14px}
+.track{position:relative;height:12px}.track::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line)}
+.track span{position:absolute;top:0;bottom:0;background:var(--up);border-radius:0 3px 3px 0}.track .neg{background:var(--down);border-radius:3px 0 0 3px}
+svg{display:block}:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+</style></head><body><main>
+<h1>Practice floor</h1><p class="dim" id="when">Loading…</p><div id="alert" role="status"></div>
+<div class="sum" id="sum"></div>
+
+<h2>Markets now</h2>
+<p class="dim small">Trend compares the price with its own averages. It says where a market has been, not where it will go.</p>
+<div class="wrap"><table><thead><tr><th>Market<th class="n">Price<th class="n">Today<th class="n">1 week<th class="n">1 month<th class="n">1 year<th>15-minute trend<th>Daily trend<th>Daily, last 60 days<th>Last 60 candles<th>Up a month later*<th>Paper trade</tr></thead><tbody id="mk"></tbody></table></div>
+<div class="key small dim"><span style="--c:var(--up)">Bullish</span><span style="--c:var(--down)">Bearish</span><span style="--c:var(--flat)">Sideways</span></div>
+<p class="dim small">* Counted from up to 15 years of prices: how often the market was higher a month later when its daily trend looked like today, next to the same count for any day. If the two are close, the trend tells you nothing extra.</p>
+
+<h2>What the orchestrator says</h2><div class="box" id="say"></div>
+
+<div class="two"><section><h2>Live log</h2><label class="small dim">Show <select id="pick"><option value="">all markets</option></select></label><div class="box log" id="log" tabindex="0" aria-label="Live log"></div></section>
+<section><h2>Finance agent: news</h2><p class="dim small">Headlines as published. Nobody has checked them.</p><div class="box log" id="news" tabindex="0" aria-label="News"></div></section></div>
+
+<div class="two"><section><h2>Which industries are moving</h2><p class="dim small">Bar: last month. Right column: last year.</p><div class="box" id="sec"></div></section>
+<section><h2>IPOs on NSE</h2><p class="dim small">Open and announced. A list, not a recommendation.</p><div class="wrap"><table><thead><tr><th>Company<th>Opens<th>Closes<th>Price</tr></thead><tbody id="ipo"></tbody></table></div></section></div>
+
+<h2>Are the trading bots any good?</h2><p class="dim small">"Won" counts trades. "Average" is what decides: many small wins can still lose money after costs.</p>
+<div class="wrap"><table><thead><tr><th>Bot<th class="n">Trades, last 60 days of history<th class="n">Won after costs<th class="n">Average after costs<th class="n">Live trades<th class="n">Won before costs<th class="n">Won after costs<th class="n">Average after costs</tr></thead><tbody id="bots"></tbody></table></div>
+<h2>Do candle patterns work?</h2><p class="dim small">Right means the price went the way the textbook says over the next hour. A coin toss is right about half the time.</p>
+<div class="wrap"><table><thead><tr><th>Pattern<th>Textbook says<th>What it is<th class="n">Seen in history<th class="n">Right<th>Verdict<th class="n">Seen live<th class="n">Right live</tr></thead><tbody id="pat"></tbody></table></div>
+<p class="dim small" id="foot"></p></main>
+<script>
+const $=id=>document.getElementById(id)
+// every value goes in as text, so a headline can never run as code
+function el(tag,cls,...kids){const e=document.createElement(tag);if(cls)e.className=cls;for(const k of kids)if(k!=null)e.append(k);return e}
+const pct=(x,d=2)=>x==null?"–":(x>0?"+":x<0?"−":"")+Math.abs(x*100).toFixed(d)+"%",share=x=>x==null?"–":Math.round(x*100)+"%"
+const num=x=>x.toLocaleString("en-IN",{maximumFractionDigits:2,minimumFractionDigits:2})
+const time=(t,o={hour:"2-digit",minute:"2-digit",hour12:false})=>new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",...o}).format(new Date(t))
+const stamp=t=>time(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false})
+const WORD={bull:["▲","Bullish"],bear:["▼","Bearish"],sideways:["■","Sideways"]}
+const trend=d=>{const w=WORD[d];if(!w)return el("span","dim","–");return el("span","tr "+d,el("i","",w[0]),w[1])}
+const n=(...k)=>el("td","n",...k),td=(...k)=>el("td","",...k)
+function spark(v){const W=100,H=30,lo=Math.min(...v),hi=Math.max(...v),s="http://www.w3.org/2000/svg",g=document.createElementNS(s,"svg"),p=document.createElementNS(s,"polyline"),t=document.createElementNS(s,"title")
+ g.setAttribute("width",W);g.setAttribute("height",H);g.setAttribute("role","img");t.textContent=`Low ${num(lo)}, high ${num(hi)}, now ${num(v[v.length-1])}`
+ p.setAttribute("points",v.map((x,i)=>`${i*W/(v.length-1)},${H-2-(H-4)*(hi>lo?(x-lo)/(hi-lo):.5)}`).join(" "));p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-width","1.5");g.append(t,p);return g}
+function link(h){const a=el("a","",h.title);if(/^https?:\/\//.test(h.link)){a.href=h.link;a.target="_blank";a.rel="noopener noreferrer"}return el("div","",a,el("span","dim small"," "+h.source))}
+const DIR={1:"up","-1":"down"}
+function line(e){const name=el("b","",D.names[e.sym]+" ")
+ if(e.type=="direction")return[name,`turned from ${WORD[e.from][1].toLowerCase()} to ${WORD[e.to][1].toLowerCase()} on 15-minute candles`]
+ if(e.type=="pattern")return[name,`${e.name}: textbook says ${DIR[e.dir]}`]
+ if(e.type=="outcome")return[name,`${e.name} was ${e.right?"right":"wrong"}: ${pct(e.ret)} an hour later`]
+ if(e.type=="open")return[name,`${e.bot} bot paper ${e.dir>0?"bought":"sold short"} at ${num(e.entry)}, stop ${num(e.stop)}`]
+ if(e.type=="trade")return[name,`${e.bot} bot closed, ${e.exit_why}: ${pct(e.net)} after costs (${pct(e.gross)} before)`]
+ const out=e.type=="move"?[name,`moved ${pct(e.ret)} in 15 minutes, unusually large${e.also.length?", together with "+e.also.join(", "):""}`]:[name,`finished the day ${pct(e.ret)}. High at ${time(e.high_t)}, low at ${time(e.low_t)}`]
+ if(e.news.length)out.push(el("div","dim small","In the news then (possible reason, not proven):"),...e.news.map(link));return out}
+let D=null
+function drawLog(){const s=$("pick").value,f=D.feed.filter(e=>!s||e.sym==s)
+ $("log").replaceChildren(...(f.length?f.map(e=>el("div","row",el("span","dim small",stamp(e.t)),el("div","",...line(e)))):[el("p","dim","Nothing yet. Entries appear here as candles close in an open market.")]))}
+function draw(){const m=D.markets.filter(x=>x.price!=null),age=(Date.now()-new Date(D.at))/6e4
+ $("when").textContent=`${D.bots} bots and one orchestrator. Updated ${stamp(D.at)} India time. Paper money only.`
+ $("alert").style.display=age>15?"block":"none";$("alert").textContent=`The bots are not running: the last update was ${age>120?Math.round(age/60)+" hours":Math.round(age)+" minutes"} ago. When they start again they catch up on the missed candles.`
+ const c=k=>m.filter(x=>x.day_dir==k).length,box=(v,l)=>el("div","",el("b","",v),el("span","dim small",l))
+ $("sum").replaceChildren(box(`${m.filter(x=>x.status=="live").length} of ${D.markets.length}`,"markets open now"),box(`▲ ${c("bull")}   ▼ ${c("bear")}   ■ ${c("sideways")}`,"bullish, bearish, sideways (daily)"),box(pct(D.account),"practice account since start"),box(String(D.trades),"paper trades finished"),box(String(m.reduce((a,x)=>a+x.open.length,0)),"paper trades open"))
+ const rows=[];let desk
+ for(const x of D.markets){if(x.desk!=desk){desk=x.desk;const h=td(`${desk}: ${x.status=="live"?"open":x.status}`);h.colSpan=12;rows.push(el("tr","desk",h))}
+  if(x.price==null){rows.push(el("tr","",td(x.name),td("no data")));continue}
+  const strip=el("div","strip",...(x.strip||[]).map(d=>el("span",d)));strip.title=x.day_since?`Current trend since ${x.day_since}`:""
+  const g=x.chg||{},o=x.odds
+  rows.push(el("tr","",td(el("b","",x.name),x.paused?el("div","dim small","paused"):null),n(num(x.price)),n(pct(x.change)),n(pct(g["1 week"],1)),n(pct(g["1 month"],1)),n(pct(g["1 year"],0)),td(trend(x.dir),el("div","dim small tr","since "+stamp(x.since))),td(trend(x.day_dir),x.day_since?el("div","dim small tr","since "+time(x.day_since,{day:"numeric",month:"short"})):null),td(strip),td(spark(x.spark)),td(o?el("span","",share(o.up),el("div","dim small tr",`any day ${share(o.normal)}`)):"too little history"),
+   td(...(x.open.length?x.open.map(p=>el("div","small",`${p.bot} ${p.dir>0?"buy":"short"} ${pct(p.now)}`)):[el("span","dim","none")]))))}
+ $("mk").replaceChildren(...rows)
+ const ready=D.worth.filter(w=>w.ready),wait=D.worth.filter(w=>!w.ready),say=[]
+ say.push(el("p","row",el("b","",ready.length?"Worth a real test: "+ready.map(w=>`${w.what} on ${D.names[w.sym]}`).join(", "):"No trade has proof behind it right now."),ready.length?" These held up in history and live. The next step is a registered test, not real money.":" Every trade here is practice. A bot or pattern appears here only if it beats chance on 60 days of history and again in at least 30 live cases."))
+ if(wait.length)say.push(el("p","row","Good in history, still collecting live cases: "+wait.map(w=>`${w.what} on ${D.names[w.sym]} (${w.live.n} of 30)`).join(", ")))
+ for(const x of m.filter(x=>x.status=="live"))say.push(el("p","row",el("b","",x.name+": "),x.reading+"."))
+ const b=m.flatMap(x=>x.benched.map(r=>`${r} on ${x.name}`));if(b.length)say.push(el("p","row","Losing after 30 or more live trades, so no longer counted in the account: "+b.join(", ")))
+ $("say").replaceChildren(...say)
+ if($("pick").length==1)for(const x of D.markets)$("pick").append(new Option(x.name,x.sym))
+ drawLog()
+ $("news").replaceChildren(...(D.world?D.world.items.map(t=>el("div","row",el("div","small dim",t.topic),...t.items.map(link))):[el("p","dim","No news yet.")]))
+ const S=D.sectors?D.sectors.items:[],mx=Math.max(...S.map(s=>Math.abs(s.month)),.01)
+ $("sec").replaceChildren(...(S.length?S.map(s=>{const b=el("span",s.month<0?"neg":""),w=Math.abs(s.month)/mx*50;b.style.width=w+"%";b.style.left=(s.month<0?50-w:50)+"%";return el("div","bar",el("span","",s.name+" ",el("span","dim small",s.where)),el("div","track",b),el("span","n",pct(s.month,1)),el("span","n dim",pct(s.year,0)))}):[el("p","dim","No sector data yet.")]))
+ const I=D.ipos?D.ipos.items:[]
+ $("ipo").replaceChildren(...(I.length?I.map(i=>el("tr","",td(i.name,el("div","dim small",`${i.status}, ${i.kind}`)),td(i.opens),td(i.closes),td(i.price))):[el("tr","",td(D.ipos?"None announced right now":"List not available"))]))
+ const st=D.study
+ $("bots").replaceChildren(...Object.entries(D.live).map(([k,l])=>{const h=st&&st.traders[k]&&st.traders[k].all;return el("tr","",td(el("b","",k)),n(h?String(h.n):"–"),n(h?share(h.hit):"–"),n(h?pct(h.avg,3):"–"),n(String(l.n)),n(l.n?share(l.gross_hit):"–"),n(l.n?share(l.hit):"–"),n(l.n?pct(l.avg,3):"–"))}))
+ $("pat").replaceChildren(...Object.entries(D.pattern_info).map(([k,i])=>{const h=st&&st.patterns[k].all,l=D.patterns_live[k];return el("tr","",td(el("b","",k)),td(i[0]>0?"▲ up":"▼ down"),td(i[1]),n(h?String(h.n):"–"),n(h?share(h.hit):"–"),td(h?h.verdict:"–"),n(String(l.n)),n(l.n?share(l.right/l.n):"–"))}))
+ $("foot").textContent="Prices come from a free feed: 2 to 21 minutes late, depending on the exchange, in 15-minute candles. Indices such as the Nifty 50 cannot be bought directly; the paper trades treat them as if they could."}
+async function load(){try{const r=await fetch("/data.json",{cache:"no-store"});if(!r.ok)throw 0;D=await r.json();draw()}catch(e){if(!D)$("when").textContent="Waiting for the first round of prices…";else{$("alert").style.display="block";$("alert").textContent="The bots have stopped: this page can no longer reach them. Showing the last numbers it had."}}}
+$("pick").onchange=drawLog;load();setInterval(load,30000)
+</script></body></html>
