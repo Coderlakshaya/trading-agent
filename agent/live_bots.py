@@ -58,7 +58,7 @@ MARKETS = {  # symbol: (name, desk, news search, news region)
     "BTC-USD": ("Bitcoin", "Crypto", "bitcoin price", "US"),
     "ETH-USD": ("Ethereum", "Crypto", "ethereum price", "US"),
 }
-N_BOTS = len(MARKETS) * len(ROLES) + 10     # plus finance and IPO (live_finance.py), 6 breadth agents and links (live_universe.py), charts (live_candles.py)
+N_BOTS = len(MARKETS) * len(ROLES) + 10     # plus finance (live_finance.py), IPO (live_ipo.py), 6 breadth agents and links (live_universe.py), charts (live_candles.py)
 PATTERNS = {  # name: (expected direction, plain meaning)
     "Bullish engulfing": (1, "a green candle swallows the red one before it"),
     "Bearish engulfing": (-1, "a red candle swallows the green one before it"),

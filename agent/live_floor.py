@@ -145,7 +145,11 @@ class Floor:
         if items:
             self.st["world"] = {"at": now.isoformat(), "items": items}
         try:
-            self.st["ipos"] = {"at": now.isoformat(), "items": fin.ipos()}
+            import live_ipo
+            d = live_ipo.refresh(_read(STATE.with_name("ipo.json"), {}), now)
+            _write(STATE.with_name("ipo.json"), d)
+            self.st["ipos"] = {"at": now.isoformat(), "items": [{**{k: x[k] for k in ("name", "opens", "closes", "price", "status")}, "kind": "small company (SME)" if x["sme"] else "main board"}
+                                                                for x in d["now"] if x["status"] != "waiting to list"]}
         except Exception as e:                             # the old list stays, with its date
             print("IPO list failed:", type(e).__name__)
 
@@ -592,7 +596,7 @@ class Web(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, kind = {"/": (PAGE, "text/html"), **{f"/{n}.json": (STATE.with_name(f"{n}.json"), "application/json")
-                                                                  for n in ("data", "stocks", "candles", "news", "history", "company_history")}}.get(self.path.split("?")[0], (None, None))
+                                                                  for n in ("data", "stocks", "candles", "news", "history", "company_history", "ipo")}}.get(self.path.split("?")[0], (None, None))
         if not path or not path.exists():
             self.send_error(404)
             return

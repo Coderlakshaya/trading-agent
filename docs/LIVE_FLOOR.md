@@ -47,3 +47,9 @@ A round is planned every 15 minutes, but GitHub starts it late ([live-floor.yml]
 Logs, reports and state are on the public [live-floor branch](https://github.com/Coderlakshaya/trading-agent/tree/live-floor), one commit a day.
 
 To run a separate copy on your own computer with a round every 5 minutes: `.venv/bin/python agent/live_floor.py`, then http://localhost:8765. Its files stay in `journal/live/`. Test with `python tests/check_live_floor.py`.
+
+## IPOs
+
+`agent/live_ipo.py` reads NSE once an hour: open, announced and not yet listed issues, their lot size, official demand and the company's report. It also keeps a two-year record of main-board listings (`agent/ipo_past.json` is the starting record) and compares the first price and the price after 21 trading days with the issue price, grouped by demand. The four demand groups were fixed before the results were computed. This describes the past; it is not a tested strategy or a recommendation. Grey market premiums are left out because they are unofficial and SEBI warned against relying on them on 23 November 2026.
+
+An outside timer (cron-job.org) starts a round every 15 minutes, because GitHub's own schedule runs hours late.

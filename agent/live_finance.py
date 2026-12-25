@@ -1,13 +1,10 @@
-"""The finance agent and the IPO agent of Market Monitor.
+"""The finance agent of Market Monitor (IPOs are in live_ipo.py).
 
 - topics:   headlines on banks, big companies, new technology, growing industries, central banks and mutual funds (Google News)
 - sectors:  which industries really rose or fell over a month and a year (prices, not opinions)
-- ipos:     open and upcoming Indian IPOs from the NSE website
 - odds:     how often a market was higher a month later when its trend looked like today, against a normal day
 Descriptive only: none of it is a recommendation, and headlines are shown, not interpreted.
 """
-from datetime import datetime
-
 import numpy as np
 import pandas as pd
 
@@ -28,30 +25,6 @@ def topics(rss):
         if items:
             out.append({"topic": name, "items": items})
     return out
-
-
-def ipos():
-    """[{name, opens, closes, price, kind}] of IPOs that are open or announced on NSE."""
-    import requests
-    s = requests.Session()
-    s.headers["User-Agent"] = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130 Safari/537.36"
-    s.get("https://www.nseindia.com/market-data/all-upcoming-issues-ipo", timeout=15)
-    out = {}
-    for status, u in (("open", "ipo-current-issue"), ("upcoming", "all-upcoming-issues?category=ipo")):
-        r = s.get(f"https://www.nseindia.com/api/{u}", timeout=15)
-        r.raise_for_status()
-        for x in r.json() or []:
-            name = x.get("companyName")
-            if name and name not in out:
-                out[name] = {"name": name, "opens": x.get("issueStartDate", ""), "closes": x.get("issueEndDate", ""),
-                             "price": x.get("issuePrice") or "", "status": status,
-                             "kind": "small company (SME)" if x.get("series") == "SME" else "main board"}
-    def day(x):
-        try:
-            return datetime.strptime(x["opens"], "%d-%b-%Y")
-        except ValueError:
-            return datetime.max
-    return sorted(out.values(), key=day)
 
 
 def change(c, n):

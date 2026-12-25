@@ -186,4 +186,40 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as c:
     last = max(t for t, _ in got)
     assert sorted(got) == sorted(w for w in want if w[0] <= last) and len(got) > 10, (len(got), len(want), start)
     print(f"2 and 4. live equals history, restarts lose nothing: ok ({len(x)} log entries, {len(got)} Bitcoin trades compared)")
+# IPOs: demand, first-day result against the issue price, splits, and an issue that has not listed yet
+import live_ipo as ipo  # noqa: E402
+
+today = datetime(2026, 12, 25, tzinfo=lb.UTC)
+
+
+def nse(path):
+    if path == "ipo-current-issue":
+        return []
+    if path.startswith("all-upcoming"):
+        return [{"symbol": "NEW", "companyName": "New Limited", "issueStartDate": "28-Dec-2026", "issueEndDate": "30-Dec-2026", "issuePrice": "Rs.1,000 to Rs.1,060", "series": "Equity"}]
+    if path == "public-past-issues":
+        row = {"securityType": "Equity", "ipoStartDate": "22-DEC-2026", "ipoEndDate": "24-DEC-2026", "priceRange": "Rs.93 to Rs.98"}
+        return [{**row, "symbol": "WAIT", "company": "Wait Limited", "listingDate": "-", "issuePrice": "-"},
+                {**row, "symbol": "OLD", "company": "Old Limited", "listingDate": "02-NOV-2026", "issuePrice": " 100", "ipoEndDate": "28-OCT-2026"},
+                {**row, "symbol": "BAD", "company": "Bad Limited", "listingDate": "02-NOV-2026", "issuePrice": " 100", "ipoEndDate": "28-OCT-2026"}]
+    return {"bidDetails": [] if "NEW" in path else [{"srNo": "1", "category": "QIB", "noOfTime": "3.5"}, {"srNo": "2.1", "category": "part", "noOfTime": "9"}, {"srNo": None, "category": "Total", "noOfTime": "12.345"}],
+            "issueInfo": {"dataList": [{"title": "Bid Lot", "value": "14 Equity Shares and in multiples thereof"}, {"title": "Minimum Order Quantity", "value": "14 Equity Shares"},
+                                       {"title": "Red Herring Prospectus", "value": "javascript:alert(1)" if "WAIT" in path else "https://nsearchives.nseindia.com/content/ipo/RHP_NEW.zip"}]}}
+
+
+def listed(symbols, start):
+    d = pd.bdate_range("2026-11-02", periods=30)
+    good = pd.DataFrame({"Open": 60.0, "Close": np.linspace(55, 84, 30), "Stock Splits": 0.0}, index=d)
+    good.loc[d[25], "Stock Splits"] = 2.0                 # the feed halves every earlier price
+    return {"OLD": good, "BAD": good / 10}
+
+
+got = ipo.refresh({"past": {"GONE": {"listed": "2020-01-01"}}}, today, nse, listed)
+new, wait = got["now"]
+assert (new["status"], new["min"], new["demand"]) == ("upcoming", 14840, {}) and new["report"].endswith("RHP_NEW.zip")
+assert wait["status"] == "waiting to list" and wait["demand"] == {"big": 3.5, "all": 12.35} and wait["report"] is None
+assert set(got["past"]) == {"OLD", "BAD"} and got["past"]["BAD"]["open"] is None
+assert (got["past"]["OLD"]["open"], got["past"]["OLD"]["close"], got["past"]["OLD"]["month"]) == (0.2, 0.1, 0.52)
+print("IPOs: ok")
+
 print("PASS")
