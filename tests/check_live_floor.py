@@ -110,6 +110,9 @@ for y in range(2006, 2024):                            # the last price of every
     assert h["c"][np.flatnonzero(hd.year == y)[-1]] == long[long.index.year == y].iloc[-1]
 hh = {}
 uni.refresh({}, lambda s, **k: {x: pd.DataFrame({"Close": px(1)}) for x in s}, lambda d, t: False, px(1).index[-1].to_pydatetime(), hh)
+later = {}
+uni.refresh(got, lambda s, **k: {x: pd.DataFrame({"Close": px(1)}) for x in s}, lambda d, t: False, T0, later)
+assert set(later) == set(uni.UNIVERSE)                 # fresh figures but no history yet: the history is still fetched
 w = hh["India"]["c"]["TCS.NS"]
 assert len(w) == 105 == len(hh["India"]["weeks"]) and abs(w[-1] / px(1).iloc[-1] - 1) < 1e-4 and w[0] is None
 print("5. breadth, links and history: ok")

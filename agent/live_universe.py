@@ -60,7 +60,7 @@ def weekly(c, weeks):
 def refresh(old, download, is_open, now, hist=None):
     """`hist`, if given, gets two years of weekly prices for each market that was updated and has none from today. Update the markets that are open or were last read more than 6 hours ago. A name without new prices keeps its old row."""
     out = {r: old.get(r) for r in UNIVERSE if old.get(r)}
-    due = [r for r in UNIVERSE if r not in out or now - datetime.fromisoformat(out[r]["at"]) > timedelta(hours=6)
+    due = [r for r in UNIVERSE if r not in out or (hist is not None and r not in hist) or now - datetime.fromisoformat(out[r]["at"]) > timedelta(hours=6)
            or any(is_open(d, now) or is_open(d, now - timedelta(minutes=60)) for d in DESKS[r])]
     if not due:
         return out
