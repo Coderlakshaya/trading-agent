@@ -315,7 +315,7 @@ class Floor:
                 self.market(s, self.bars[s], now, paused)
         self.leftovers(now)
         today = now.date().isoformat()
-        if self.st.get("daily_at") != today:
+        if self.st.get("daily_at") != today or not self.st.get("links"):
             try:
                 self.daily(now)
                 self.st["daily_at"] = today
