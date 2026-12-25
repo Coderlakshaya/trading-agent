@@ -1,10 +1,10 @@
 name: Market Monitor
 
-# One round of the Market Monitor agents, planned every 30 minutes. GitHub may start it late or skip one:
+# One round of the Market Monitor agents, planned every 15 minutes. GitHub may start it late or skip one:
 # the next round works through every candle since the last, so nothing is lost.
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "3,18,33,48 * * * *"      # asked for more often than needed, because many of these start hours late or never
   workflow_dispatch:
 
 permissions:

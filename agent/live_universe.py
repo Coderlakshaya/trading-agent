@@ -41,8 +41,24 @@ def breadth(rows):
     return out
 
 
-def refresh(old, download, is_open, now):
-    """Update the markets that are open or were last read more than 6 hours ago. A name without new prices keeps its old row."""
+def history(c):
+    """All closes there are: every day of the last 5 years, before that one a week and the last of each year.
+    Returned as days since 1970 and prices."""
+    c = c[~c.index.duplicated(keep="last")]
+    d = pd.DatetimeIndex(c.index).tz_localize(None).normalize()
+    week, year = d.to_period("W"), d.year
+    keep = (d >= d[-1] - pd.Timedelta(days=5 * 366)) | np.r_[week[1:] != week[:-1], True] | np.r_[year[1:] != year[:-1], True]
+    return {"d": [int(x) for x in (d[keep] - pd.Timestamp(0)).days], "c": [float(f"{x:.6g}") for x in c.to_numpy()[keep]]}
+
+
+def weekly(c, weeks):
+    """Closing price of each listed week (None before the name was listed)."""
+    w = c.set_axis(pd.DatetimeIndex(c.index).tz_localize(None).normalize()).resample("W-FRI").last().reindex(weeks)
+    return [None if np.isnan(x) else float(f"{x:.5g}") for x in w]
+
+
+def refresh(old, download, is_open, now, hist=None):
+    """`hist`, if given, gets two years of weekly prices for each market that was updated and has none from today. Update the markets that are open or were last read more than 6 hours ago. A name without new prices keeps its old row."""
     out = {r: old.get(r) for r in UNIVERSE if old.get(r)}
     due = [r for r in UNIVERSE if r not in out or now - datetime.fromisoformat(out[r]["at"]) > timedelta(hours=6)
            or any(is_open(d, now) or is_open(d, now - timedelta(minutes=60)) for d in DESKS[r])]
@@ -60,6 +76,10 @@ def refresh(old, download, is_open, now):
                     fresh += 1
                 elif s in prev:
                     rows.append(prev[s])
+        if fresh and hist is not None and (hist.get(r) or {}).get("at") != now.date().isoformat():
+            weeks = pd.date_range(end=pd.Timestamp(now.date()) + pd.offsets.Week(weekday=4, n=0), periods=105, freq="W-FRI")
+            hist[r] = {"at": now.date().isoformat(), "weeks": [int(x) for x in (weeks - pd.Timestamp(0)).days],
+                       "c": {x["sym"]: weekly(data[x["sym"]]["Close"].dropna(), weeks) for x in rows if x["sym"] in data}}
         if fresh:
             out[r] = {"at": now.isoformat(), "rows": rows, "all": breadth(rows),
                       "sectors": {g: breadth([x for x in rows if x["sector"] == g]) for g in UNIVERSE[r]}}

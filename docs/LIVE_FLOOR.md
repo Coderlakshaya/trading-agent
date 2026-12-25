@@ -4,7 +4,7 @@ A team of rule-based bots that watches 16 markets on 15-minute candles, trades o
 
 Dashboard: https://coderlakshaya.github.io/trading-agent/dashboard/live.html
 
-A round is planned every 30 minutes ([live-floor.yml](../.github/workflows/live-floor.yml)). The daily report comes on Telegram, without a sound, in the night. While the Telegram assistant is running, talk to the orchestrator with `/floor`, `/floor btc`, `/floor report`, `/floor news`, `/floor ipo`, `/floor sectors`, `/floor pause btc` and `/floor resume btc`.
+A round is planned every 15 minutes, but GitHub starts it late ([live-floor.yml](../.github/workflows/live-floor.yml)). The daily report comes on Telegram, without a sound, in the night. While the Telegram assistant is running, talk to the orchestrator with `/floor`, `/floor btc`, `/floor report`, `/floor news`, `/floor ipo`, `/floor sectors`, `/floor pause btc` and `/floor resume btc`.
 
 ## Who does what
 
@@ -36,7 +36,7 @@ A round is planned every 30 minutes ([live-floor.yml](../.github/workflows/live-
 ## Limits
 
 - Prices come from a free feed and are 2 to 21 minutes late. This is far too slow for high-frequency trading.
-- GitHub often starts scheduled runs late and sometimes skips one. The next round works through every candle since the last one (up to 60 days back), so the trades are the same; they are only written down later. News is not looked up for moves older than 3 hours.
+- GitHub starts scheduled runs late, by 4 to 7 hours for this repository in December 2026, and skips some. The page shows the time of its last update. The next round works through every candle since the last one (up to 60 days back), so the trades are the same; they are only written down later. News is not looked up for moves older than 3 hours.
 - Indices cannot be bought directly, and short selling has rules and costs that the paper trades ignore.
 - The lists of companies were read in December 2026 and do not follow later index changes. Companies have daily figures only; the shorter candles are for the 16 markets.
 - Headlines for older days fill in a few per round, back to 45 days. "Moved together" says nothing about which market leads.

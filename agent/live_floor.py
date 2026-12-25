@@ -315,6 +315,14 @@ class Floor:
                 self.market(s, self.bars[s], now, paused)
         self.leftovers(now)
         today = now.date().isoformat()
+        if self.st.get("history_at") != today:
+            try:
+                got = self.download(list(lb.MARKETS), period="max", interval="1d")
+                if len(got) == len(lb.MARKETS):
+                    _write(STATE.with_name("history.json"), {s: uni.history(x["Close"].dropna()) for s, x in got.items()})
+                    self.st["history_at"] = today
+            except Exception as e:
+                print("price history failed, will retry:", type(e).__name__, e)
         if self.st.get("daily_at") != today or not self.st.get("links"):
             try:
                 self.daily(now)
@@ -327,7 +335,11 @@ class Floor:
             print("news failed:", e)
         try:
             old = _read(STATE.with_name("stocks.json"), {})
-            new = uni.refresh(old, self.download, lb.is_open, now)
+            hist = _read(STATE.with_name("company_history.json"), {})
+            before = {r: h["at"] for r, h in hist.items()}
+            new = uni.refresh(old, self.download, lb.is_open, now, hist)
+            if {r: h["at"] for r, h in hist.items()} != before:
+                _write(STATE.with_name("company_history.json"), hist)
             if new:
                 _write(STATE.with_name("stocks.json"), new)
                 self.st["breadth"] = {r: {"at": v["at"], "all": v["all"], "sectors": v["sectors"]} for r, v in new.items()}
@@ -463,6 +475,8 @@ class Floor:
         feed = sorted((e for e in self.events), key=lambda e: e["t"])[-150:][::-1]
         return {"at": now.isoformat(), "started": self.st["started"], "bots": lb.N_BOTS, "every": EVERY, "markets": mk, "feed": feed,
                 "names": {s: m[0] for s, m in lb.MARKETS.items()}, "account": self.account(), "trades": len(self.trades()),
+                "closed": [[e["sym"], e["bot"], e["dir"], e["entry_time"], e["t"], round(e["gross"], 6), round(e["net"], 6), round(e["size"], 4),
+                            int(e.get("counted", True))] for e in sorted(self.trades(), key=lambda e: e["t"])],
                 "live": live, "patterns_live": pat, "pattern_info": lb.PATTERNS, "study": self.st.get("study"),
                 "worth": self.worth_testing(), "world": self.st.get("world"), "ipos": self.st.get("ipos"), "sectors": self.st.get("sectors"),
                 "breadth": self.st.get("breadth"), "links": self.st.get("links"), "names_watched": uni.N_NAMES, "reports": self.st["reports"][-14:]}
@@ -578,7 +592,7 @@ class Web(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path, kind = {"/": (PAGE, "text/html"), **{f"/{n}.json": (STATE.with_name(f"{n}.json"), "application/json")
-                                                                  for n in ("data", "stocks", "candles", "news")}}.get(self.path.split("?")[0], (None, None))
+                                                                  for n in ("data", "stocks", "candles", "news", "history", "company_history")}}.get(self.path.split("?")[0], (None, None))
         if not path or not path.exists():
             self.send_error(404)
             return

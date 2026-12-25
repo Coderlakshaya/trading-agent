@@ -102,7 +102,17 @@ assert m[0][1] == 1 and m[0][2] < -0.95
 got = uni.refresh({}, lambda s, **k: {x: pd.DataFrame({"Close": px(1)}) for x in s[:-1]}, lambda d, t: False, T0)
 assert sum(v["all"]["n"] for v in got.values()) == uni.N_NAMES - 1              # one name without prices is left out, nothing breaks
 assert uni.refresh(got, lambda s, **k: {}, lambda d, t: True, T0) == got       # no prices at all: the old figures stay
-print("5. breadth and links: ok")
+long = pd.Series(np.arange(1.0, 5001), index=pd.bdate_range("2005-01-03", periods=5000, tz="UTC"))
+h = uni.history(long)
+assert h["d"] == sorted(set(h["d"])) and h["c"][-1] == 5000 and sum(x > 5000 - 1250 for x in h["c"]) == 1250 and len(h["d"]) < 2200
+hd = pd.to_datetime(h["d"], unit="D")
+for y in range(2006, 2024):                            # the last price of every year must be there, for the yearly changes
+    assert h["c"][np.flatnonzero(hd.year == y)[-1]] == long[long.index.year == y].iloc[-1]
+hh = {}
+uni.refresh({}, lambda s, **k: {x: pd.DataFrame({"Close": px(1)}) for x in s}, lambda d, t: False, px(1).index[-1].to_pydatetime(), hh)
+w = hh["India"]["c"]["TCS.NS"]
+assert len(w) == 105 == len(hh["India"]["weeks"]) and abs(w[-1] / px(1).iloc[-1] - 1) < 1e-4 and w[0] is None
+print("5. breadth, links and history: ok")
 
 
 o = {"date": "2026-12-24", "price": 99.0, "prev": 100.0}
