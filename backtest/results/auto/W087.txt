@@ -1,0 +1,13 @@
+W087: WFSEL on Nifty Consumption (^CNXCONSUM), 2014-09-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 77%; switches/yr 7.7
+                  CAGR   MaxDD  xSharpe
+strategy         10.4%  -18.1%     0.43
+buy & hold       12.0%  -32.4%     0.46
+strat 2022+      13.9%  -13.8%     0.73
+B&H 2022+        11.8%  -22.1%     0.47
+timing t 0.21 > 3.92 -> FAIL
+excess Sharpe 0.43 > B&H 0.46 -> FAIL
+hold-out excess Sharpe 0.73 > B&H 0.47 -> PASS
+MaxDD -18.1% at least 30% smaller than B&H -32.4% -> PASS
+VERDICT: FAIL

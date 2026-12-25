@@ -1,0 +1,13 @@
+W090: WFSEL on India MSCI (INDA) (INDA), 2015-03-02 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 64%; switches/yr 8.8
+                  CAGR   MaxDD  xSharpe
+strategy         -2.4%  -51.1%    -0.18
+buy & hold        4.9%  -45.1%     0.23
+strat 2022+      -2.5%  -32.1%    -0.55
+B&H 2022+         2.7%  -22.7%    -0.00
+timing t -2.00 > 3.92 -> FAIL
+excess Sharpe -0.18 > B&H 0.23 -> FAIL
+hold-out excess Sharpe -0.55 > B&H -0.00 -> FAIL
+MaxDD -51.1% at least 30% smaller than B&H -45.1% -> FAIL
+VERDICT: FAIL

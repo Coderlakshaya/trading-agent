@@ -1,0 +1,13 @@
+W086: WFLOGIT on Nifty MNC (^CNXMNC), 2014-04-01 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 44%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          6.2%  -32.1%     0.10
+buy & hold       13.3%  -36.0%     0.53
+strat 2022+       3.7%  -13.5%    -0.17
+B&H 2022+         9.7%  -23.9%     0.34
+timing t -0.90 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.53 -> FAIL
+hold-out excess Sharpe -0.17 > B&H 0.34 -> FAIL
+MaxDD -32.1% at least 30% smaller than B&H -36.0% -> FAIL
+VERDICT: FAIL

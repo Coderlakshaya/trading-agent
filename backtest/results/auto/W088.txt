@@ -1,0 +1,13 @@
+W088: WFLOGIT on Malaysia (EWM) (EWM), 1999-05-03 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 64%; switches/yr 3.8
+                  CAGR   MaxDD  xSharpe
+strategy          5.7%  -39.7%     0.31
+buy & hold        4.4%  -52.1%     0.21
+strat 2022+       0.0%  -26.3%    -0.31
+B&H 2022+         3.5%  -22.2%     0.04
+timing t 0.73 > 3.92 -> FAIL
+excess Sharpe 0.31 > B&H 0.21 -> PASS
+hold-out excess Sharpe -0.31 > B&H 0.04 -> FAIL
+MaxDD -39.7% at least 30% smaller than B&H -52.1% -> FAIL
+VERDICT: FAIL
