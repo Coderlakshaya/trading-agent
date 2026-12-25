@@ -3,13 +3,16 @@ the news behind big moves, scores every bot and writes a daily report. Paper onl
 
     python agent/live_floor.py              # run it (dashboard at http://localhost:8765); stop with Ctrl+C
     python agent/live_floor.py --once       # one round, no dashboard
+    python agent/live_floor.py --cloud      # the same, as GitHub Actions runs it (.github/workflows/live-floor.yml)
     python agent/live_floor.py --status     # what the orchestrator would answer now
 Telegram: /floor, /floor report, /floor btc, /floor news, /floor ipo, /floor sectors, /floor pause btc, /floor resume btc
-Everything it writes stays on this computer, in journal/live/ (git-ignored). How it works: docs/LIVE_FLOOR.md
+Normally GitHub runs it and keeps its files on the live-floor branch. A copy run by hand on a computer writes to
+journal/live/ (git-ignored) and is separate. How it works: docs/LIVE_FLOOR.md
 """
 import argparse
 import json
 import os
+import subprocess
 import sys
 import threading
 import time
@@ -24,8 +27,11 @@ import live_bots as lb  # noqa: E402
 import live_finance as fin  # noqa: E402
 
 DIR = ROOT / "journal" / "live"
-STATE, EVENTS, DATA, CONTROLS = DIR / "state.json", DIR / "events.jsonl", DIR / "data.json", DIR / "controls.json"
-PAGE = ROOT / "agent" / "live_dashboard.html"
+STATE, EVENTS, DATA = DIR / "state.json", DIR / "events.jsonl", DIR / "data.json"
+CONTROLS = ROOT / "journal" / "live_controls.json"      # which markets are paused; committed, so the cloud run sees it
+PAGE = ROOT / "dashboard" / "live.html"
+CLOUD = os.environ.get("DAILY_IN_CLOUD", "0") == "1"
+LATE = 180 if CLOUD else 15                             # minutes without a round before we say it is not running
 IST, UTC = ZoneInfo("Asia/Kolkata"), lb.UTC
 PORT = int(os.environ.get("FLOOR_PORT", "8765"))
 EVERY = 300                 # seconds between rounds
@@ -60,6 +66,18 @@ def load_events():
                 seen.add(e["id"])
                 out.append(e)
     return out
+
+
+def use_cloud_copy():
+    """Point this module at the files of the last cloud round, for answering /floor."""
+    global STATE, EVENTS, DATA
+    out = ROOT / "journal" / "live_cloud"
+    out.mkdir(parents=True, exist_ok=True)
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, timeout=60, check=True).stdout      # noqa: E731
+    git("fetch", "-q", "origin", "+live-floor:refs/remotes/origin/live-floor")
+    for f in ("state.json", "events.jsonl", "data.json"):
+        (out / f).write_bytes(git("show", f"origin/live-floor:{f}"))
+    STATE, EVENTS, DATA = out / "state.json", out / "events.jsonl", out / "data.json"
 
 
 def ist(t):
@@ -426,6 +444,11 @@ class Floor:
             c = _read(CONTROLS, {})
             c["paused"] = sorted((set(c.get("paused", [])) | {sym}) if p[0].lower() == "pause" else set(c.get("paused", [])) - {sym})
             _write(CONTROLS, c)
+            if CLOUD:
+                import publish
+                done = publish.publish(["journal/live_controls.json"])
+                if "pushed" not in done and "nothing new" not in done:
+                    return f"{lb.MARKETS[sym][0]}: saved here, but GitHub did not get it. {done}"
             return (f"{lb.MARKETS[sym][0]}: " + ("no new paper trades from the next round. Open ones still finish." if p[0].lower() == "pause"
                                                 else "its traders are back at work."))
         if not self.st["started"]:
@@ -452,7 +475,7 @@ class Floor:
             return "\n".join(L)
         live = [m for m in d["markets"] if m["status"] == "live"]
         L = [f"Practice floor: {lb.N_BOTS} bots, {len(live)} of {len(lb.MARKETS)} markets live"
-             + (f". NOT RUNNING: last round was {age:.0f} minutes ago." if age > 15 else "")]
+             + (f". NOT RUNNING: last round was {age:.0f} minutes ago." if age > LATE else "")]
         L += [f"- {m['name']} {m['change']:+.2%}: {m['reading']}" for m in live]
         L.append(f"Paper trades so far: {d['trades']}, practice account {d['account']:+.2%}, open now: {sum(len(m.get('open', [])) for m in d['markets'])}")
         ready = [w for w in d["worth"] if w["ready"]]
@@ -524,6 +547,22 @@ class Web(BaseHTTPRequestHandler):
         pass
 
 
+def cloud():
+    """One round on GitHub Actions. Missed or late runs change no trade: the next one works through every candle since."""
+    f = Floor()
+    before = list(f.st["reports"])
+    n, _ = f.round()
+    print(f"round done: {n} new log entries")
+    for name in f.st["reports"]:
+        if name not in before and os.environ.get("TELEGRAM_BOT_TOKEN"):
+            import telegram_bot as tg
+            try:                                           # silent: it arrives in the night
+                tg._call("sendMessage", {"chat_id": tg.CHAT_ID, "text": (DIR / "reports" / f"{name}.md").read_text()[:3800],
+                                         "disable_notification": True, "disable_web_page_preview": True})
+            except Exception as e:
+                print("Telegram failed:", type(e).__name__)
+
+
 def run():
     try:
         web = ThreadingHTTPServer(("127.0.0.1", PORT), Web)      # also stops a second copy from running
@@ -546,9 +585,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--cloud", action="store_true")
     a = ap.parse_args()
     if a.status:
         print(Floor().text())
+    elif a.cloud:
+        cloud()
     elif a.once:
         f = Floor()
         print(f.round())

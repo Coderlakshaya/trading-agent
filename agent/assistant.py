@@ -223,6 +223,8 @@ def handle(text: str, cfg_loader) -> str:
         return swarm.status_text()
     if cmd == "/floor":                                       # orchestrator of the live practice floor
         import live_floor
+        if CLOUD:
+            live_floor.use_cloud_copy()
         return live_floor.Floor().text(arg)
     if cmd == "/goal":                                        # investor autopilot (no portfolio.json needed)
         import autopilot

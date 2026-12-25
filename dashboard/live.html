@@ -78,11 +78,13 @@ function line(e){const name=el("b","",D.names[e.sym]+" ")
  const out=e.type=="move"?[name,`moved ${pct(e.ret)} in 15 minutes, unusually large${e.also.length?", together with "+e.also.join(", "):""}`]:[name,`finished the day ${pct(e.ret)}. High at ${time(e.high_t)}, low at ${time(e.low_t)}`]
  if(e.news.length)out.push(el("div","dim small","In the news then (possible reason, not proven):"),...e.news.map(link));return out}
 let D=null
+// on the laptop the bots serve their own data; online it comes from the branch the GitHub run writes to
+const HERE=["localhost","127.0.0.1"].includes(location.hostname)&&location.port=="8765",SRC=HERE?"/data.json":"https://raw.githubusercontent.com/Coderlakshaya/trading-agent/live-floor/data.json",LATE=HERE?15:180
 function drawLog(){const s=$("pick").value,f=D.feed.filter(e=>!s||e.sym==s)
  $("log").replaceChildren(...(f.length?f.map(e=>el("div","row",el("span","dim small",stamp(e.t)),el("div","",...line(e)))):[el("p","dim","Nothing yet. Entries appear here as candles close in an open market.")]))}
 function draw(){const m=D.markets.filter(x=>x.price!=null),age=(Date.now()-new Date(D.at))/6e4
- $("when").textContent=`${D.bots} bots and one orchestrator. Updated ${stamp(D.at)} India time. Paper money only.`
- $("alert").style.display=age>15?"block":"none";$("alert").textContent=`The bots are not running: the last update was ${age>120?Math.round(age/60)+" hours":Math.round(age)+" minutes"} ago. When they start again they catch up on the missed candles.`
+ $("when").textContent=`${D.bots} bots and one orchestrator. Updated ${stamp(D.at)} India time. Paper money only.${HERE?"":" New round about every half hour; GitHub is sometimes later."}`
+ $("alert").style.display=age>LATE?"block":"none";$("alert").textContent=`The bots are not running: the last update was ${age>120?Math.round(age/60)+" hours":Math.round(age)+" minutes"} ago. When they start again they catch up on the missed candles.`
  const c=k=>m.filter(x=>x.day_dir==k).length,box=(v,l)=>el("div","",el("b","",v),el("span","dim small",l))
  $("sum").replaceChildren(box(`${m.filter(x=>x.status=="live").length} of ${D.markets.length}`,"markets open now"),box(`▲ ${c("bull")}   ▼ ${c("bear")}   ■ ${c("sideways")}`,"bullish, bearish, sideways (daily)"),box(pct(D.account),"practice account since start"),box(String(D.trades),"paper trades finished"),box(String(m.reduce((a,x)=>a+x.open.length,0)),"paper trades open"))
  const rows=[];let desk
@@ -110,6 +112,6 @@ function draw(){const m=D.markets.filter(x=>x.price!=null),age=(Date.now()-new D
  $("bots").replaceChildren(...Object.entries(D.live).map(([k,l])=>{const h=st&&st.traders[k]&&st.traders[k].all;return el("tr","",td(el("b","",k)),n(h?String(h.n):"–"),n(h?share(h.hit):"–"),n(h?pct(h.avg,3):"–"),n(String(l.n)),n(l.n?share(l.gross_hit):"–"),n(l.n?share(l.hit):"–"),n(l.n?pct(l.avg,3):"–"))}))
  $("pat").replaceChildren(...Object.entries(D.pattern_info).map(([k,i])=>{const h=st&&st.patterns[k].all,l=D.patterns_live[k];return el("tr","",td(el("b","",k)),td(i[0]>0?"▲ up":"▼ down"),td(i[1]),n(h?String(h.n):"–"),n(h?share(h.hit):"–"),td(h?h.verdict:"–"),n(String(l.n)),n(l.n?share(l.right/l.n):"–"))}))
  $("foot").textContent="Prices come from a free feed: 2 to 21 minutes late, depending on the exchange, in 15-minute candles. Indices such as the Nifty 50 cannot be bought directly; the paper trades treat them as if they could."}
-async function load(){try{const r=await fetch("/data.json",{cache:"no-store"});if(!r.ok)throw 0;D=await r.json();draw()}catch(e){if(!D)$("when").textContent="Waiting for the first round of prices…";else{$("alert").style.display="block";$("alert").textContent="The bots have stopped: this page can no longer reach them. Showing the last numbers it had."}}}
-$("pick").onchange=drawLog;load();setInterval(load,30000)
+async function load(){try{const r=await fetch(SRC,{cache:"no-store"});if(!r.ok)throw 0;D=await r.json();draw()}catch(e){if(!D)$("when").textContent="Waiting for the first round of prices…";else{$("alert").style.display="block";$("alert").textContent="The bots have stopped: this page can no longer reach them. Showing the last numbers it had."}}}
+$("pick").onchange=drawLog;load();setInterval(load,HERE?30000:120000)
 </script></body></html>

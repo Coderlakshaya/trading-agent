@@ -20,5 +20,6 @@ __pycache__/
 portfolio.json
 journal/my_trades.csv
 
-# live practice floor: logs stay on this computer
+# live practice floor: kept on the live-floor branch, not here
 journal/live/
+journal/live_cloud/

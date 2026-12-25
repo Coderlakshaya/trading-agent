@@ -225,7 +225,7 @@ a{color:var(--series-1)}
 <body>
 <div class="viz-root"><div class="wrap">
 <header>
-  <div><h1>Trading Research Agent</h1><div class="sub">Paper trading with virtual money · research scoreboard · <span id="upd"></span></div></div>
+  <div><h1>Trading Research Agent</h1><div class="sub">Paper trading with virtual money · research scoreboard · <a href="live.html">live practice floor</a> · <span id="upd"></span></div></div>
   <div class="note">Research and learning project. No real orders. Not financial advice.</div>
 </header>
 <section class="kpis" id="kpis"></section>

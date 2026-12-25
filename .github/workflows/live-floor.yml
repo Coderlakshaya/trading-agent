@@ -1,0 +1,54 @@
+name: Live practice floor
+
+# One round of the intraday paper bots, planned every 30 minutes. GitHub may start it late or skip one:
+# the next round works through every candle since the last, so nothing is lost.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write            # to push the bots' files to the live-floor branch; main is never written here
+
+concurrency:
+  group: live-floor
+  cancel-in-progress: false
+
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: live-floor
+          path: journal/live
+          fetch-depth: 2       # with 1, amending today's commit would cut off the earlier days
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt
+      - name: One round
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python agent/live_floor.py --cloud
+      - name: Save the bots' files (one commit per day)
+        working-directory: journal/live
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && exit 0
+          today=$(date -u +%F)
+          if [ "$(git log -1 --format=%s)" = "Practice floor $today" ]; then
+            git commit -q --amend --no-edit
+          else
+            git commit -q -m "Practice floor $today"
+          fi
+          git push -q --force-with-lease=live-floor:"$(git rev-parse origin/live-floor)" origin HEAD:live-floor

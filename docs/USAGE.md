@@ -36,7 +36,7 @@ The full rules and results are in [docs/rounds/](rounds/).
 
 Send `/agents` on Telegram to see the status of each agent and desk. See [AGENTS.md](AGENTS.md) for how they work.
 
-For intraday practice, run `.venv/bin/python agent/live_floor.py`, open http://localhost:8765 and send `/floor` on Telegram. See [LIVE_FLOOR.md](LIVE_FLOOR.md).
+For intraday practice, open the [live dashboard](https://coderlakshaya.github.io/trading-agent/dashboard/live.html) and send `/floor` on Telegram. See [LIVE_FLOOR.md](LIVE_FLOOR.md).
 
 ## Trade Co-pilot
 

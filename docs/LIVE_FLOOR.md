@@ -1,12 +1,10 @@
 # The live practice floor
 
-A team of rule-based bots that watches 16 markets on 15-minute candles, trades on paper during the day, and writes down what happened and what the news said. It runs on your own computer, costs nothing, and contains no code that can place an order.
+A team of rule-based bots that watches 16 markets on 15-minute candles, trades on paper during the day, and writes down what happened and what the news said. It runs on GitHub Actions, so no computer has to stay on. It costs nothing and contains no code that can place an order.
 
-```bash
-.venv/bin/python agent/live_floor.py
-```
+Dashboard: https://coderlakshaya.github.io/trading-agent/dashboard/live.html
 
-Then open http://localhost:8765. In Telegram, talk to the orchestrator with `/floor`, `/floor btc`, `/floor report`, `/floor news`, `/floor ipo`, `/floor sectors`, `/floor pause btc` and `/floor resume btc`.
+A round is planned every 30 minutes ([live-floor.yml](../.github/workflows/live-floor.yml)). The daily report comes on Telegram, without a sound, in the night. While the Telegram assistant is running, talk to the orchestrator with `/floor`, `/floor btc`, `/floor report`, `/floor news`, `/floor ipo`, `/floor sectors`, `/floor pause btc` and `/floor resume btc`.
 
 ## Who does what
 
@@ -35,10 +33,12 @@ Then open http://localhost:8765. In Telegram, talk to the orchestrator with `/fl
 ## Limits
 
 - Prices come from a free feed and are 2 to 21 minutes late. This is far too slow for high-frequency trading.
-- When the computer sleeps, the bots stop. On the next start they work through the candles they missed (up to 60 days). News is not looked up for old moves.
+- GitHub often starts scheduled runs late and sometimes skips one. The next round works through every candle since the last one (up to 60 days back), so the trades are the same; they are only written down later. News is not looked up for moves older than 3 hours.
 - Indices cannot be bought directly, and short selling has rules and costs that the paper trades ignore.
 - Holidays are not known in advance: the market shows "no new prices".
 - Headlines are possible reasons for a move, never proven ones.
 - "Up a month later" is a count from the past. When it is close to the figure for any day, the trend adds nothing.
 
-Logs, reports and state stay in `journal/live/`, which is not committed. Test with `python tests/check_live_floor.py`.
+Logs, reports and state are on the public [live-floor branch](https://github.com/Coderlakshaya/trading-agent/tree/live-floor), one commit a day.
+
+To run a separate copy on your own computer with a round every 5 minutes: `.venv/bin/python agent/live_floor.py`, then http://localhost:8765. Its files stay in `journal/live/`. Test with `python tests/check_live_floor.py`.
