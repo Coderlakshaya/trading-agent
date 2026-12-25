@@ -5,27 +5,40 @@
 :root{--bg:#111b29;--card:#1a2738;--ink:#e9eef6;--dim:#a3b3c9;--line:#2d3e55;--wire:#50647f;--up:#2ec27e;--down:#ff6666;--upbg:#153c2e;--downbg:#47242b;--flatbg:#26364b;--live:#5a9bff;--navy:#28476f;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1400px;margin:0 auto;padding:8px 20px 60px}
-header{background:#0b131e;color:#fff;border-bottom:1px solid var(--line)}header div{max-width:1400px;margin:0 auto;padding:14px 20px 10px}nav{position:sticky;top:0;z-index:5;background:#0b131e;border-bottom:1px solid var(--line)}nav div{max-width:1400px;margin:0 auto;padding:0 12px;display:flex;overflow-x:auto}nav a{padding:11px 14px;color:var(--dim);text-decoration:none;white-space:nowrap;border-bottom:3px solid transparent}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--live)}[data-tab]{display:none}[data-tab].on{display:block}[data-tab]>h2:first-child,[data-tab]>.lead:first-child{margin-top:22px}header p{color:#c9d3e6}
-h1{font-size:26px;margin:0;letter-spacing:-.01em}h2{font-size:18px;margin:40px 0 8px}h3{font-size:15px;margin:22px 0 6px}
+body{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100dvh}
+main{max-width:1360px;width:100%;padding:26px 30px 50px}
+aside{background:#0b131e;border-right:1px solid var(--line);padding:22px 12px;position:sticky;top:0;height:100dvh;overflow-y:auto;display:flex;flex-direction:column}
+.brand{padding:0 10px 14px}.brand p{color:var(--dim);font-size:13px}
+nav b{display:block;font-size:13px;font-weight:500;color:var(--dim);margin:18px 10px 4px}
+nav a{display:block;padding:7px 10px;border-radius:6px;color:#c9d3e6;text-decoration:none}nav a:hover{background:var(--card)}nav a[aria-current]{background:var(--navy);color:#fff;font-weight:600}
+.foot{margin-top:auto;padding:20px 10px 0;font-size:12px;color:var(--dim)}
+[data-tab],[data-v]{display:none}[data-tab].on,[data-v].on{display:block}
+/* every page: title and one line on the left, its controls on the right, then panels on one grid */
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}.ph h2{font-size:24px;line-height:1.25;margin:0;letter-spacing:-.01em}.ph p{color:var(--dim);max-width:76ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 16px;margin-bottom:16px;min-width:0}.panel .box,.panel .wrap,.panel .chart{border:0;background:none;padding:0;margin:0;border-radius:0}
+.pt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:8px}.pt h3,.panel>h3{font-size:16px;margin:0}.pt a{font-size:14px;color:var(--dim)}
+.g2,.gm{display:grid;gap:0 16px;grid-template-columns:repeat(2,minmax(0,1fr))}.gm{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}.kpi>*{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}.kpi b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}.kpi button:hover{border-color:var(--dim)}
+.board td,.board th{padding:6px 10px}.board tr.reg td{padding:12px 0 4px;color:var(--dim);font-size:13px}.panel td:first-child,.panel th:first-child{padding-left:0}.panel td:last-child,.panel th:last-child{padding-right:0}.board .sp{width:110px;height:24px;margin-left:auto}.board .bull{color:var(--up)}.board .bear{color:var(--down)}.board td.t,.board td button{white-space:nowrap}
+.board tbody tr:not(.reg):hover,.wrap tbody tr:not(.reg):hover{background:#ffffff08}
+.help{margin:0 0 16px;color:var(--dim);font-size:14px;max-width:86ch}.help summary{font-size:14px;font-weight:400;margin:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--wire)}
+@media(max-width:1180px){.gm{grid-template-columns:minmax(0,1fr)}.gm>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 16px;align-items:start}}
+@media(max-width:900px){body{display:flex;flex-direction:column}aside{display:contents}.brand{background:#0b131e;padding:14px 16px 8px}.foot{order:3;margin:0;padding:0 16px 24px}main{order:2}nav{position:sticky;top:0;z-index:5;background:#0b131e;border-bottom:1px solid var(--line);display:flex;gap:2px;overflow-x:auto;padding:6px 10px}nav b{display:none}nav a{white-space:nowrap}main{padding:18px 14px 40px}.g2{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi>*{padding:10px 12px}.kpi b{font-size:18px}.panel{padding:12px 14px}.ph h2{font-size:21px}}
+@media(max-width:640px){.hm{display:none}.board td,.board th{padding:7px 6px}}
+h1{font-size:20px;margin:0;letter-spacing:-.01em}h2{font-size:18px;margin:40px 0 8px}h3{font-size:15px;margin:22px 0 6px}
 p{margin:4px 0}.dim{color:var(--dim)}.small{font-size:13px}.up{color:var(--up)}.down{color:var(--down)}
 button{font:inherit;color:inherit;text-align:left;cursor:pointer}:focus-visible{outline:2px solid var(--live);outline-offset:2px}
-#alert{display:none;margin:14px 0 0;padding:10px 14px;border:1px solid var(--down);border-radius:8px}
+#alert{display:none;margin:0 0 18px;padding:10px 14px;border:1px solid var(--down);border-radius:8px}
 /* the map */
-#map{position:relative;margin-top:22px}#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-#wires path{fill:none;stroke:var(--wire);stroke-width:1.5}#wires .on{stroke:var(--live);stroke-width:2;stroke-dasharray:5 5;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-10}}@media(prefers-reduced-motion:reduce){#wires .on{animation:none}}
 .node{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:block;width:100%}
 .node:hover{border-color:var(--dim)}
-#root{width:min(100%,440px);margin:0 auto 44px;padding:14px 18px}#root b{font-size:18px}
-#groups{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;align-items:start}
-.gname{position:relative;display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
-.gname span{display:block;font-weight:400}.gname .share{display:flex}.cards{padding:12px 0 0 14px;display:grid;gap:10px}
+#root{width:min(100%,460px);padding:12px 16px}#root b{font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}.branch>button.sec{width:100%}.sec>span:not(.share){display:block}.cards>*{align-self:start}
 .cards .top{display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}
-.state{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-radius:6px;padding:2px 8px;margin:5px 0;font-size:13px;background:var(--flatbg)}.state.bull{background:var(--upbg);color:var(--up)}.state.bear{background:var(--downbg);color:var(--down)}.state span{color:var(--ink)}
+.state{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:1px 0}.state b{font-weight:600}.state.bull b{color:var(--up)}.state.bear b{color:var(--down)}.state span{color:var(--dim)}
 .run{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;font-weight:600}
-svg.sp{display:block;width:100%;height:30px}
-@media(max-width:1080px){#root{margin:0 0 18px}#groups{grid-template-columns:1fr;gap:18px;padding-left:18px}.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+svg.sp{display:block;width:100%;height:30px;margin:4px 0}
 /* lists and details */
 .box{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 16px}
 .row{padding:9px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;gap:10px}.row:last-child{border:0}.row.one{display:block}
@@ -50,12 +63,13 @@ th{font-weight:500;color:var(--dim);font-size:13px;text-align:left}th,td{padding
 .share{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:1px;margin-top:5px}.share i{background:var(--wire)}.share .bull{background:var(--up)}.share .bear{background:var(--down)}
 .trunk{width:min(100%,460px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:12px}
 .branch{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;padding:7px 0 7px 30px;align-items:start}
-.branch::before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:1.5px solid var(--wire)}.branch:last-child::before{bottom:auto;height:30px}
+.branch::before{content:"";position:absolute;left:14px;top:0;bottom:0;border-left:1.5px solid var(--wire)}.branch:last-of-type::before{bottom:auto;height:30px}
 .branch::after{content:"";position:absolute;left:14px;width:16px;top:30px;border-top:1.5px solid var(--wire)}
 .sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}.sec .top{display:flex;justify-content:space-between;gap:8px}
-.chips{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding-left:12px;border-left:1.5px solid var(--wire);min-height:46px;align-content:start}.chips::before{content:"";position:absolute;left:-27px;width:26px;top:22px;border-top:1.5px solid var(--wire)}
-.chip{border:1px solid var(--line);border-radius:7px;background:var(--flatbg);padding:4px 9px;font-size:13px}.chip.bull{background:var(--upbg)}.chip.bear{background:var(--downbg)}.chip:hover{border-color:var(--dim)}.chip span{font-variant-numeric:tabular-nums;font-weight:600;margin-left:6px}
-@media(max-width:720px){.branch{grid-template-columns:1fr;gap:8px}.chips{margin-left:12px}.chips::before{display:none}}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:6px;align-content:start}
+.chip{display:flex;justify-content:space-between;gap:8px;border:1px solid var(--line);border-left:3px solid var(--wire);border-radius:6px;background:var(--card);padding:5px 10px;font-size:13px;min-width:0}.chip.bull{border-left-color:var(--up)}.chip.bear{border-left-color:var(--down)}.chip:hover{border-color:var(--dim)}.chip b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chip span{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:720px){.branch{grid-template-columns:1fr;gap:8px}.chips{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cards{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}}
+.branch.on::before,.branch.on::after{border-color:var(--live)}.branch.on::after{border-top-style:dashed}
 /* agents at work */
 .work{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:22px;align-items:start}@media(max-width:860px){.work{grid-template-columns:1fr}}
 .tr{display:flex;justify-content:space-between;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px}.tr[aria-pressed=true]{border-color:var(--live);box-shadow:inset 3px 0 var(--live)}
@@ -73,43 +87,57 @@ th{font-weight:500;color:var(--dim);font-size:13px;text-align:left}th,td{padding
 /* price history and results */
 .plot{position:relative;padding:4px 74px 26px 0}.plot svg{display:block;width:100%;height:320px;touch-action:pan-y}.plot .y,.plot .xl{position:absolute;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}.plot .y{right:0;width:66px;transform:translateY(-50%)}.plot .xl{bottom:2px;transform:translateX(-50%);white-space:nowrap}
 .years{display:flex;gap:6px;height:190px;align-items:stretch}.years div{flex:1;min-width:0;display:flex;flex-direction:column;font-size:12px;text-align:center}.years .bar{flex:1;position:relative}.years i{position:absolute;left:12%;right:12%;background:var(--up);border-radius:2px}.years i.down{background:var(--down)}.years .bar span{position:absolute;left:-6px;right:-6px;font-variant-numeric:tabular-nums}
-.sub{margin:18px 0 6px;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto}.sub button{border:0;background:none;padding:9px 12px;color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap}.sub button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--live)}
+main .sub{margin:0 0 16px}.sub{margin:18px 0 6px;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto}.sub button,.sub a{text-decoration:none;border:0;background:none;padding:9px 12px;color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap}.sub button[aria-pressed=true],.sub a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--live)}
 .ipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:14px}.ipo{width:auto;margin:0}.ipo .top{display:flex;justify-content:space-between;gap:10px}.ipo .per{grid-template-columns:repeat(3,minmax(0,1fr))}.ipo .per b{font-size:15px}.tag{background:var(--flatbg);border-radius:6px;padding:1px 8px;font-size:13px;white-space:nowrap;align-self:start}.tag.on{background:var(--navy)}
 .note{background:var(--flatbg);border-radius:8px;padding:10px 14px;margin:14px 0}
 @media(max-width:720px){.plot{padding-right:60px}.plot svg{height:230px}.plot .y{width:54px;font-size:11px}.years{gap:2px}.years div{font-size:10px}}
-</style></head><body><header><div><h1>Market Monitor</h1><p id="when">Loading…</p></div></header><nav aria-label="Sections"><div><a href="#overview">Overview</a><a href="#markets">Markets</a><a href="#companies">Companies</a><a href="#ipos">IPOs</a><a href="#connections">Connections</a><a href="#trades">Bot trades</a><a href="#performance">Bot performance</a></div></nav><main>
+</style></head><body><aside><div class="brand"><h1>Market Monitor</h1><p id="when">Loading…</p></div><nav aria-label="Pages"><a href="#overview">Overview</a><b>Markets</b><a href="#markets">Market map</a><a href="#companies">Companies</a><a href="#connections">Connections</a><b>Research</b><a href="#ipos">IPOs</a><a href="#news">News and industries</a><b>Bots</b><a href="#trades">Trades</a><a href="#performance">Performance</a></nav><p class="foot">Bot trades are simulated; no real orders are placed. Prices come from a delayed feed. Nothing here is investment advice.</p></aside><main>
 <div id="alert" role="status"></div>
 <section data-tab="overview">
-<p class="big" id="brief"></p>
-<div class="lead"><h2>Top and bottom <select id="scope" aria-label="Compare"></select></h2><div class="tabs" role="group" aria-label="Period" id="tabs"></div></div>
-<div class="two" id="rank"></div>
-<div class="two"><section><h2>What just happened</h2><div class="box" id="log"></div></section><section><h2>Headlines</h2><div class="box" id="heads"></div></section></div>
+<div class="ph"><div><h2>Overview</h2><p id="brief"></p></div></div>
+<div class="kpi" id="kpi"></div>
+<div class="gm"><div><div class="panel"><div class="pt"><h3>16 main markets</h3><a href="#markets">Open the map</a></div><div id="board"></div></div></div>
+<div><div class="panel"><div class="pt"><h3>Biggest moves</h3><select id="scope" aria-label="Compare"></select></div><div class="tabs" role="group" aria-label="Period" id="tabs"></div><div id="rank"></div></div><div class="panel"><div class="pt"><h3>Next IPOs</h3><a href="#ipos">All IPOs</a></div><div class="box" id="nextipo"></div></div></div></div>
+<div class="g2"><div class="panel"><div class="pt"><h3>What just happened</h3><a href="#trades">Bot trades</a></div><div class="box" id="log"></div></div><div class="panel"><div class="pt"><h3>Headlines</h3><a href="#news">All news</a></div><div class="box" id="heads"></div></div></div>
 </section>
 <section data-tab="markets">
-<h2>Market map</h2><p class="dim small">Long term is the trend over the last months, short term the trend over the last days. They can differ: a rising market also has falling days. The percentage is today, the line the last 60 candles of 15 minutes. Tap a card for its candles and the reasons behind them, or a region to see its companies. A moving blue line means the market is open and its agents are working.</p>
-<div id="map"><svg id="wires" aria-hidden="true"></svg><button class="node" id="root"></button><div id="groups"></div></div>
+<div class="ph"><div><h2>Market map</h2><p>One orchestrator, its regions and their markets. Tap a market for its history, candles and reasons.</p></div></div>
+<details class="help"><summary>How to read this</summary>Long term is the trend over the last months, short term the trend over the last days. They can differ: a rising market also has falling days. The percentage is today, the line the last 60 candles of 15 minutes. Tap a region to see its companies. A blue line means the market is open and its agents are working.</details>
+<button class="node" id="root"></button><div id="groups"></div>
 </section>
 <section data-tab="companies">
-<div class="lead" id="inside"><h2>Inside each market</h2><div class="tabs" role="group" aria-label="Market" id="regions"></div></div>
-<div class="lead" style="margin-top:10px"><p class="dim small">Green box: bullish on the daily chart. Red box: bearish. The number is the change in the period you pick. Tap a company for details.</p><div class="tabs" role="group" aria-label="Period" id="tabs2"></div></div><div id="tree"></div>
-<h2>Find anything</h2><div class="find"><input id="q" type="search" placeholder="Company or symbol" aria-label="Company or symbol"><select id="fr" aria-label="Market"></select><select id="fs" aria-label="Group"></select><select id="ft" aria-label="Trend"><option value="">Any trend</option><option value="bull">Bullish</option><option value="bear">Bearish</option><option value="sideways">Sideways</option></select></div><div id="found"></div>
-</section>
-<section data-tab="ipos">
-<h2>IPOs in India</h2><div id="ipo"></div>
+<div class="ph"><div><h2>Companies</h2><p>Every market opened into its sectors and companies. Tap a name for its two-year history.</p></div></div>
+<div class="sub"><a href="#companies">By sector</a><a href="#companies/search">Search all</a></div>
+<div data-v=""><div class="ctl" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" role="group" aria-label="Market" id="regions"></div><div class="tabs" role="group" aria-label="Period" id="tabs2"></div></div><div class="key small dim" id="ckey"></div><div id="tree"></div></div>
+<div data-v="search"><div class="find"><input id="q" type="search" placeholder="Company or symbol" aria-label="Company or symbol"><select id="fr" aria-label="Market"></select><select id="fs" aria-label="Group"></select><select id="ft" aria-label="Trend"><option value="">Any trend</option><option value="bull">Bullish</option><option value="bear">Bearish</option><option value="sideways">Sideways</option></select></div><div id="found"></div></div>
 </section>
 <section data-tab="connections">
-<h2>Which markets move together</h2><p class="dim small">A line joins two markets that mostly rose and fell in the same weeks over the last year; a thicker line means more often. Tap a market. Moving together does not say which one leads.</p>
-<div class="two"><svg id="net" viewBox="0 0 460 400" role="group" aria-label="Markets joined by how closely they moved together"></svg><div id="netlist"></div></div>
+<div class="ph"><div><h2>Connections</h2><p>Which markets rose and fell in the same weeks over the last year. Tap a market to compare it with the others.</p></div></div>
+<details class="help"><summary>How to read this</summary>A line joins two markets that mostly moved together; a thicker line means more often, a dashed line means opposite. Moving together does not say which one leads.</details>
+<div class="g2"><div class="panel"><svg id="net" viewBox="0 0 460 400" role="group" aria-label="Markets joined by how closely they moved together"></svg></div><div class="panel" id="netlist"></div></div>
+</section>
+<section data-tab="ipos">
+<div class="ph"><div><h2>IPOs in India</h2><p>Issues on NSE, their official demand, and how past IPOs with similar demand started.</p></div></div>
+<div class="sub"><a href="#ipos">Current</a><a href="#ipos/past">Past results</a><a href="#ipos/grey">Grey market</a></div>
+<div data-v="" id="ipo"></div><div data-v="past" id="ipopast"></div>
+<div data-v="grey"><div class="panel"><h3>Grey market premium is not shown here</h3><p>It is a price from private, unregulated deals before listing. Nobody publishes an official number, and it can be pushed up to attract buyers. <a href="https://newsonair.gov.in/sebi-cautions-investors-against-relying-on-unofficial-grey-market-premium-figures-for-ipos/" target="_blank" rel="noopener noreferrer">SEBI's warning</a> of 23 November 2026 says not to use it as a guide to the listing price.</p><p>The demand on the Current page is the official figure from NSE, and Past results shows how far it could be relied on.</p></div></div>
+</section>
+<section data-tab="news">
+<div class="ph"><div><h2>News and industries</h2><p>Headlines as published, not checked, and which industries rose or fell.</p></div></div>
+<div class="sub"><a href="#news">News</a><a href="#news/industries">Industries</a></div>
+<div data-v="" id="topics"></div><div data-v="industries" id="inds"></div>
 </section>
 <section data-tab="trades">
-<h2>Agents at work <span class="dim small">simulated trades</span></h2><p class="dim small">The agents work through every finished 15-minute candle. A round may start hours late; it then catches up, and the trades come out the same. Tap a trade to see what the agent saw and did.</p>
-<div class="work"><div id="trades"></div><div id="replay"></div></div>
-<div class="lead" style="margin-top:22px"><h3 style="margin:0">What each agent is waiting for</h3><select id="wm" aria-label="Market"></select></div><div class="box" id="wait"></div>
+<div class="ph"><div><h2>Bot trades</h2><p>Simulated trades. Pick one to see what the bot saw, did and planned.</p></div></div>
+<div class="sub"><a href="#trades">Trades</a><a href="#trades/waiting">Waiting for</a></div>
+<div data-v=""><div class="work"><div id="trades"></div><div id="replay"></div></div></div>
+<div data-v="waiting"><div class="panel"><div class="pt"><h3>What each bot is waiting for</h3><select id="wm" aria-label="Market"></select></div><div class="box" id="wait"></div></div></div>
 </section>
 <section data-tab="performance">
-<h2>Bot performance <span class="dim small">simulated trades</span></h2><div id="perf"></div><h2>Past 60 days, for comparison</h2><div id="score"></div>
+<div class="ph"><div><h2>Bot performance</h2><p>Results of the simulated trades, after assumed fees.</p></div></div>
+<div class="sub"><a href="#performance">Results</a><a href="#performance/trades">Every trade</a><a href="#performance/test">60-day test</a></div>
+<div data-v="" id="perf"></div><div data-v="trades" id="every"></div><div data-v="test" id="score"></div>
 </section>
-<p class="dim small">Agent trades are simulated; no real orders are placed. Prices come from a delayed feed. Nothing here is investment advice.</p>
 </main><dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 // on a laptop copy the bots serve their own data; online it comes from the branch the GitHub run writes to
@@ -147,14 +175,31 @@ function line(e,named=true){const n=named?el("b","",D.names[e.sym]+": "):null,wh
  const out=[n,T[e.type]()];if((e.news||[]).length)out.push(el("div","dim small","In the news then (a possible reason, not proven):"),...e.news.map(link));return out}
 const rows=(f,named,none)=>f.length?f.map(e=>el("div","row",el("span","dim small",stamp(e.t)),el("div","",...line(e,named)))):[el("p","dim",none)]
 function state(x){return x.day_dir||x.dir}
-function card(x){const b=el("button","node "+(x.price==null?"":state(x)));b.dataset.key=x.sym;b.onclick=()=>show(x.sym);b._on=x.status=="live"
+function card(x){const b=el("button","node "+(x.price==null?"":state(x)));b.dataset.key=x.sym;b.onclick=()=>show(x.sym)
  if(x.price==null){b.append(el("b","",x.name),el("div","dim small","no data yet"));return b}
- b.append(el("span","top",el("b","",short(x.name)),el("span","small "+tone(x.change),pct(x.change))),...(x.day_dir?[both("Long term",x.day_dir)]:[]),both("Short term",x.dir),spark(x.spark))
+ b.append(el("span","top",el("b","",short(x.name)),el("span","small "+tone(x.change),pct(x.change))),...(x.day_dir?[both("Long",x.day_dir)]:[]),both("Short",x.dir),spark(x.spark))
  for(const p of x.open)b.append(el("span","run",`${p.dir>0?"Buy":"Short"} running `,el("span",tone(p.now),pct(p.now))))
  return b}
-const both=(t,d)=>el("span","state "+d,el("span","",t),el("b","",WORD[d]))
+const both=(t,d)=>el("span","state "+d,el("span","",t,el("span","hm"," term")),el("b","",WORD[d]))
 const short=n=>n.replace(/ \(.*\)/,"")
 function shareBar(b){const s=el("span","share");s.setAttribute("aria-hidden","true");for(const [k,n] of [["bull",b.bull],["side",b.n-b.bull-b.bear],["bear",b.bear]])if(n){const i=el("i",k);i.style.flex=n;s.append(i)}return s}
+const panel=(title,...k)=>el("div","panel",title?el("h3","",title):null,...k)
+// the first look: four numbers, then all 16 markets in one table
+function kpis(m,c){const B=D.breadth?Object.values(D.breadth).map(b=>b.all):[],sum=k=>B.reduce((t,b)=>t+b[k],0),live=m.filter(x=>x.status=="live"),run=m.reduce((t,x)=>t+x.open.length,0),up=sum("day_up"),n=sum("n"),dn=sum("day_down")
+ const T=(t,v,cls,sub,to)=>{const b=el("button","",el("span","dim small",t),el("b",cls,v),sub);b.onclick=()=>location.hash=to;return b},txt=t=>el("span","dim small",t)
+ $("kpi").replaceChildren(T("Bullish long term",`${c("bull")} of ${m.length} markets`,"",shareBar({n:m.length,bull:c("bull"),bear:c("bear")}),"markets"),
+  T("Rose on the last day",n?`${up} of ${n} names`:"–","",n?shareBar({n,bull:up,bear:dn}):null,"companies"),
+  T("Open now",live.length?`${live.length} of ${m.length} markets`:"None","",txt(live.length?live.map(x=>short(x.name)).join(", "):"All markets are closed"),"markets"),
+  T("Bots, simulated",pct(D.account),tone(D.account),txt(`${D.trades} trades closed, ${run} running`),"performance"))}
+function board(){const P=(v,d,h)=>el("td","n "+tone(v)+(h?" hm":""),pct(v,d)),W=(d,h)=>el("td","t "+(d||"")+(h?" hm":""),d?WORD[d]:"–"),R=[]
+ for(const [g,desks] of GROUPS){const xs=D.markets.filter(x=>desks.includes(x.desk)&&x.price!=null);if(!xs.length)continue
+  const h=el("td","",g+(xs.some(x=>x.status=="live")?", open now":""));h.colSpan=9;R.push(el("tr","reg",h))
+  for(const x of xs){const g=x.chg||{},b=el("button","",short(x.name));b.onclick=()=>show(x.sym);R.push(el("tr","",el("td","",b),el("td","n hm",num(x.price)),P(x.change,2),P(g["1 week"],1,1),P(g["1 month"],1),P(g["1 year"],0,1),W(x.day_dir),W(x.dir,1),el("td","hm",spark(x.spark))))}}
+ const H=[["Market",""],["Price","n hm"],["Today","n"],["1 week","n hm"],["1 month","n"],["1 year","n hm"],["Long term",""],["Short term","hm"],["Recent","n hm"]]
+ $("board").replaceChildren(el("div","wrap board",el("table","",el("thead","",el("tr","",...H.map(([t,k])=>el("th",k,t)))),el("tbody","",...R))))}
+function news(){$("topics").replaceChildren(D.world?el("div","ipos",...D.world.items.map(t=>panel(t.topic,...t.items.map(h=>el("div","row one",link(h)))))):el("p","dim","No news yet."),...(D.world?[el("p","dim small","Collected "+stamp(D.world.at)+".")]:[]))
+ const I=D.sectors?D.sectors.items:[],T=w=>panel(w,el("div","wrap",el("table","",el("thead","",el("tr","",el("th","","Industry"),el("th","n","1 month"),el("th","n","1 year"))),el("tbody","",...I.filter(s=>s.where==w).map(s=>el("tr","",el("td","",s.name),el("td","n "+tone(s.month),pct(s.month,1)),el("td","n "+tone(s.year),pct(s.year,0))))))))
+ $("inds").replaceChildren(I.length?el("div","g2",T("India"),T("US")):el("p","dim","No industry data yet."),el("p","dim small","Strongest last month first. This is the past, not a forecast."))}
 function periodTabs(id){$(id).replaceChildren(...Object.keys(PERIOD).map(k=>{const b=el("button","",k);b.setAttribute("aria-pressed",k==period);b.onclick=()=>{period=k;rank();tree();[...$(id).children].find(x=>x.textContent==k).focus()};return b}))}
 function openStock(x){show(D.names[x.sym]?x.sym:"s:"+x.sym)}
 function tree(){periodTabs("tabs2");$("regions").replaceChildren(...GROUPS.map(([g])=>{const b=el("button","",g);b.setAttribute("aria-pressed",g==region);b.onclick=()=>{region=g;tree();[...$("regions").children].find(x=>x.textContent==g).focus()};return b}))
@@ -162,7 +207,7 @@ function tree(){periodTabs("tabs2");$("regions").replaceChildren(...GROUPS.map((
  const a=r.all,T=el("div","trunk",el("b","",region),el("div","",`${a.bull} of ${a.n} bullish, ${a.bear} bearish`),el("div","small",`${a[f+"_up"]} rose and ${a[f+"_down"]} fell, average `,el("span",tone(a[f]),pct(a[f],d))),shareBar(a))
  const v=x=>x[f]==null?-9:x[f],secs=Object.entries(r.sectors).filter(s=>s[1].n).sort((x,y)=>v(y[1])-v(x[1]))
  $("tree").replaceChildren(T,...secs.map(([g,b])=>el("div","branch",el("div","sec",el("div","top",el("b","",g),el("span",tone(b[f]),pct(b[f],d))),el("div","dim small",`${b.bull} of ${b.n} bullish`),shareBar(b)),
-  el("div","chips",...r.rows.filter(x=>x.sector==g).sort((x,y)=>v(y)-v(x)).map(x=>{const c=el("button","chip "+(x.trend||""),x.name,el("span",tone(x[f]),pct(x[f],d)));c.onclick=()=>openStock(x);return c})))),el("p","dim small",`Prices from ${stamp(r.at)} India time.`))}
+  el("div","chips",...r.rows.filter(x=>x.sector==g).sort((x,y)=>v(y)-v(x)).map(x=>{const c=el("button","chip "+(x.trend||""),el("b","",x.name),el("span",tone(x[f]),pct(x[f],d)));c.title=x.name;c.onclick=()=>openStock(x);return c})))),el("p","dim small",`Prices from ${stamp(r.at)} India time.`))}
 const TOG=c=>c>=.8?"almost always together":c>=.5?"often together":c>=.3?"sometimes together":c>-.3?"no clear link":"often opposite"
 function net(){const L=D.links;if(!L){$("netlist").replaceChildren(el("p","dim","Comes with the next daily update."));return}
  const s=$("net"),n=L.syms.length,at=i=>{const a=i/n*2*Math.PI-Math.PI/2;return[230+128*Math.cos(a),200+160*Math.sin(a)]},E=[],m=L.syms.indexOf(mate)
@@ -250,76 +295,70 @@ function histView(name,h,most){if(!h)return[el("p","dim","The price history is n
  if(!most){const ends={};h.d.forEach((x,j)=>ends[new Date(x*DAY).getUTCFullYear()]=h.c[j]);const ys=Object.keys(ends).map(Number).sort((a,b)=>a-b),R=ys.slice(1).filter(y=>ends[y-1]>0).map(y=>[y,ends[y]/ends[y-1]-1]).slice(-12)
   if(R.length>1){const mx=Math.max(0,...R.map(x=>x[1])),mn=Math.min(0,...R.map(x=>x[1])),sc=78/((mx-mn)||1),z=11+mx*sc;out.push(el("h3","","Each year"),el("div","chart",el("div","years",...R.map(([y,v])=>{const i=el("i",v<0?"down":""),t=el("span",tone(v),pct(v,0)),h=Math.max(.6,Math.abs(v)*sc);i.style.height=h+"%";i.style.top=(v<0?z:z-h)+"%";t.style.top=v<0?`calc(${z+h}% + 1px)`:`calc(${z-h}% - 18px)`;return el("div","",el("div","bar",i,t),el("span","dim",innerWidth>720?String(y):"’"+String(y).slice(2)))}))),el("p","dim small",`${R.filter(x=>x[1]>0).length} of these ${R.length} years ended higher. ${R[R.length-1][0]} is not over until its last trading day.`))}}
  return out}
-function perf(){const T=(D.closed||[]).map(([sym,bot,dir,t0,t,gross,net,size,on])=>({sym,bot,dir,t0,t,gross,net,size,on}));if(!T.length){$("perf").replaceChildren(el("p","dim","No closed trades yet."));return}
+function perf(){const T=(D.closed||[]).map(([sym,bot,dir,t0,t,gross,net,size,on])=>({sym,bot,dir,t0,t,gross,net,size,on}));if(!T.length){for(const i of ["perf","every"])$(i).replaceChildren(el("p","dim","No closed trades yet."));return}
  const A=T.filter(x=>x.on),cum=f=>{let a=0;return[0,...A.map(x=>a+=x[f]*x.size)]},net=cum("net"),gross=cum("gross"),won=T.filter(x=>x.net>0).length,hit=T.filter(x=>x.gross>0).length,avg=f=>T.reduce((a,x)=>a+x[f],0)/T.length;let top=0,fall=0;for(const v of net){top=Math.max(top,v);fall=Math.min(fall,v-top)}
  const tile=([a,b,t])=>el("div","",el("span","dim small",a),el("b",t||"",b)),few=T.length<30
- const by=(title,key,name)=>{const g={};for(const x of T)(g[x[key]]??=[]).push(x);const rows=Object.entries(g).map(([k,v])=>[k,v,v.reduce((a,x)=>a+x.net*x.size*x.on,0)]).sort((a,b)=>b[2]-a[2]);return el("section","",el("h3","",title),el("div","wrap",el("table","",el("thead","",el("tr","",...[title.replace("By ","").replace(/^./,c=>c.toUpperCase()),"Trades","Won","Average","Result"].map((h,i)=>el("th",i?"n":"",h)))),el("tbody","",...rows.map(([k,v,r])=>el("tr","",el("td","",name(k)),el("td","n",String(v.length)),el("td","n",share(v.filter(x=>x.net>0).length/v.length)),el("td","n "+tone(v.reduce((a,x)=>a+x.net,0)),pct(v.reduce((a,x)=>a+x.net,0)/v.length)),el("td","n "+tone(r),pct(r))))))))}
+ const by=(title,key,name)=>{const g={};for(const x of T)(g[x[key]]??=[]).push(x);const rows=Object.entries(g).map(([k,v])=>[k,v,v.reduce((a,x)=>a+x.net*x.size*x.on,0)]).sort((a,b)=>b[2]-a[2]);return el("div","panel",el("h3","",title),el("div","wrap",el("table","",el("thead","",el("tr","",...[title.replace("By ","").replace(/^./,c=>c.toUpperCase()),"Trades","Won","Average","Result"].map((h,i)=>el("th",i?"n":"",h)))),el("tbody","",...rows.map(([k,v,r])=>el("tr","",el("td","",name(k)),el("td","n",String(v.length)),el("td","n",share(v.filter(x=>x.net>0).length/v.length)),el("td","n "+tone(v.reduce((a,x)=>a+x.net,0)),pct(v.reduce((a,x)=>a+x.net,0)/v.length)),el("td","n "+tone(r),pct(r))))))))}
  $("perf").replaceChildren(el("div","per",...[["Result after fees",pct(net[net.length-1]),tone(net[net.length-1])],["Result before fees",pct(gross[gross.length-1]),tone(gross[gross.length-1])],["Closed trades",String(T.length)],["Won after fees",`${won} of ${T.length}`],["Won before fees",`${hit} of ${T.length}`],["Average trade",pct(avg("net")),tone(avg("net"))],["Deepest fall",pct(fall),tone(fall)]].map(tile)),
   el("p","note",(few?`Only ${T.length} trades so far. That is too few to judge the bots; at least 30 for each one are needed.`:`${T.length} trades so far. A bot needs at least 30 of its own before its result means much.`)+(hit>won?` ${hit-won} ${hit-won==1?"trade":"trades"} made a profit that the fees then turned into a loss.`:"")),
-  el("h3","","Result of the account over time"),plot([{v:net,color:"var(--live)"},{v:gross,color:"var(--dim)",dash:true}],{zero:true,fmt:v=>pct(v),tick:i=>i?stamp(A[i-1].t):"Start",label:`Account result after ${A.length} trades: ${pct(net[net.length-1])} after fees, ${pct(gross[gross.length-1])} before`,rest:"Each step is one closed trade. Move over the graph to see it.",tip:i=>i?`${stamp(A[i-1].t)}, ${short(D.names[A[i-1].sym])}, ${BOT[A[i-1].bot]}: trade ${pct(A[i-1].net)}, account ${pct(net[i])} after fees and ${pct(gross[i])} before`:"Start: 0%"}),
-  el("div","lines small",...[["After fees","--live"],["Before fees","--dim"]].map(([t,c])=>{const q=el("span","",t);q.style.setProperty("--c",`var(${c})`);return q})),
-  el("div","two",by("By bot","bot",k=>BOT[k]),by("By market","sym",k=>short(D.names[k]))),
-  el("h3","","Every trade"),el("div","wrap",el("table","",el("thead","",el("tr","",...["Closed","Market","Bot","Side","Before fees","After fees"].map((h,i)=>el("th",i>3?"n":"",h)))),el("tbody","",...[...T].reverse().slice(0,100).map(x=>el("tr","",el("td","",stamp(x.t)),el("td","",short(D.names[x.sym])),el("td","",BOT[x.bot]),el("td","",x.dir>0?"Buy":"Short"),el("td","n "+tone(x.gross),pct(x.gross)),el("td","n "+tone(x.net),pct(x.net))))))),T.length>100?el("p","dim small","The latest 100 are shown."):"")}
+  panel("Result of the account over time",plot([{v:net,color:"var(--live)"},{v:gross,color:"var(--dim)",dash:true}],{zero:true,fmt:v=>pct(v),tick:i=>i?stamp(A[i-1].t):"Start",label:`Account result after ${A.length} trades: ${pct(net[net.length-1])} after fees, ${pct(gross[gross.length-1])} before`,rest:"Each step is one closed trade. Move over the graph to see it.",tip:i=>i?`${stamp(A[i-1].t)}, ${short(D.names[A[i-1].sym])}, ${BOT[A[i-1].bot]}: trade ${pct(A[i-1].net)}, account ${pct(net[i])} after fees and ${pct(gross[i])} before`:"Start: 0%"}),
+  el("div","lines small",...[["After fees","--live"],["Before fees","--dim"]].map(([t,c])=>{const q=el("span","",t);q.style.setProperty("--c",`var(${c})`);return q}))),
+  el("div","g2",by("By bot","bot",k=>BOT[k]),by("By market","sym",k=>short(D.names[k]))))
+ $("every").replaceChildren(panel(`${T.length} closed trades, newest first`,el("div","wrap",el("table","",el("thead","",el("tr","",...["Closed","Market","Bot","Side","Before fees","After fees"].map((h,i)=>el("th",i>3?"n":"",h)))),el("tbody","",...[...T].reverse().slice(0,100).map(x=>el("tr","",el("td","",stamp(x.t)),el("td","",short(D.names[x.sym])),el("td","",BOT[x.bot]),el("td","",x.dir>0?"Buy":"Short"),el("td","n "+tone(x.gross),pct(x.gross)),el("td","n "+tone(x.net),pct(x.net))))))),T.length>100?el("p","dim small","The latest 100 are shown."):""))}
 // IPOs: what is open, how much was asked for, and what past issues with that demand did
 const DEMAND=[["Less than 2 times",0,2],["2 to 10 times",2,10],["10 to 50 times",10,50],["50 times or more",50,1e12]],times=x=>x.toLocaleString("en-IN",{maximumFractionDigits:x<10?1:0})+" times",rs=x=>"₹"+x.toLocaleString("en-IN")
 const mid=v=>{const s=[...v].sort((a,b)=>a-b),n=s.length;return n?(s[(n-1)>>1]+s[n>>1])/2:null}
 function past(lo,hi){const g=Object.values(I.past).filter(r=>r.open!=null&&r.demand&&r.demand.all>=lo&&r.demand.all<hi),m=g.map(r=>r.month).filter(x=>x!=null),up=v=>v.filter(x=>x>0).length
  return{n:g.length,open:up(g.map(r=>r.open)),mid:mid(g.map(r=>r.open)),worst:g.length?Math.min(...g.map(r=>r.open)):null,m:m.length,mup:up(m),mmid:mid(m)}}
-function ipo(){if(!I){$("ipo").replaceChildren(el("p","dim",I===null?"Loading IPOs…":"The IPO list is not here yet. It comes with the next round."));return}
+function ipo(){if(!I){for(const i of ["ipo","ipopast"])$(i).replaceChildren(el("p","dim",I===null?"Loading IPOs…":"The IPO list is not here yet. It comes with the next round."));return}
  const T=(h,b)=>el("div","wrap",el("table","",el("thead","",el("tr","",...h.map((x,i)=>el("th",i?"n":"",x)))),el("tbody","",...b.map(r=>el("tr","",...r.map((x,i)=>el("td",i?"n "+(x&&x.c||""):"",x&&x.t!==undefined?x.t:x)))))))
  const P=x=>({t:pct(x,1),c:tone(x)}),box=x=>{const d=x.demand&&x.demand.all?x.demand:null,b=d&&!x.sme&&DEMAND.find(b=>d.all>=b[1]&&d.all<b[2]),h=b&&past(b[1],b[2]),a=x.report?el("a","","Company's official report (zip)"):null;if(a){a.href=x.report;a.target="_blank";a.rel="noopener noreferrer"}
-  return el("div","trunk ipo",el("div","top",el("b","",x.name),el("span","tag "+(x.status=="open"?"on":""),x.status=="upcoming"?"Opens "+x.opens.slice(0,6).replace("-"," "):x.status=="open"?"Open now":"Waiting to list")),el("p","dim small",`${x.opens} to ${x.closes}. ${x.sme?"Small company (SME)":"Main board"}.`),
+  return el("div","panel ipo",el("div","top",el("b","",x.name),el("span","tag "+(x.status=="open"?"on":""),x.status=="upcoming"?"Opens "+x.opens.slice(0,6).replace("-"," "):x.status=="open"?"Open now":"Waiting to list")),el("p","dim small",`${x.opens} to ${x.closes}. ${x.sme?"Small company (SME)":"Main board"}.`),
    el("div","per",...[["Price per share",x.price.replace(/Rs\.?\s*/g,"₹")],["Smallest order",x.least?`${x.least.toLocaleString("en-IN")} shares`:"–"],["Money needed",x.min?rs(x.min):"–"]].map(([l,v])=>el("div","",el("span","dim small",l),el("b","",v)))),
    d?el("p","",el("b","",`Asked for ${times(d.all)}.`),` ${[["big","Big funds"],["wealthy","Wealthy investors"],["small","Small investors"]].filter(k=>d[k[0]]!=null).map(k=>`${k[1]} ${times(d[k[0]])}`).join(", ")}.`):el("p","dim",x.sme?"NSE gives no demand figure for small-company issues here.":x.status=="upcoming"?"Demand shows here once bidding starts.":"No demand figure from NSE yet."),
    h&&h.n>=10?el("p","",`Of ${h.n} past issues with similar demand, ${h.open} (${share(h.open/h.n)}) started above the issue price. The middle one: ${pct(h.mid,1)}. The worst: ${pct(h.worst,1)}.`):null,x.status=="open"&&d?el("p","dim small","Bidding is still on, so demand can grow. Most of it often comes on the last day."):null,x.sme?el("p","dim small","Not compared with past issues: that record covers the main board only."):null,a)}
  const L=Object.values(I.past).filter(r=>r.open!=null).sort((a,b)=>b.listed.localeCompare(a.listed)),sec=(s,t,none)=>{const v=I.now.filter(x=>x.status==s);return v.length||none?[el("h3","",t),v.length?el("div","ipos",...v.map(box)):el("p","dim",none)]:[]},all=past(0,1e12),gone=Object.keys(I.past).length-all.n
- const w=el("a","","SEBI's warning");w.href="https://newsonair.gov.in/sebi-cautions-investors-against-relying-on-unofficial-grey-market-premium-figures-for-ipos/";w.target="_blank";w.rel="noopener noreferrer"
- $("ipo").replaceChildren(...sec("open","Open now","No IPO is open for bidding right now."),...sec("upcoming","Coming next"),...sec("waiting to list","Bidding over, waiting to list"),
-  el("h2","","What past IPOs did, by demand"),el("p","dim small",`${all.n} main-board IPOs listed on NSE in the last two years${gone?`; ${gone} more are left out because their demand or first price is missing`:""}. Start is the first price on the first day, against the issue price. The middle one means half did better and half did worse.`),
+ $("ipo").replaceChildren(...sec("open","Open now","No IPO is open for bidding right now."),...sec("upcoming","Coming next"),...sec("waiting to list","Bidding over, waiting to list"),el("p","dim small",`From NSE, ${stamp(I.at)}. Not a recommendation to apply.`))
+ $("ipopast").replaceChildren(panel("How IPOs started, by demand",el("p","dim small",`${all.n} main-board IPOs listed on NSE in the last two years${gone?`; ${gone} more are left out because their demand or first price is missing`:""}. Start is the first price on the first day, against the issue price. The middle one means half did better and half did worse.`),
   T(["Demand","IPOs","Started above issue price","Middle start","Worst start","Above after a month","Middle after a month"],[...DEMAND.map(([t,a,b])=>[t,past(a,b)]),["All",all]].map(([t,h])=>[t,String(h.n),h.n?share(h.open/h.n):"–",P(h.mid),P(h.worst),h.m?share(h.mup/h.m):"–",P(h.mmid)])),
-  el("p","note","High demand also means most applicants get no shares, so these gains are not what an average applicant made. Two years were good or bad for IPOs in their own way; the next ones can differ."),
-  el("h2","","Grey market premium"),el("p","","Not shown here. It is a price from private, unregulated deals, nobody publishes an official number, and it can be pushed up to attract buyers. ",w," of 23 November 2026 says not to use it as a guide to the listing price. The demand above is the official figure from NSE."),
-  el("h2","","Latest listings"),T(["Company","Demand","First price","End of first day","After a month"],L.slice(0,25).map(r=>[el("span","",r.name.replace(/ Limited$/,"")+" ",el("span","dim small",day(r.listed))),r.demand&&r.demand.all?times(r.demand.all):"–",P(r.open),P(r.close),P(r.month)])),
-  el("p","dim small",`From NSE, ${stamp(I.at)}. A record of the past, not a recommendation to apply.`))}
-function go(){const k=location.hash.slice(1),t=document.querySelector(`[data-tab="${CSS.escape(k)}"]`)?k:"overview";for(const e of document.querySelectorAll("[data-tab]"))e.classList.toggle("on",e.dataset.tab==t);for(const a of document.querySelectorAll("nav a")){if(a.hash=="#"+t){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")}scrollTo(0,0);if(D)wires()}
-function info(key,title,text){const b=el("button","node",el("b","",title),el("div","dim small",text));b.dataset.key=key;b.onclick=()=>key=="ipo"?location.hash="ipos":show(key);return b}
+  el("p","note","High demand also means most applicants get no shares, so these gains are not what an average applicant made. Two years were good or bad for IPOs in their own way; the next ones can differ.")),
+  panel("Latest listings",T(["Company","Demand","First price","End of first day","After a month"],L.slice(0,25).map(r=>[el("span","",r.name.replace(/ Limited$/,"")+" ",el("span","dim small",day(r.listed))),r.demand&&r.demand.all?times(r.demand.all):"–",P(r.open),P(r.close),P(r.month)]))))}
+function go(){const [k,w]=location.hash.slice(1).split("/"),page=document.querySelector(`[data-tab="${CSS.escape(k)}"]`)||document.querySelector("[data-tab=overview]"),t=page.dataset.tab
+ for(const e of document.querySelectorAll("[data-tab]"))e.classList.toggle("on",e==page)
+ const vs=[...page.querySelectorAll("[data-v]")],v=vs.find(e=>e.dataset.v==(w||""))||vs[0];for(const e of vs)e.classList.toggle("on",e==v)
+ const mark=(a,on)=>{if(on){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"})}else a.removeAttribute("aria-current")}
+ for(const a of page.querySelectorAll(".sub a"))mark(a,a.hash=="#"+t+(v.dataset.v?"/"+v.dataset.v:""))
+ for(const a of document.querySelectorAll("nav a"))mark(a,a.hash=="#"+t);scrollTo(0,0)}
+function info(key,title,text){const b=el("button","node",el("b","",title),el("div","dim small",text));b.dataset.key=key;b.onclick=()=>location.hash=key;return b}
 function draw(){const m=D.markets.filter(x=>x.price!=null),live=m.filter(x=>x.status=="live"),age=(Date.now()-new Date(D.at))/6e4
- $("when").textContent=`${live.length?live.map(x=>x.name).join(" and ")+(live.length>1?" are":" is")+" open now.":"All markets are closed now."} Last update ${stamp(D.at)} India time.`
+ $("when").textContent=`Updated ${stamp(D.at)}, India time`
  $("alert").style.display=age>LATE?"block":"none";$("alert").textContent=`The agents have not run for ${age>120?Math.round(age/60)+" hours":Math.round(age)+" minutes"}. The next round catches up on what they missed.`
- const c=k=>m.filter(x=>state(x)==k).length;$("brief").textContent=brief(m,c);rank();work();tree();net();find();perf();ipo()
- $("heads").replaceChildren(...(D.world?D.world.items.slice(0,9).map(t=>el("div","row one",el("div","dim small",t.topic),link(t.items[0]))):[el("p","dim","No news yet.")]))
+ const c=k=>m.filter(x=>state(x)==k).length;$("brief").textContent=brief();rank();work();tree();net();find();perf();ipo();kpis(m,c);board();news()
+ $("nextipo").replaceChildren(...(D.ipos&&D.ipos.items.length?D.ipos.items.slice(0,4).map(i=>el("div","row one",el("b","",i.name.replace(/ Limited$/,"")),el("div","dim small",`${i.opens.slice(0,6).replace("-"," ")} to ${i.closes.slice(0,6).replace("-"," ")}, ${i.price.replace(/Rs\.?\s*/g,"₹")}`))):[el("p","dim","None announced.")]))
+ $("heads").replaceChildren(...(D.world?D.world.items.slice(0,6).map(t=>el("div","row one",el("div","dim small",t.topic),link(t.items[0]))):[el("p","dim","No news yet.")]))
  $("root").onclick=()=>show("root");$("root").replaceChildren(el("b","","Orchestrator"),el("div","",`${D.bots} agents. Long term: ${c("bull")} markets bullish, ${c("bear")} bearish, ${c("sideways")} sideways`),el("div","","Simulated result ",el("b",tone(D.account),pct(D.account)),` after ${D.trades} trades`))
  const focus=document.activeElement&&document.activeElement.dataset.key
- $("groups").replaceChildren(...GROUPS.map(([g,desks])=>{const xs=D.markets.filter(x=>desks.includes(x.desk)),on=xs.some(x=>x.status=="live"),B=D.breadth&&D.breadth[g]&&D.breadth[g].all,n=el("button","gname",g,el("span","dim small",on?"open":xs.every(x=>x.status=="no new prices")?"holiday or no prices":"closed"),B?el("span","small",`${B.bull} of ${B.n} bullish`):null,B?shareBar(B):null);n._on=on;n.dataset.key="g:"+g;n.onclick=()=>{region=g;tree();location.hash="companies"};return el("section","",n,el("div","cards",...xs.map(card)))}),
-  el("section","",el("div","gname","Finance agent",el("span","dim small","news and money")),el("div","cards",info("news","News",D.world?`${D.world.items.length} topics, ${clock(D.world.at)}`:"none yet"),info("ipo","IPOs",D.ipos?`${D.ipos.items.length} on NSE`:"none yet"),info("sec","Industries",D.sectors?`Best month: ${D.sectors.items[0].name}`:"none yet"))))
+ $("groups").replaceChildren(...GROUPS.map(([g,desks])=>{const xs=D.markets.filter(x=>desks.includes(x.desk)),on=xs.some(x=>x.status=="live"),B=D.breadth&&D.breadth[g]&&D.breadth[g].all,n=el("button","sec",el("b","",g),el("span","dim small",on?"Open now":xs.every(x=>x.status=="no new prices")?"Holiday or no prices":"Closed"),B?el("span","small",`${B.bull} of ${B.n} names bullish`):null,B?shareBar(B):null);n.dataset.key="g:"+g;n.onclick=()=>{region=g;tree();location.hash="companies"};return el("div","branch"+(on?" on":""),n,el("div","cards",...xs.map(card)))}),
+  el("div","branch",el("div","sec",el("b","","Finance agent"),el("span","dim small","News and money")),el("div","cards",info("news","News",D.world?`${D.world.items.length} topics, ${clock(D.world.at)}`:"None yet"),info("ipos","IPOs",D.ipos?`${D.ipos.items.length} on NSE`:"None yet"),info("news/industries","Industries",D.sectors?`Best month: ${D.sectors.items[0].name}`:"None yet"))))
  if(focus){const f=[...document.querySelectorAll("#groups [data-key]")].find(b=>b.dataset.key==focus);if(f&&!$("dlg").open)f.focus()}
- wires()
- $("log").replaceChildren(...rows(D.feed.slice(0,12),true,"Nothing yet."))
+ $("log").replaceChildren(...rows(D.feed.slice(0,7),true,"Nothing yet."))
  score();if($("dlg").open)fill(openKey)}
 function rank(){periodTabs("tabs");const F=PERIOD[period][0],d=PERIOD[period][1],own=scope&&S&&S[scope],L=(own?own.rows.map(x=>({n:x.name,v:x[FIELD[period]],go:()=>openStock(x)})):D.markets.filter(x=>x.price!=null).map(x=>({n:x.name,v:F(x),go:()=>show(x.sym)}))).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v)
  const o=$("scope");o.replaceChildren(...[["","16 main markets"],...(S?GROUPS.filter(([g])=>S[g]).map(([g])=>[g,`${g}, ${S[g].all.n} names`]):[])].map(([k,t])=>{const e=el("option","",t);e.value=k;return e}));o.value=own?scope:""
  const ends=[...L.slice(0,5),...L.slice(-5)],mx=Math.max(...ends.map(x=>Math.abs(x.v)),1e-9),row=x=>{const b=el("button","rk",el("b","",x.n),el("span","",el("i",x.v<0?"down":"")),el("span","n "+tone(x.v),pct(x.v,d)));b.querySelector("i").style.width=Math.max(1,Math.abs(x.v)/mx*100)+"%";b.onclick=x.go;return b}
  $("rank").replaceChildren(el("section","",el("h3","","Top 5"),el("div","box",...L.slice(0,5).map(row))),el("section","",el("h3","","Bottom 5"),el("div","box",...L.slice(-5).reverse().map(row))))}
-function brief(m,c){const w=x=>x.chg?x.chg["1 week"]:null,a=m.filter(x=>w(x)!=null).sort((x,y)=>w(y)-w(x)),i=D.sectors?D.sectors.items:[],ind=i.filter(x=>x.where=="India")
- const B=D.breadth?Object.values(D.breadth).map(b=>b.all):[],sum=k=>B.reduce((t,b)=>t+b[k],0)
- return`Long term, ${c("bull")} of ${m.length} markets are bullish and ${c("bear")} bearish.`+(B.length?` Of ${sum("n")} companies, coins and commodities, ${sum("day_up")} rose and ${sum("day_down")} fell on the last day.`:"")+(a.length?` This week ${a[0].name} did best (${pct(w(a[0]),1)}) and ${a[a.length-1].name} worst (${pct(w(a[a.length-1]),1)}).`:"")+(ind.length?` In India, ${ind[0].name} had the best month (${pct(ind[0].month,1)}) and ${ind[ind.length-1].name} the weakest (${pct(ind[ind.length-1].month,1)}).`:"")}
-function wires(){const s=$("wires"),o=$("map").getBoundingClientRect(),q=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,b:r.bottom-o.top,w:r.width,h:r.height}},P=[],R=q($("root")),wide=innerWidth>1080
- for(const g of $("groups").children){const n=g.firstChild,G=q(n);
-  if(wide){const x=G.l+G.w/2,y=R.b+22,cx=R.l+R.w/2;P.push([`M${cx},${R.b}V${y}H${x}V${G.t}`,n._on])}else P.push([`M${R.l+8},${R.b}V${G.t+G.h/2}H${G.l}`,n._on])
-  if(wide)for(const c of g.querySelectorAll(".cards>*")){const C=q(c);P.push([`M${G.l+5},${G.b}V${C.t+C.h/2}H${C.l}`,c._on])}else{const C=q(g.querySelector(".cards>*"));P.push([`M${G.l+5},${G.b}V${C.t+18}H${C.l}`,n._on])}}
- P.sort((a,b)=>!!a[1]-!!b[1]);s.replaceChildren(...P.map(([d,on])=>sv("path",{d,class:on?"on":""})))}
+function brief(){const w=x=>x.chg?x.chg["1 week"]:null,a=D.markets.filter(x=>x.price!=null&&w(x)!=null).sort((x,y)=>w(y)-w(x)),i=D.sectors?D.sectors.items.filter(x=>x.where=="India"):[]
+ return(a.length?`This week ${short(a[0].name)} did best (${pct(w(a[0]),1)}) and ${short(a[a.length-1].name)} worst (${pct(w(a[a.length-1]),1)}).`:"")+(i.length?` In India, ${i[0].name} had the best month (${pct(i[0].month,1)}) and ${i[i.length-1].name} the weakest (${pct(i[i.length-1].month,1)}).`:"")}
 function score(){const st=D.study,T=(h,b)=>el("div","wrap",el("table","",el("thead","",el("tr","",...h.map((x,i)=>el("th",i?"n":"",x)))),el("tbody","",...b.map(r=>el("tr","",...r.map((x,i)=>el("td",i?"n":"",x)))))))
- $("score").replaceChildren(el("p","dim","Winning often is not enough. What counts is the average per trade after fees."),
-  T(["Trading agent","Won, last 60 days","Average after fees","Live trades","Live average"],Object.entries(D.live).map(([k,l])=>{const h=st&&st.traders[k]&&st.traders[k].all;return[BOT[k],h?share(h.hit):"–",h?pct(h.avg):"–",String(l.n),l.n?pct(l.avg):"–"]})),
-  el("p","dim","How often each candle pattern was right an hour later. A coin toss gets about 50%."),
-  T(["Candle pattern","Right, last 60 days","Seen live","Right live"],Object.keys(D.pattern_info).map(k=>{const h=st&&st.patterns[k].all,l=D.patterns_live[k];return[k,h?`${share(h.hit)} of ${h.n}`:"–",String(l.n),l.n?share(l.right/l.n):"–"]})))}
+ $("score").replaceChildren(panel("Bots over the past 60 days",el("p","dim small","Winning often is not enough. What counts is the average per trade after fees."),
+  T(["Trading agent","Won, last 60 days","Average after fees","Live trades","Live average"],Object.entries(D.live).map(([k,l])=>{const h=st&&st.traders[k]&&st.traders[k].all;return[BOT[k],h?share(h.hit):"–",h?pct(h.avg):"–",String(l.n),l.n?pct(l.avg):"–"]}))),
+  panel("Candle patterns over the past 60 days",el("p","dim small","How often each candle pattern was right an hour later. A coin toss gets about 50%."),
+  T(["Candle pattern","Right, last 60 days","Seen live","Right live"],Object.keys(D.pattern_info).map(k=>{const h=st&&st.patterns[k].all,l=D.patterns_live[k];return[k,h?`${share(h.hit)} of ${h.n}`:"–",String(l.n),l.n?share(l.right/l.n):"–"]}))))}
 function fill(key){const x=D.markets.find(m=>m.sym==key),out=[];let title
  if(key=="root"){title="Orchestrator";const ready=D.worth.filter(w=>w.ready),bench=D.markets.flatMap(m=>(m.benched||[]).map(r=>`${BOT[r]} on ${m.name}`))
   out.push(el("p","big",ready.length?"Worth a real test: "+ready.map(w=>`${BOT[w.what]||w.what} on ${D.names[w.sym]}`).join(", ")+".":"No strategy has passed yet. All trades are simulated."),el("p","dim","Each agent follows fixed rules. A strategy or pattern is named here only after it beats chance on 60 days of history and again in at least 30 live cases."))
   if(bench.length)out.push(el("h3","","Losing after 30 live trades, so no longer counted"),el("p","",bench.join(", ")))
   out.push(el("h3","","Everything the agents saw"),el("div","box",...rows(D.feed.slice(0,60),true,"Nothing yet.")))}
- else if(key=="news"){title="News";out.push(el("p","dim","Headlines as published. Nobody has checked them."),el("div","box",...(D.world?D.world.items.map(t=>el("div","row one",el("b","",t.topic),...t.items.map(link))):[el("p","dim","No news yet.")])))}
- else if(key=="sec"){title="Industries";out.push(el("p","dim","Strongest last month first. This is the past, not a forecast."),el("div","wrap",el("table","",el("thead","",el("tr","",el("th","","Industry"),el("th","n","1 month"),el("th","n","1 year"))),el("tbody","",...(D.sectors?D.sectors.items:[]).map(s=>el("tr","",el("td","",s.name+" ",el("span","dim small",s.where)),el("td","n "+tone(s.month),pct(s.month,1)),el("td","n "+tone(s.year),pct(s.year,0))))))))}
  else if(key.startsWith("s:")){const y=all().find(z=>"s:"+z.sym==key);if(!y)return;title=y.name;const p=S[y.region].rows.filter(z=>z.sector==y.sector&&z.day!=null).sort((a,b)=>b.day-a.day),b=S[y.region].sectors[y.sector],news=el("a","","Search the news about "+y.name);news.href="https://news.google.com/search?q="+encodeURIComponent(y.name);news.target="_blank";news.rel="noopener noreferrer"
   out.push(el("p","dim",`${y.sym}. ${price(y.price)}, price of ${day(y.last)}. ${y.region}, ${y.sector}${y.detail&&y.detail!=y.sector?", "+y.detail:""}.`),el("p","big",y.trend?`${y.name} is ${PLAIN[y.trend]} on the daily chart.`:"Too little history for a trend."),
    el("div","per",...["Today","1 week","1 month","1 year"].map(k=>el("div","",el("span","dim small",k),el("b",tone(y[FIELD[k]]),pct(y[FIELD[k]],DIG[k]))))),...(CH===null?[el("p","dim","Loading the price history…")]:CH[y.region]&&CH[y.region].c[y.sym]?(()=>{const w=CH[y.region],d=[],c=[];w.c[y.sym].forEach((v,i)=>{if(v!=null){d.push(Math.min(w.weeks[i],Date.parse(y.last)/DAY));c.push(v)}});return histView(y.name,{d,c},731)})():[el("h3","","Price, last 60 days"),chart(y,"days")]),
@@ -346,9 +385,10 @@ function fill(key){const x=D.markets.find(m=>m.sym==key),out=[];let title
 async function more(key){if(key.startsWith("s:")?CH===null:H===null){const own=key.startsWith("s:");let v={};try{v=await get(own?"company_history":"history")}catch(e){}if(own)CH=v;else H=v;if($("dlg").open&&openKey==key)fill(key)}}
 function show(key){openKey=key;pick=null;view="History";if(D.names[key]||key.startsWith("s:"))more(key);fill(key);if(!$("dlg").open)$("dlg").showModal();$("dlg").scrollTop=0}
 $("dlg").onclick=e=>{if(e.target==$("dlg")&&e.clientX<$("dlg").getBoundingClientRect().left)$("dlg").close()}
+$("ckey").replaceChildren(...[["Bullish","--up"],["Sideways","--wire"],["Bearish","--down"]].map(([t,c])=>{const k=el("span","",t);k.style.setProperty("--c",`var(${c})`);return k}))
 const get=async n=>{const r=await fetch(SRC+n+".json",{cache:"no-store"});if(!r.ok)throw 0;return r.json()}
 async function load(){try{D=await get("data")}catch(e){if(!D)$("when").textContent="Waiting for prices. This page tries again by itself.";else{$("alert").style.display="block";$("alert").textContent="Could not get the latest numbers. Showing the last ones."}return}draw()
  const [a,b,c,i]=await Promise.allSettled(["stocks","candles","news","ipo"].map(get));I=i.value||I||false;S=a.value||S||false;C=b.value||C;N=c.value||N;draw()}
 options("fr","Every market",GROUPS.map(g=>g[0]));$("wm").onchange=e=>{wm=e.target.value;work()};$("scope").onchange=e=>{scope=e.target.value;rank()};for(const i of ["q","fr","fs","ft"])$(i).oninput=()=>{most=30;find()}
-addEventListener("hashchange",go);go();addEventListener("resize",()=>D&&wires());load();setInterval(load,HERE?30000:120000)
+addEventListener("hashchange",go);go();load();setInterval(load,HERE?30000:120000)
 </script></body></html>
