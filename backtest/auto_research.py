@@ -225,6 +225,7 @@ def main():
     ap.add_argument("--journal-only", action="store_true", help="write and send only the market journal")
     ap.add_argument("--batch2", type=int, default=0, help="queue-2 tests to run (default: the daily number)")
     ap.add_argument("--no-journal", action="store_true", help="skip the market journal (extra manual batches)")
+    ap.add_argument("--ideas", action="store_true", help="ask the idea agent for a new queue now")
     a = ap.parse_args()
     if a.journal_only:
         import daily_job
@@ -238,7 +239,7 @@ def main():
         return
     import os
     if os.environ.get("GITHUB_EVENT_NAME") == "schedule":     # backup schedule: skip if today's batch ran
-        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"] in ("auto", "auto2", "auto3", "auto4")]
+        dates = [r["date"] for r in csv.DictReader(open(REGISTRY)) if r["round"].startswith("auto")]
         if dates and max(dates) == str(date.today()):
             print(f"Today's batch already ran ({max(dates)}); this was a backup schedule. Nothing to do.")
             return
@@ -249,29 +250,42 @@ def main():
             journal_msg = market_journal.build()
         except Exception as e:                   # descriptive; never block the research run
             print("market journal failed:", e)
-    n1 = a.batch or DAILY_Q1
-    import auto_research4
-    if any(r["status"] == "queued" for r in read_queue()):
-        summary, _ = run_batch(n1, dry_run=a.dry_run)
-    else:                                        # queue 1 finished: queue 4 takes its slot
-        summary, _ = auto_research4.run_batch(n1, dry_run=a.dry_run)
+    n1, n2 = a.batch or DAILY_Q1, a.batch2 or DAILY_Q2
     import auto_research2
     import auto_research3
-    left2 = sum(1 for r in auto_research2.read_queue() if r["status"] == "queued")
-    left3 = sum(1 for r in auto_research3.read_queue() if r["status"] == "queued")
-    nxt = auto_research2 if left2 else auto_research3 if left3 else auto_research4   # next queue takes the slot
-    try:                                         # docs/rounds/auto-research-2.md, then auto-research-3.md
-        s2, _ = nxt.run_batch(a.batch2 or DAILY_Q2, dry_run=a.dry_run)
-        summary += "\n\n" + s2
+    import auto_research4
+    import swarm
+    summary = ""
+    try:                                         # idea agent: register the next queue before the tests run out
+        msg = swarm.ensure_pipeline(dry_run=a.dry_run, force=a.ideas)
+        if msg:
+            summary += msg + "\n\n"
     except Exception as e:
-        summary += f"\n\n{nxt.__name__} failed: {e}"[:300]
-    left1 = sum(1 for r in read_queue() if r["status"] == "queued")
-    left_all = left1 + sum(1 for m in (auto_research2, auto_research3, auto_research4)
-                           for r in m.read_queue() if r["status"] == "queued")
-    days = math.ceil(left_all / (DAILY_Q1 + DAILY_Q2))
-    if days <= 7:                                # keep the daily research going: ask for the next queue in time
-        summary += (f"\n\nHEADS-UP: the test queues run out in about {days} day(s). Ask Claude for the next queue "
-                    "(new pre-registered ideas) so the daily research doesn't stop.")
+        summary += f"Idea agent failed: {e}"[:300] + "\n\n"
+
+    def left(m):
+        return sum(1 for r in m.read_queue() if r["status"] == "queued")
+    desk_budget = 0
+    slot1 = next((m for m in (sys.modules[__name__], auto_research4) if left(m)), None)
+    if slot1 is None:
+        desk_budget += n1
+    else:
+        s1, _ = slot1.run_batch(n1, dry_run=a.dry_run)
+        summary += s1
+    slot2 = next((m for m in (auto_research2, auto_research3) if left(m)), None)   # else: the desks
+    if slot2 is None:
+        desk_budget += n2
+    else:
+        try:
+            s2, _ = slot2.run_batch(n2, dry_run=a.dry_run)
+            summary += "\n\n" + s2
+        except Exception as e:
+            summary += f"\n\n{slot2.__name__} failed: {e}"[:300]
+    if desk_budget:                              # queues written by the idea agent, routed to the market desks
+        try:
+            summary += "\n\n" + swarm.run_day(desk_budget, dry_run=a.dry_run)
+        except Exception as e:
+            summary += f"\n\nMarket desks failed: {e}"[:300]
     if a.dry_run:
         return
     import daily_job

@@ -42,6 +42,12 @@ def main():
                     print(f"{name} seed {seed} cut {cut}: MISMATCH from {bad.date()}")
             print(f"{name} seed {seed}: {'no look-ahead' if ok else 'LOOK-AHEAD FOUND'}; "
                   f"{full.notna().mean():.0%} of days decided; {secs:.1f}s")
+    import grammar
+    specs = grammar.load_specs()
+    bad = [sid for sid, v in specs.items() if not grammar.causal_check(v["spec"])]
+    ok &= not bad
+    print(f"grammar rules registered by the idea agent: {len(specs)} checked, "
+          f"{'no look-ahead' if not bad else 'LOOK-AHEAD in ' + ', '.join(bad)}")
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

@@ -19,6 +19,10 @@ on:
         description: "Extra batch: skip the market journal"
         type: boolean
         default: false
+      ideas:
+        description: "Ask the idea agent for a new pre-registered queue now"
+        type: boolean
+        default: false
       journal_only:
         description: "Only write and send the market journal (no tests)"
         type: boolean
@@ -53,5 +57,5 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: the journal's "why it moved" section
-        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}" ${{ github.event.inputs.journal_only == 'true' && '--journal-only' || '' }} --batch2 "${{ github.event.inputs.batch2 || '4' }}" ${{ github.event.inputs.extra == 'true' && '--no-journal' || '' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: the journal's "why it moved" section and the Claude idea agent
+        run: python backtest/auto_research.py --batch "${{ github.event.inputs.batch || '5' }}" ${{ github.event.inputs.journal_only == 'true' && '--journal-only' || '' }} --batch2 "${{ github.event.inputs.batch2 || '4' }}" ${{ github.event.inputs.extra == 'true' && '--no-journal' || '' }} ${{ github.event.inputs.ideas == 'true' && '--ideas' || '' }}

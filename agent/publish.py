@@ -18,6 +18,11 @@ PUBLISH = ["journal/paper_ledger.json", "journal/SIGNALS.md", "journal/backtest_
 RESEARCH = PUBLISH + ["research/registry.csv", "research/RESEARCH_LOG.md", "research/auto_queue.csv", "research/auto_queue2.csv", "research/auto_queue3.csv", "research/auto_queue4.csv", "research/WHY_REPORT.md",
                       "journal/market", "research/market_log.csv",
                       "backtest/results/auto"]
+# files written by the idea agent and the market desks (queues 5+, their rules and documents)
+RESEARCH += sorted(str(p.relative_to(ROOT)) for p in (ROOT / "research").glob("auto_queue[0-9]*.csv")
+                   if p.name not in {"auto_queue2.csv", "auto_queue3.csv", "auto_queue4.csv"})
+RESEARCH += ["research/strategy_specs.json", "research/swarm_state.json"] + sorted(
+    str(p.relative_to(ROOT)) for p in (ROOT / "docs" / "rounds").glob("auto-research-[0-9]*.md"))
 SECRET = re.compile(r"[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}|sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}"
                     r"|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY|/Users/[^/\s]+")
 

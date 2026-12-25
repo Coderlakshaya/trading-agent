@@ -32,6 +32,10 @@ Each booked trade is then reviewed against a reference built by replaying the sa
 
 The full rules and results are in [docs/rounds/](rounds/).
 
+## Research agents
+
+Send `/agents` on Telegram to see the status of each agent and desk. See [AGENTS.md](AGENTS.md) for how they work.
+
 ## Trade Co-pilot
 
 Before a trade, send `/trade TATAMOTORS buy 100000 1` (symbol, side, capital, % of capital you accept to lose). The reply is a checklist:

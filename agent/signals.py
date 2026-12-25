@@ -193,3 +193,10 @@ TEMPLATES = {
                                                   "for a month if it rates the next 21 days above the usual odds"),
 }
 ALT = {"SAFE200": "IEF"}          # what a template holds when out of the market (default: cash)
+
+# Specs registered by the idea agent (agent/grammar.py, research/strategy_specs.json): append-only, like the above.
+try:
+    import grammar as _grammar
+except ImportError:                       # imported as a package module
+    from . import grammar as _grammar
+TEMPLATES.update(_grammar.templates())

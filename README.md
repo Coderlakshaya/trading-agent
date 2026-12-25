@@ -15,6 +15,7 @@ The project tests trading ideas the way a scientist would. Rules are written dow
 - **27 pre-registered strategy tests** across Indian stocks, US ETFs, crypto, gold, bonds and machine learning. Every result is kept, including the 21 failures.
 - **Paper trading of six strategies**, with every trade booked and reviewed against its backtest, plus a health report (GREEN / AMBER / RED).
 - **Runs in the cloud** on GitHub Actions, so the daily update doesn't need your computer.
+- **Research agents:** an orchestrator, an idea agent that writes and pre-registers new test queues by itself, a look-ahead reviewer, market desks (India, US, World, Macro, Crypto) on daily, weekly and monthly rules, and a paper agent ([how they work](docs/AGENTS.md)).
 - **Trade Co-pilot (Telegram):** `/trade SYMBOL buy` gives a pre-trade checklist with trend, events, news, a volatility-based stop and position size, and the history of similar days. `/bought`, `/sold` and `/review` keep a private trade journal and show your habits.
 - **Investor autopilot:** `/goal` plans the SIP for a goal, and `/harvest` finds the tax-free long-term gains to book each year.
 - **India event research:** pre-registered tests of index inclusions and exclusions, the turn of the month and 52-week highs ([results](docs/rounds/india-events.md)).

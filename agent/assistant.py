@@ -14,7 +14,7 @@ CLI:
   python agent/assistant.py serve                    # Telegram bot + daily check
 Telegram: /trade <sym> buy [capital] [risk%] /bought /sold /review   (Trade Co-pilot)
           /goal <target> <years> [have] /harvest   (investor autopilot)
-          /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
+          /agents /signals /paper /trades /report /pause <id> /resume <id>   (id: U1 U4 C1 G2 D2 P1)
           /status /sip /rebalance /check <idea> /units <n> <units> /help
 """
 import json
@@ -212,6 +212,14 @@ def handle(text: str, cfg_loader) -> str:
             except Exception as e:
                 return f"Trade check failed: {e}"
         return {"/bought": copilot.bought, "/sold": copilot.sold}.get(cmd, lambda _: copilot.review())(arg)
+    if cmd == "/agents":                                      # orchestrator, idea agent and market desks
+        if CLOUD:                                             # the research files live on GitHub
+            import subprocess
+            subprocess.run(["git", "fetch", "-q", "origin", "main"], cwd=ROOT, timeout=60, check=False)
+            subprocess.run(["git", "checkout", "origin/main", "--", "research"], cwd=ROOT, timeout=60, check=False)
+        sys.path.insert(0, str(ROOT / "backtest"))
+        import swarm
+        return swarm.status_text()
     if cmd == "/goal":                                        # investor autopilot (no portfolio.json needed)
         import autopilot
         return autopilot.goal_text(arg)
