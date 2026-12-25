@@ -109,15 +109,19 @@ class Floor:
 
     def download(self, symbols, **kw):
         import yfinance as yf
-        d = yf.download(symbols, group_by="ticker", progress=False, threads=True, auto_adjust=True, **kw)
         out = {}
-        for s in symbols:
-            try:
-                x = d[s].dropna(subset=["Close"])
-            except KeyError:
-                continue
-            if len(x):
-                out[s] = x
+        for threads in (True, False):                      # a second, slower try for any symbol that failed
+            left = [s for s in symbols if s not in out]
+            if not left:
+                break
+            d = yf.download(left, group_by="ticker", progress=False, threads=threads, auto_adjust=True, **kw)
+            for s in left:
+                try:
+                    x = d[s].dropna(subset=["Close"])
+                except KeyError:
+                    continue
+                if len(x):
+                    out[s] = x
         return out
 
     def headlines(self, sym, now):
