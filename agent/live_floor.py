@@ -138,7 +138,7 @@ class Floor:
 
     def world_news(self, now):
         w = self.st.get("world", {})
-        if w and now - datetime.fromisoformat(w["at"]) < timedelta(hours=1):
+        if w and now - datetime.fromisoformat(w["at"]) < timedelta(hours=1) and STATE.with_name("ipo.json").exists():
             return
         import market_journal
         items = fin.topics(market_journal.rss)
