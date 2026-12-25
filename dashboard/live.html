@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;text-align:left;cursor:pointer}:focus-visible{
 .gname{position:relative;display:block;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
 .gname span{display:block;font-weight:400}.gname .share{display:flex}.cards{padding:12px 0 0 14px;display:grid;gap:10px}
 .cards .top{display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}
-.state{display:block;border-radius:6px;padding:2px 8px;margin:6px 0;font-size:14px;font-weight:600}.bull .state{background:var(--upbg);color:var(--up)}.bear .state{background:var(--downbg);color:var(--down)}.sideways .state{background:var(--flatbg)}
+.state{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-radius:6px;padding:2px 8px;margin:5px 0;font-size:13px;background:var(--flatbg)}.state.bull{background:var(--upbg);color:var(--up)}.state.bear{background:var(--downbg);color:var(--down)}.state span{color:var(--ink)}
 .run{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;font-weight:600}
 svg.sp{display:block;width:100%;height:30px}
 @media(max-width:1080px){#root{margin:0 0 18px}#groups{grid-template-columns:1fr;gap:18px;padding-left:18px}.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
@@ -75,7 +75,7 @@ th{font-weight:500;color:var(--dim);font-size:13px;text-align:left}th,td{padding
 <p class="big" id="brief"></p>
 <div class="lead"><h2>Top and bottom <select id="scope" aria-label="Compare"></select></h2><div class="tabs" role="group" aria-label="Period" id="tabs"></div></div>
 <div class="two" id="rank"></div>
-<h2>Market map</h2><p class="dim small">Bullish or bearish is the trend on the daily chart; the percentage is today. Tap a card for its candles and the reasons behind them, or a region to see its companies. A moving blue line means the market is open and its agents are working.</p>
+<h2>Market map</h2><p class="dim small">Long term is the trend over the last months, short term the trend over the last days. They can differ: a rising market also has falling days. The percentage is today, the line the last 60 candles of 15 minutes. Tap a card for its candles and the reasons behind them, or a region to see its companies. A moving blue line means the market is open and its agents are working.</p>
 <div id="map"><svg id="wires" aria-hidden="true"></svg><button class="node" id="root"></button><div id="groups"></div></div>
 <h2>Agents at work <span class="dim small">simulated trades</span></h2><p class="dim small">The agents check every market about every 30 minutes and work through each finished 15-minute candle. Tap a trade to see what the agent saw and did.</p>
 <div class="work"><div id="trades"></div><div id="replay"></div></div>
@@ -127,9 +127,10 @@ const rows=(f,named,none)=>f.length?f.map(e=>el("div","row",el("span","dim small
 function state(x){return x.day_dir||x.dir}
 function card(x){const b=el("button","node "+(x.price==null?"":state(x)));b.dataset.key=x.sym;b.onclick=()=>show(x.sym);b._on=x.status=="live"
  if(x.price==null){b.append(el("b","",x.name),el("div","dim small","no data yet"));return b}
- b.append(el("span","top",el("b","",short(x.name)),el("span","small "+tone(x.change),pct(x.change))),el("span","state",WORD[state(x)]),spark(x.spark))
+ b.append(el("span","top",el("b","",short(x.name)),el("span","small "+tone(x.change),pct(x.change))),...(x.day_dir?[both("Long term",x.day_dir)]:[]),both("Short term",x.dir),spark(x.spark))
  for(const p of x.open)b.append(el("span","run",`${p.dir>0?"Buy":"Short"} running `,el("span",tone(p.now),pct(p.now))))
  return b}
+const both=(t,d)=>el("span","state "+d,el("span","",t),el("b","",WORD[d]))
 const short=n=>n.replace(/ \(.*\)/,"")
 function shareBar(b){const s=el("span","share");s.setAttribute("aria-hidden","true");for(const [k,n] of [["bull",b.bull],["side",b.n-b.bull-b.bear],["bear",b.bear]])if(n){const i=el("i",k);i.style.flex=n;s.append(i)}return s}
 function periodTabs(id){$(id).replaceChildren(...Object.keys(PERIOD).map(k=>{const b=el("button","",k);b.setAttribute("aria-pressed",k==period);b.onclick=()=>{period=k;rank();tree();[...$(id).children].find(x=>x.textContent==k).focus()};return b}))}
@@ -211,7 +212,7 @@ function draw(){const m=D.markets.filter(x=>x.price!=null),live=m.filter(x=>x.st
  $("alert").style.display=age>LATE?"block":"none";$("alert").textContent=`The agents have not run for ${age>120?Math.round(age/60)+" hours":Math.round(age)+" minutes"}. The next round catches up on what they missed.`
  const c=k=>m.filter(x=>state(x)==k).length;$("brief").textContent=brief(m,c);rank();work();tree();net();find()
  $("heads").replaceChildren(...(D.world?D.world.items.slice(0,9).map(t=>el("div","row one",el("div","dim small",t.topic),link(t.items[0]))):[el("p","dim","No news yet.")]))
- $("root").onclick=()=>show("root");$("root").replaceChildren(el("b","","Orchestrator"),el("div","",`${D.bots} agents: ${c("bull")} markets bullish, ${c("bear")} bearish, ${c("sideways")} sideways`),el("div","","Simulated result ",el("b",tone(D.account),pct(D.account)),` after ${D.trades} trades`))
+ $("root").onclick=()=>show("root");$("root").replaceChildren(el("b","","Orchestrator"),el("div","",`${D.bots} agents. Long term: ${c("bull")} markets bullish, ${c("bear")} bearish, ${c("sideways")} sideways`),el("div","","Simulated result ",el("b",tone(D.account),pct(D.account)),` after ${D.trades} trades`))
  const focus=document.activeElement&&document.activeElement.dataset.key
  $("groups").replaceChildren(...GROUPS.map(([g,desks])=>{const xs=D.markets.filter(x=>desks.includes(x.desk)),on=xs.some(x=>x.status=="live"),B=D.breadth&&D.breadth[g]&&D.breadth[g].all,n=el("button","gname",g,el("span","dim small",on?"open":xs.every(x=>x.status=="no new prices")?"holiday or no prices":"closed"),B?el("span","small",`${B.bull} of ${B.n} bullish`):null,B?shareBar(B):null);n._on=on;n.dataset.key="g:"+g;n.onclick=()=>{region=g;tree();$("inside").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};return el("section","",n,el("div","cards",...xs.map(card)))}),
   el("section","",el("div","gname","Finance agent",el("span","dim small","news and money")),el("div","cards",info("news","News",D.world?`${D.world.items.length} topics, ${clock(D.world.at)}`:"none yet"),info("ipo","IPOs",D.ipos?`${D.ipos.items.length} on NSE`:"none yet"),info("sec","Industries",D.sectors?`Best month: ${D.sectors.items[0].name}`:"none yet"))))
@@ -225,7 +226,7 @@ function rank(){periodTabs("tabs");const F=PERIOD[period][0],d=PERIOD[period][1]
  $("rank").replaceChildren(el("section","",el("h3","","Top 5"),el("div","box",...L.slice(0,5).map(row))),el("section","",el("h3","","Bottom 5"),el("div","box",...L.slice(-5).reverse().map(row))))}
 function brief(m,c){const w=x=>x.chg?x.chg["1 week"]:null,a=m.filter(x=>w(x)!=null).sort((x,y)=>w(y)-w(x)),i=D.sectors?D.sectors.items:[],ind=i.filter(x=>x.where=="India")
  const B=D.breadth?Object.values(D.breadth).map(b=>b.all):[],sum=k=>B.reduce((t,b)=>t+b[k],0)
- return`On the daily chart, ${c("bull")} of ${m.length} markets are bullish and ${c("bear")} bearish.`+(B.length?` Of ${sum("n")} companies, coins and commodities, ${sum("day_up")} rose and ${sum("day_down")} fell on the last day.`:"")+(a.length?` This week ${a[0].name} did best (${pct(w(a[0]),1)}) and ${a[a.length-1].name} worst (${pct(w(a[a.length-1]),1)}).`:"")+(ind.length?` In India, ${ind[0].name} had the best month (${pct(ind[0].month,1)}) and ${ind[ind.length-1].name} the weakest (${pct(ind[ind.length-1].month,1)}).`:"")}
+ return`Long term, ${c("bull")} of ${m.length} markets are bullish and ${c("bear")} bearish.`+(B.length?` Of ${sum("n")} companies, coins and commodities, ${sum("day_up")} rose and ${sum("day_down")} fell on the last day.`:"")+(a.length?` This week ${a[0].name} did best (${pct(w(a[0]),1)}) and ${a[a.length-1].name} worst (${pct(w(a[a.length-1]),1)}).`:"")+(ind.length?` In India, ${ind[0].name} had the best month (${pct(ind[0].month,1)}) and ${ind[ind.length-1].name} the weakest (${pct(ind[ind.length-1].month,1)}).`:"")}
 function wires(){const s=$("wires"),o=$("map").getBoundingClientRect(),q=e=>{const r=e.getBoundingClientRect();return{l:r.left-o.left,t:r.top-o.top,b:r.bottom-o.top,w:r.width,h:r.height}},P=[],R=q($("root")),wide=innerWidth>1080
  for(const g of $("groups").children){const n=g.firstChild,G=q(n);
   if(wide){const x=G.l+G.w/2,y=R.b+22,cx=R.l+R.w/2;P.push([`M${cx},${R.b}V${y}H${x}V${G.t}`,n._on])}else P.push([`M${R.l+8},${R.b}V${G.t+G.h/2}H${G.l}`,n._on])
@@ -251,7 +252,7 @@ function fill(key){const x=D.markets.find(m=>m.sym==key),out=[];let title
  else if(x.price==null){title=x.name;out.push(el("p","","No data yet."))}
  else{title=x.name;const g=x.chg||{},a=x.day_dir,b=x.dir
   out.push(el("p","dim",`${num(x.price)}. ${x.status=="live"?"Open now":x.status=="closed"?"Closed now":"No new prices, probably a holiday"}. Last candle ${stamp(x.last)}.`),
-   el("p","big",a?(a==b?`${x.name} is ${PLAIN[a]} on both the daily and the 15-minute chart.`:`${x.name} is ${PLAIN[a]} on the daily chart and ${PLAIN[b]} on the 15-minute chart.`):`${x.name} is ${PLAIN[b]} on the 15-minute chart.`),el("p","dim small","Bullish means the price is above its 50- and 200-candle averages, with the shorter one on top. Bearish is the opposite."),
+   el("p","big",a?(a==b?`${x.name} is ${PLAIN[a]} both long term and short term.`:`Long term ${x.name} is ${PLAIN[a]}, short term it is ${PLAIN[b]}.`):`${x.name} is ${PLAIN[b]} on the 15-minute chart.`),el("p","dim small","Long term uses daily candles, short term 15-minute candles. Bullish means the price is above its averages of the last 50 and 200 candles, with the 50 above the 200. Bearish is the opposite."),
    el("div","per",...[...(C&&C[key]?FRAMES.slice(0,3).map(n=>["Last "+n,C[key][n].change,2]):[]),["Today",x.change,2],["1 week",g["1 week"],1],["1 month",g["1 month"],1],["1 year",g["1 year"],0]].map(([l,v,d])=>el("div","",el("span","dim small",l),el("b",tone(v),pct(v,d))))),
    ...candles(x))
   const L=D.links,li=L?L.syms.indexOf(key):-1
