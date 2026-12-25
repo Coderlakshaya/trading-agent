@@ -1,0 +1,13 @@
+G5-003: S0001 on Bitcoin (BTC-USD), 2015-03-21 -> 2026-12-12
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.15%/switch
+in market 64%; switches/yr 2.6
+                  CAGR   MaxDD  xSharpe
+strategy         53.3%  -68.0%     1.02
+buy & hold       55.7%  -83.4%     0.98
+strat 2022+      11.4%  -41.7%     0.37
+B&H 2022+         0.5%  -66.9%     0.19
+timing t 1.63 > 3.94 -> FAIL
+excess Sharpe 1.02 > B&H 0.98 -> PASS
+hold-out excess Sharpe 0.37 > B&H 0.19 -> PASS
+MaxDD -68.0% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

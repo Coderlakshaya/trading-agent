@@ -1,33 +1,37 @@
-# Research log (auto-generated 2026-12-19 from registry.csv and mistakes.csv; edit those, not this file)
+# Research log (auto-generated 2026-12-25 from registry.csv and mistakes.csv; edit those, not this file)
 
 ## Scoreboard
 
-- **Tests run:** 372 pre-registered tests in 11 rounds
-- **Passed:** 7 (2%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash), A106 RSI2 on UK (EWU)
+- **Tests run:** 501 pre-registered tests in 14 rounds
+- **Passed:** 7 (1%): U1 Multi-asset trend (Faber GTAA-5), U4 RSI(2) dip-buying on SPY, C1 Bitcoin 50-day trend, G2 Nifty 80 + gold 20 (INR), T1 Nasdaq-100 200-day trend, D2 Permanent Portfolio (25% SPY/TLT/GLD/cash), A106 RSI2 on UK (EWU)
 - **Watch list (post-hoc or near miss, NOT passes):** A Low-volatility 30, U6 Turn-of-month (India), C3 Ethereum 50-day trend, D1 Risk parity SPY/TLT/GLD
-- **Bar for the next test:** with 372 tests done, a new single test should clear t > 3.82 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
+- **Bar for the next test:** with 501 tests done, a new single test should clear t > 3.89 (Bonferroni, 5%). At 100 tests that's t > 3.48; at 1,000, t > 4.06; at 100,000, t > 5.03.
   Testing more ideas is fine, but the bar must rise. Otherwise luck starts producing "winners".
 
 ## What worked and what didn't, by idea family
 
 | Family | Pass | Fail |
 |---|---|---|
-| trend | 3 | 185 |
+| trend | 3 | 203 |
 | allocation | 2 | 2 |
-| mean reversion | 2 | 57 |
-| calendar | 0 | 2 |
+| mean reversion | 2 | 69 |
+| calendar | 0 | 3 |
 | cross-sectional momentum | 0 | 2 |
-| low risk | 0 | 3 |
+| event study | 0 | 4 |
+| low risk | 0 | 4 |
 | low volatility | 0 | 1 |
 | low-vol | 0 | 1 |
 | low-vol+timing | 0 | 1 |
 | machine learning | 0 | 3 |
 | momentum | 0 | 42 |
+| momentum (52-week high) | 0 | 1 |
+| momentum (W) | 0 | 4 |
 | risk management | 0 | 1 |
 | timing | 0 | 1 |
 | trend + safe haven | 0 | 25 |
 | trend + volatility | 0 | 38 |
 | trend/breakout | 0 | 1 |
+| walk-forward learning | 0 | 88 |
 
 ## Every test
 
@@ -405,6 +409,135 @@
 | A188 | auto | 2026-12-19 | TSMOM on India MSCI (INDA) | India MSCI (INDA) | t -1.08; xSharpe 0.02 vs 0.30; hold-out -0.43 vs 0.02; DD -26% vs -45%; CAGR 1.1% vs 6.0% | FAIL | rejected |  |
 | A189 | auto | 2026-12-19 | GOLDEN on Dow 30 (DIA) | Dow 30 (DIA) | t -0.78; xSharpe 0.34 vs 0.43; hold-out 0.13 vs 0.34; DD -39% vs -52%; CAGR 5.7% vs 8.6% | FAIL | rejected |  |
 | A190 | auto | 2026-12-19 | TREND200 on Oil (USO) | Oil (USO) | t 0.46; xSharpe 0.07 vs 0.02; hold-out 0.21 vs 0.58; DD -76% vs -98%; CAGR 0.6% vs -4.8% | FAIL | rejected |  |
+| Q057 | auto3 | 2026-12-19 | TREND100 on Nifty PSE | Nifty PSE | t 0.60; xSharpe 0.16 vs 0.19; hold-out 0.49 vs 0.75; DD -30% vs -55%; CAGR 7.1% vs 7.4% | FAIL | rejected |  |
+| Q058 | auto3 | 2026-12-19 | TREND50 on US Tech (XLK) | US Tech (XLK) | t 0.10; xSharpe 0.41 vs 0.41; hold-out 0.64 vs 0.51; DD -34% vs -82%; CAGR 7.4% vs 9.7% | FAIL | rejected |  |
+| Q059 | auto3 | 2026-12-19 | TREND50 on South Africa (EZA) | South Africa (EZA) | t -1.53; xSharpe 0.03 vs 0.37; hold-out 0.27 vs 0.33; DD -76% vs -65%; CAGR 0.3% vs 8.8% | FAIL | rejected |  |
+| Q060 | auto3 | 2026-12-19 | RSI2 on US Utilities (XLU) | US Utilities (XLU) | t 0.28; xSharpe 0.07 vs 0.38; hold-out -0.15 vs 0.24; DD -15% vs -52%; CAGR 2.2% vs 7.7% | FAIL | rejected |  |
+| Q061 | auto3 | 2026-12-19 | TREND100 on Nifty Energy | Nifty Energy | t 0.02; xSharpe 0.19 vs 0.31; hold-out 0.39 vs 0.32; DD -39% vs -41%; CAGR 7.4% vs 10.3% | FAIL | rejected |  |
+| Q062 | auto3 | 2026-12-19 | RSI2 on US Energy (XLE) | US Energy (XLE) | t 1.30; xSharpe 0.28 vs 0.36; hold-out 0.33 vs 0.71; DD -24% vs -71%; CAGR 4.2% vs 8.5% | FAIL | rejected |  |
+| Q063 | auto3 | 2026-12-19 | TREND50 on Nifty Next 50 | Nifty Next 50 | t 2.22; xSharpe 0.63 vs 0.32; hold-out 0.70 vs 0.41; DD -32% vs -72%; CAGR 14.5% vs 10.6% | FAIL | rejected |  |
+| Q064 | auto3 | 2026-12-19 | RSI2 on US Consumer staples (XLP) | US Consumer staples (XLP) | t 1.81; xSharpe 0.32 vs 0.42; hold-out 0.27 vs 0.18; DD -11% vs -36%; CAGR 3.5% vs 7.5% | FAIL | rejected |  |
+| Q065 | auto3 | 2026-12-19 | TREND50 on Netherlands (EWN) | Netherlands (EWN) | t -0.64; xSharpe 0.14 vs 0.31; hold-out 0.37 vs 0.22; DD -66% vs -65%; CAGR 3.4% vs 7.1% | FAIL | rejected |  |
+| Q066 | auto3 | 2026-12-19 | RSI2 on Nifty PSU Bank | Nifty PSU Bank | t -0.45; xSharpe -0.15 vs 0.24; hold-out -0.33 vs 0.95; DD -27% vs -75%; CAGR 3.3% vs 8.5% | FAIL | rejected |  |
+| Q067 | auto3 | 2026-12-19 | TREND50 on US Health care (XLV) | US Health care (XLV) | t -1.47; xSharpe 0.12 vs 0.43; hold-out 0.07 vs 0.23; DD -40% vs -39%; CAGR 2.8% vs 8.5% | FAIL | rejected |  |
+| Q068 | auto3 | 2026-12-19 | TREND50 on Sweden (EWD) | Sweden (EWD) | t -0.70; xSharpe 0.17 vs 0.34; hold-out -0.34 vs 0.12; DD -57% vs -74%; CAGR 3.8% vs 8.3% | FAIL | rejected |  |
+| Q070 | auto3 | 2026-12-19 | TREND100 on Nifty MNC | Nifty MNC | t 0.91; xSharpe 0.59 vs 0.52; hold-out 0.58 vs 0.38; DD -18% vs -36%; CAGR 12.0% vs 13.1% | FAIL | rejected |  |
+| Q071 | auto3 | 2026-12-19 | RSI2 on US Financials (XLF) | US Financials (XLF) | t 1.89; xSharpe 0.38 vs 0.28; hold-out 0.22 vs 0.34; DD -12% vs -83%; CAGR 4.4% vs 6.1% | FAIL | rejected |  |
+| Q072 | auto3 | 2026-12-19 | RSI2 on Europe (VGK) | Europe (VGK) | t 0.96; xSharpe 0.19 vs 0.29; hold-out 0.34 vs 0.25; DD -13% vs -64%; CAGR 2.8% vs 5.9% | FAIL | rejected |  |
+| Q073 | auto3 | 2026-12-19 | TREND100 on Nifty Auto | Nifty Auto | t 0.42; xSharpe 0.51 vs 0.52; hold-out 0.74 vs 0.83; DD -29% vs -62%; CAGR 12.5% vs 15.3% | FAIL | rejected |  |
+| Q074 | auto3 | 2026-12-19 | TREND100 on Nifty 50 | Nifty 50 | t 1.10; xSharpe 0.42 vs 0.26; hold-out 0.13 vs 0.26; DD -16% vs -52%; CAGR 10.5% vs 9.2% | FAIL | rejected |  |
+| Q075 | auto3 | 2026-12-19 | TREND100 on Nifty Metal | Nifty Metal | t 1.65; xSharpe 0.50 vs 0.30; hold-out 0.27 vs 0.52; DD -33% vs -64%; CAGR 14.1% vs 10.3% | FAIL | rejected |  |
+| Q076 | auto3 | 2026-12-19 | RSI2 on France (EWQ) | France (EWQ) | t 2.26; xSharpe 0.39 vs 0.29; hold-out 0.04 vs 0.11; DD -13% vs -61%; CAGR 4.9% vs 6.6% | FAIL | rejected |  |
+| Q077 | auto3 | 2026-12-19 | TREND100 on Nifty Bank | Nifty Bank | t 0.78; xSharpe 0.43 vs 0.33; hold-out -0.05 vs 0.48; DD -26% vs -65%; CAGR 12.0% vs 11.3% | FAIL | rejected |  |
+| Q078 | auto3 | 2026-12-19 | 3 lowest-volatility of 9 US sector ETFs | 3 lowest-volatility of 9 US sector ETFs | z 0.59; xSharpe 0.50 vs 0.45; hold-out 0.23 vs 0.45; DD -38% vs -54%; CAGR 8.6% vs 8.8% | FAIL | rejected |  |
+| Q079 | auto3 | 2026-12-19 | TREND50 on Belgium (EWK) | Belgium (EWK) | t 0.41; xSharpe 0.27 vs 0.27; hold-out 0.06 vs 0.23; DD -42% vs -74%; CAGR 5.3% vs 6.1% | FAIL | rejected |  |
+| Q080 | auto3 | 2026-12-19 | RSI2 on US Tech (XLK) | US Tech (XLK) | t 1.64; xSharpe 0.34 vs 0.39; hold-out 0.50 vs 0.51; DD -14% vs -82%; CAGR 4.5% vs 9.1% | FAIL | rejected |  |
+| Q081 | auto3 | 2026-12-19 | RSI2 on Italy (EWI) | Italy (EWI) | t 1.86; xSharpe 0.32 vs 0.28; hold-out 0.24 vs 0.56; DD -12% vs -70%; CAGR 4.6% vs 6.2% | FAIL | rejected |  |
+| Q082 | auto3 | 2026-12-19 | RSI2 on Nifty MNC | Nifty MNC | t -0.51; xSharpe -0.21 vs 0.56; hold-out -0.19 vs 0.38; DD -12% vs -36%; CAGR 4.2% vs 13.9% | FAIL | rejected |  |
+| Q083 | auto3 | 2026-12-19 | TREND50 on France (EWQ) | France (EWQ) | t -1.40; xSharpe 0.02 vs 0.30; hold-out -0.36 vs 0.11; DD -50% vs -61%; CAGR 1.3% vs 6.8% | FAIL | rejected |  |
+| Q084 | auto3 | 2026-12-19 | TREND50 on Turkey (TUR) | Turkey (TUR) | t 1.13; xSharpe 0.31 vs 0.14; hold-out 0.42 vs 0.41; DD -47% vs -72%; CAGR 5.9% vs -0.3% | FAIL | rejected |  |
+| Q085 | auto3 | 2026-12-19 | TREND50 on Indonesia (EIDO) | Indonesia (EIDO) | t -0.22; xSharpe -0.14 vs -0.05; hold-out -0.44 vs -0.64; DD -57% vs -64%; CAGR -1.9% vs -3.3% | FAIL | rejected |  |
+| Q086 | auto3 | 2026-12-19 | RSI2 on Switzerland (EWL) | Switzerland (EWL) | t 0.98; xSharpe 0.18 vs 0.36; hold-out -0.31 vs 0.14; DD -14% vs -52%; CAGR 3.2% vs 7.9% | FAIL | rejected |  |
+| Q087 | auto3 | 2026-12-19 | RSI2 on Nifty Next 50 | Nifty Next 50 | t 0.99; xSharpe 0.16 vs 0.49; hold-out -0.17 vs 0.41; DD -11% vs -53%; CAGR 6.6% vs 14.5% | FAIL | rejected |  |
+| Q088 | auto3 | 2026-12-19 | TREND50 on Chile (ECH) | Chile (ECH) | t 1.20; xSharpe 0.27 vs 0.11; hold-out 0.03 vs 0.44; DD -37% vs -74%; CAGR 4.6% vs 0.7% | FAIL | rejected |  |
+| W001 | auto4 | 2026-12-19 | WFLOGIT on US Financials (XLF) | US Financials (XLF) | t 0.06; xSharpe 0.25 vs 0.29; hold-out 0.41 vs 0.34; DD -49% vs -83%; CAGR 4.6% vs 6.0% | FAIL | rejected |  |
+| W002 | auto4 | 2026-12-19 | WFLOGIT on Turkey (TUR) | Turkey (TUR) | t -0.62; xSharpe -0.12 vs 0.03; hold-out 0.39 vs 0.41; DD -66% vs -72%; CAGR -2.8% vs -3.0% | FAIL | rejected |  |
+| W003 | auto4 | 2026-12-19 | WFSEL on S&P 500 (SPY) | S&P 500 (SPY) | t 1.13; xSharpe 0.68 vs 0.48; hold-out 0.09 vs 0.43; DD -19% vs -55%; CAGR 10.0% vs 10.1% | FAIL | rejected |  |
+| W004 | auto4 | 2026-12-19 | WFLOGIT on US Utilities (XLU) | US Utilities (XLU) | t 1.23; xSharpe 0.53 vs 0.43; hold-out 0.95 vs 0.24; DD -43% vs -46%; CAGR 8.1% vs 8.5% | FAIL | rejected |  |
+| W005 | auto4 | 2026-12-19 | WFLOGIT on Canada (EWC) | Canada (EWC) | t -1.60; xSharpe 0.06 vs 0.38; hold-out -0.20 vs 0.42; DD -44% vs -61%; CAGR 1.9% vs 8.3% | FAIL | rejected |  |
+| W006 | auto4 | 2026-12-19 | WFSEL on Spain (EWP) | Spain (EWP) | t 0.25; xSharpe 0.29 vs 0.29; hold-out 0.40 vs 0.77; DD -41% vs -61%; CAGR 5.6% vs 6.2% | FAIL | rejected |  |
+| W007 | auto4 | 2026-12-19 | WFLOGIT on Gold (GLD) | Gold (GLD) | t -0.18; xSharpe 0.28 vs 0.42; hold-out 0.32 vs 0.59; DD -41% vs -46%; CAGR 4.6% vs 7.7% | FAIL | rejected |  |
+| W008 | auto4 | 2026-12-19 | WFLOGIT on Nifty Pharma | Nifty Pharma | t -0.34; xSharpe 0.16 vs 0.41; hold-out 0.54 vs 0.81; DD -27% vs -53%; CAGR 6.9% vs 12.2% | FAIL | rejected |  |
+| W009 | auto4 | 2026-12-19 | WFLOGIT on Thailand (THD) | Thailand (THD) | t 0.66; xSharpe 0.19 vs 0.14; hold-out 0.18 vs -0.11; DD -43% vs -49%; CAGR 3.4% vs 2.2% | FAIL | rejected |  |
+| W010 | auto4 | 2026-12-19 | WFLOGIT on Sweden (EWD) | Sweden (EWD) | t -1.85; xSharpe -0.04 vs 0.32; hold-out 0.14 vs 0.12; DD -66% vs -74%; CAGR -0.7% vs 7.3% | FAIL | rejected |  |
+| W011 | auto4 | 2026-12-19 | WFLOGIT on Nifty 50 | Nifty 50 | t 0.21; xSharpe 0.22 vs 0.32; hold-out 0.08 vs 0.26; DD -40% vs -38%; CAGR 7.8% vs 9.9% | FAIL | rejected |  |
+| W012 | auto4 | 2026-12-19 | WFSEL on Nifty Pharma | Nifty Pharma | t 0.67; xSharpe 0.37 vs 0.37; hold-out 0.79 vs 0.81; DD -31% vs -53%; CAGR 10.2% vs 11.3% | FAIL | rejected |  |
+| W013 | auto4 | 2026-12-19 | WFSEL on Nifty 500 | Nifty 500 | t -0.38; xSharpe 0.36 vs 0.54; hold-out 0.10 vs 0.37; DD -38% vs -38%; CAGR 10.0% vs 14.4% | FAIL | rejected |  |
+| W014 | auto4 | 2026-12-19 | WFLOGIT on Australia (EWA) | Australia (EWA) | t -0.74; xSharpe 0.18 vs 0.33; hold-out 0.20 vs 0.15; DD -48% vs -67%; CAGR 3.7% vs 7.4% | FAIL | rejected |  |
+| W015 | auto4 | 2026-12-19 | WFSEL on Australia (EWA) | Australia (EWA) | t -0.29; xSharpe 0.32 vs 0.34; hold-out -0.36 vs 0.15; DD -43% vs -67%; CAGR 6.0% vs 7.9% | FAIL | rejected |  |
+| W016 | auto4 | 2026-12-19 | WFSEL on UK (EWU) | UK (EWU) | t -0.14; xSharpe 0.15 vs 0.20; hold-out 0.49 vs 0.43; DD -41% vs -64%; CAGR 3.2% vs 4.1% | FAIL | rejected |  |
+| W017 | auto4 | 2026-12-19 | WFLOGIT on Nifty Consumption | Nifty Consumption | t -0.40; xSharpe 0.24 vs 0.45; hold-out 0.50 vs 0.51; DD -32% vs -32%; CAGR 8.1% vs 12.0% | FAIL | rejected |  |
+| W018 | auto4 | 2026-12-19 | WFSEL on Nifty Infrastructure | Nifty Infrastructure | t -0.31; xSharpe 0.23 vs 0.44; hold-out 0.07 vs 0.55; DD -25% vs -44%; CAGR 8.0% vs 12.8% | FAIL | rejected |  |
+| W020 | auto4 | 2026-12-19 | WFSEL on Agriculture (DBA) | Agriculture (DBA) | t 0.91; xSharpe 0.11 vs 0.04; hold-out 0.16 vs 0.38; DD -30% vs -62%; CAGR 2.1% vs 1.1% | FAIL | rejected |  |
+| W021 | auto4 | 2026-12-19 | WFLOGIT on Netherlands (EWN) | Netherlands (EWN) | t -1.44; xSharpe 0.01 vs 0.27; hold-out 0.50 vs 0.22; DD -68% vs -65%; CAGR 0.4% vs 5.8% | FAIL | rejected |  |
+| W022 | auto4 | 2026-12-19 | WFSEL on Nifty Auto | Nifty Auto | t -0.09; xSharpe 0.32 vs 0.36; hold-out 0.51 vs 0.83; DD -27% vs -62%; CAGR 9.7% vs 11.5% | FAIL | rejected |  |
+| W023 | auto4 | 2026-12-19 | WFLOGIT on Nifty FMCG | Nifty FMCG | t -0.79; xSharpe 0.03 vs 0.24; hold-out -0.27 vs 0.07; DD -25% vs -36%; CAGR 5.2% vs 8.4% | FAIL | rejected |  |
+| W024 | auto4 | 2026-12-19 | WFSEL on Hong Kong (EWH) | Hong Kong (EWH) | t -0.07; xSharpe 0.24 vs 0.28; hold-out 0.20 vs 0.01; DD -49% vs -64%; CAGR 4.8% vs 6.0% | FAIL | rejected |  |
+| W025 | auto4 | 2026-12-19 | WFLOGIT on Belgium (EWK) | Belgium (EWK) | t 0.18; xSharpe 0.25 vs 0.24; hold-out 0.24 vs 0.23; DD -46% vs -74%; CAGR 4.8% vs 4.9% | FAIL | rejected |  |
+| W026 | auto4 | 2026-12-19 | WFSEL on US 7-10y Treasuries (IEF) | US 7-10y Treasuries (IEF) | t 0.85; xSharpe 0.30 vs 0.22; hold-out -0.47 vs -0.66; DD -10% vs -24%; CAGR 3.4% vs 3.1% | FAIL | rejected |  |
+| W027 | auto4 | 2026-12-19 | WFLOGIT on US Industrials (XLI) | US Industrials (XLI) | t -0.41; xSharpe 0.26 vs 0.47; hold-out 0.51 vs 0.46; DD -42% vs -62%; CAGR 4.6% vs 9.7% | FAIL | rejected |  |
+| W028 | auto4 | 2026-12-19 | WFLOGIT on US high yield (HYG) | US high yield (HYG) | t -0.30; xSharpe 0.34 vs 0.48; hold-out 0.43 vs -0.08; DD -22% vs -22%; CAGR 3.4% vs 5.2% | FAIL | rejected |  |
+| W029 | auto4 | 2026-12-19 | WFLOGIT on US Consumer discretionary (XLY) | US Consumer discretionary (XLY) | t -1.10; xSharpe 0.17 vs 0.46; hold-out 0.05 vs 0.11; DD -57% vs -59%; CAGR 3.2% vs 10.0% | FAIL | rejected |  |
+| W030 | auto4 | 2026-12-19 | WFLOGIT on Dow 30 (DIA) | Dow 30 (DIA) | t -0.06; xSharpe 0.27 vs 0.44; hold-out 0.49 vs 0.34; DD -45% vs -52%; CAGR 4.7% vs 8.5% | FAIL | rejected |  |
+| W031 | auto4 | 2026-12-19 | WFLOGIT on US real estate (VNQ) | US real estate (VNQ) | t -0.10; xSharpe 0.30 vs 0.29; hold-out 0.01 vs -0.12; DD -42% vs -67%; CAGR 5.5% vs 5.7% | FAIL | rejected |  |
+| W032 | auto4 | 2026-12-19 | WFLOGIT on Taiwan (EWT) | Taiwan (EWT) | t -0.50; xSharpe 0.33 vs 0.43; hold-out 0.03 vs 0.45; DD -49% vs -63%; CAGR 6.3% vs 10.2% | FAIL | rejected |  |
+| W033 | auto4 | 2026-12-19 | WFLOGIT on Germany (EWG) | Germany (EWG) | t -0.62; xSharpe 0.10 vs 0.23; hold-out 0.15 vs 0.21; DD -59% vs -68%; CAGR 2.3% vs 4.8% | FAIL | rejected |  |
+| W034 | auto4 | 2026-12-19 | WFLOGIT on Agriculture (DBA) | Agriculture (DBA) | t -0.39; xSharpe -0.07 vs 0.04; hold-out -0.21 vs 0.38; DD -28% vs -62%; CAGR 0.5% vs 1.1% | FAIL | rejected |  |
+| W035 | auto4 | 2026-12-19 | WFSEL on US Financials (XLF) | US Financials (XLF) | t -0.15; xSharpe 0.27 vs 0.28; hold-out 0.11 vs 0.34; DD -48% vs -83%; CAGR 5.0% vs 5.9% | FAIL | rejected |  |
+| W036 | auto4 | 2026-12-19 | WFSEL on Nifty 50 | Nifty 50 | t -1.23; xSharpe 0.04 vs 0.31; hold-out -0.22 vs 0.26; DD -26% vs -38%; CAGR 5.4% vs 9.7% | FAIL | rejected |  |
+| W037 | auto4 | 2026-12-19 | WFSEL on Chile (ECH) | Chile (ECH) | t 0.23; xSharpe -0.03 vs -0.03; hold-out -0.00 vs 0.44; DD -55% vs -74%; CAGR -0.3% vs -2.4% | FAIL | rejected |  |
+| W038 | auto4 | 2026-12-19 | WFSEL on US Consumer staples (XLP) | US Consumer staples (XLP) | t -1.48; xSharpe 0.26 vs 0.48; hold-out 0.04 vs 0.18; DD -23% vs -32%; CAGR 4.2% vs 7.8% | FAIL | rejected |  |
+| W039 | auto4 | 2026-12-19 | WFLOGIT on US 7-10y Treasuries (IEF) | US 7-10y Treasuries (IEF) | t 0.72; xSharpe 0.22 vs 0.21; hold-out -0.65 vs -0.66; DD -21% vs -24%; CAGR 2.8% vs 3.0% | FAIL | rejected |  |
+| W040 | auto4 | 2026-12-19 | WFLOGIT on Bitcoin | Bitcoin | t 0.94; xSharpe 0.79 vs 0.92; hold-out 0.32 vs 0.19; DD -82% vs -83%; CAGR 35.5% vs 51.5% | FAIL | rejected |  |
+| EV1 | event | 2026-12-19 | Nifty 100 inclusion, 20 days before the effective date | India (Nifty 100 / Nifty 50) | mean +0.78% over 34 dates (126 events), t 0.69; 2022+ +0.86% | FAIL | rejected |  |
+| EV2 | event | 2026-12-19 | Nifty 100 inclusion, 60 days after the effective date | India (Nifty 100 / Nifty 50) | mean +2.51% over 33 dates (121 events), t 1.68; 2022+ +1.79% | FAIL | rejected |  |
+| EV3 | event | 2026-12-19 | Nifty 100 exclusion, 20 days before the effective date | India (Nifty 100 / Nifty 50) | mean +3.60% over 30 dates (119 events), t 1.06; 2022+ -0.86% | FAIL | rejected |  |
+| EV4 | event | 2026-12-19 | Nifty 100 exclusion, 60 days after the effective date | India (Nifty 100 / Nifty 50) | mean +1.96% over 37 dates (123 events), t 0.53; 2022+ +7.58% | FAIL | rejected |  |
+| EV5 | event | 2026-12-19 | Turn of the month, Nifty 50 | India (Nifty 100 / Nifty 50) | TOM +0.135%/day vs +0.016%, t 2.52; 2022+ diff +0.102% | FAIL | rejected |  |
+| EV6 | event | 2026-12-19 | 52-week-high 20 of the Nifty 100 | India (Nifty 100 / Nifty 50) | t -1.04; xSharpe 0.33 vs 0.46; hold-out 0.28 vs 0.54; DD -38% vs -41%; CAGR 10.1% vs 12.4% | FAIL | rejected |  |
+| W041 | auto4 | 2026-12-20 | WFSEL on Mexico (EWW) | Mexico (EWW) | t -1.74; xSharpe 0.03 vs 0.36; hold-out -0.18 vs 0.36; DD -72% vs -65%; CAGR 0.6% vs 8.5% | FAIL | rejected |  |
+| W042 | auto4 | 2026-12-20 | WFSEL on China large caps (FXI) | China large caps (FXI) | t -0.72; xSharpe -0.10 vs 0.06; hold-out -0.46 vs -0.01; DD -51% vs -71%; CAGR -2.3% vs -2.1% | FAIL | rejected |  |
+| W043 | auto4 | 2026-12-20 | WFSEL on Emerging markets (EEM) | Emerging markets (EEM) | t -0.77; xSharpe 0.04 vs 0.24; hold-out 0.16 vs 0.18; DD -47% vs -66%; CAGR 1.0% vs 4.5% | FAIL | rejected |  |
+| W044 | auto4 | 2026-12-20 | WFLOGIT on Nifty PSE | Nifty PSE | t 0.38; xSharpe 0.25 vs 0.31; hold-out 0.84 vs 0.75; DD -41% vs -55%; CAGR 8.3% vs 10.3% | FAIL | rejected |  |
+| W045 | auto4 | 2026-12-20 | WFLOGIT on Europe (VGK) | Europe (VGK) | t -0.26; xSharpe 0.16 vs 0.25; hold-out 0.66 vs 0.25; DD -41% vs -61%; CAGR 2.8% vs 4.6% | FAIL | rejected |  |
+| W046 | auto4 | 2026-12-20 | WFSEL on US Consumer discretionary (XLY) | US Consumer discretionary (XLY) | t -0.82; xSharpe 0.32 vs 0.47; hold-out -0.55 vs 0.11; DD -38% vs -59%; CAGR 5.2% vs 10.1% | FAIL | rejected |  |
+| W047 | auto4 | 2026-12-20 | WFSEL on Indonesia (EIDO) | Indonesia (EIDO) | t -0.54; xSharpe -0.30 vs -0.18; hold-out -0.84 vs -0.64; DD -49% vs -62%; CAGR -4.6% vs -6.4% | FAIL | rejected |  |
+| W048 | auto4 | 2026-12-20 | WFSEL on Europe (VGK) | Europe (VGK) | t -0.45; xSharpe 0.14 vs 0.26; hold-out 0.30 vs 0.25; DD -49% vs -61%; CAGR 2.3% vs 4.8% | FAIL | rejected |  |
+| W049 | auto4 | 2026-12-20 | WFSEL on Turkey (TUR) | Turkey (TUR) | t 0.46; xSharpe 0.10 vs 0.05; hold-out 0.02 vs 0.41; DD -53% vs -72%; CAGR 1.4% vs -2.3% | FAIL | rejected |  |
+| W050 | auto4 | 2026-12-21 | WFLOGIT on Nifty 500 | Nifty 500 | t -0.03; xSharpe 0.40 vs 0.56; hold-out 0.18 vs 0.36; DD -36% vs -38%; CAGR 10.3% vs 14.8% | FAIL | rejected |  |
+| W051 | auto4 | 2026-12-21 | WFLOGIT on Spain (EWP) | Spain (EWP) | t 0.23; xSharpe 0.20 vs 0.28; hold-out 0.62 vs 0.77; DD -64% vs -61%; CAGR 4.0% vs 6.2% | FAIL | rejected |  |
+| W052 | auto4 | 2026-12-21 | WFSEL on Netherlands (EWN) | Netherlands (EWN) | t 0.14; xSharpe 0.27 vs 0.28; hold-out 0.45 vs 0.22; DD -47% vs -65%; CAGR 5.1% vs 6.1% | FAIL | rejected |  |
+| W053 | auto4 | 2026-12-21 | WFSEL on US Health care (XLV) | US Health care (XLV) | t -0.55; xSharpe 0.41 vs 0.52; hold-out -0.23 vs 0.23; DD -25% vs -39%; CAGR 6.0% vs 9.6% | FAIL | rejected |  |
+| W054 | auto4 | 2026-12-21 | WFSEL on US 20y+ Treasuries (TLT) | US 20y+ Treasuries (TLT) | t -0.07; xSharpe 0.10 vs 0.13; hold-out -0.85 vs -0.73; DD -31% vs -48%; CAGR 2.3% vs 2.6% | FAIL | rejected |  |
+| W055 | auto4 | 2026-12-21 | WFLOGIT on Nifty IT | Nifty IT | t 0.40; xSharpe 0.23 vs 0.32; hold-out -0.36 vs -0.28; DD -30% vs -44%; CAGR 8.1% vs 10.6% | FAIL | rejected |  |
+| W056 | auto4 | 2026-12-21 | WFSEL on Canada (EWC) | Canada (EWC) | t -1.33; xSharpe 0.15 vs 0.40; hold-out 0.18 vs 0.42; DD -65% vs -61%; CAGR 3.2% vs 8.7% | FAIL | rejected |  |
+| W057 | auto4 | 2026-12-21 | WFLOGIT on Developed ex-US (EFA) | Developed ex-US (EFA) | t -1.49; xSharpe 0.02 vs 0.32; hold-out 0.24 vs 0.28; DD -46% vs -61%; CAGR 1.1% vs 6.4% | FAIL | rejected |  |
+| W058 | auto4 | 2026-12-21 | WFSEL on US Utilities (XLU) | US Utilities (XLU) | t -0.58; xSharpe 0.37 vs 0.42; hold-out -0.02 vs 0.24; DD -27% vs -46%; CAGR 6.1% vs 8.3% | FAIL | rejected |  |
+| W059 | auto4 | 2026-12-22 | WFLOGIT on Italy (EWI) | Italy (EWI) | t -1.59; xSharpe -0.07 vs 0.22; hold-out 0.27 vs 0.58; DD -82% vs -70%; CAGR -1.4% vs 4.4% | FAIL | rejected |  |
+| W060 | auto4 | 2026-12-22 | WFSEL on Japan (EWJ) | Japan (EWJ) | t 0.44; xSharpe 0.22 vs 0.20; hold-out 0.15 vs 0.31; DD -44% vs -59%; CAGR 4.3% vs 4.1% | FAIL | rejected |  |
+| W061 | auto4 | 2026-12-22 | WFSEL on Nifty PSU Bank | Nifty PSU Bank | t 0.02; xSharpe 0.27 vs 0.35; hold-out 0.42 vs 0.91; DD -45% vs -75%; CAGR 9.5% vs 12.3% | FAIL | rejected |  |
+| W062 | auto4 | 2026-12-22 | WFLOGIT on India MSCI (INDA) | India MSCI (INDA) | t 0.61; xSharpe 0.24 vs 0.26; hold-out 0.13 vs 0.01; DD -43% vs -45%; CAGR 4.7% vs 5.5% | FAIL | rejected |  |
+| W063 | auto4 | 2026-12-22 | WFLOGIT on UK (EWU) | UK (EWU) | t -0.87; xSharpe 0.03 vs 0.20; hold-out 0.25 vs 0.44; DD -58% vs -64%; CAGR 1.2% vs 4.0% | FAIL | rejected |  |
+| W064 | auto4 | 2026-12-22 | WFLOGIT on China large caps (FXI) | China large caps (FXI) | t 0.34; xSharpe 0.13 vs 0.08; hold-out -0.06 vs -0.00; DD -49% vs -70%; CAGR 1.8% vs -1.3% | FAIL | rejected |  |
+| W065 | auto4 | 2026-12-22 | WFLOGIT on France (EWQ) | France (EWQ) | t -0.72; xSharpe 0.09 vs 0.26; hold-out 0.39 vs 0.12; DD -53% vs -61%; CAGR 2.0% vs 5.4% | FAIL | rejected |  |
+| W066 | auto4 | 2026-12-22 | WFSEL on South Africa (EZA) | South Africa (EZA) | t -0.46; xSharpe 0.14 vs 0.25; hold-out 0.27 vs 0.34; DD -46% vs -65%; CAGR 2.1% vs 4.6% | FAIL | rejected |  |
+| W067 | auto4 | 2026-12-22 | WFLOGIT on Nifty Energy | Nifty Energy | t -1.86; xSharpe -0.17 vs 0.41; hold-out 0.22 vs 0.31; DD -46% vs -41%; CAGR 2.3% vs 12.6% | FAIL | rejected |  |
+| W068 | auto4 | 2026-12-23 | WFLOGIT on South Africa (EZA) | South Africa (EZA) | t 0.30; xSharpe 0.25 vs 0.25; hold-out 0.47 vs 0.34; DD -59% vs -65%; CAGR 4.8% vs 4.2% | FAIL | rejected |  |
+| W069 | auto4 | 2026-12-23 | WFSEL on Switzerland (EWL) | Switzerland (EWL) | t -0.34; xSharpe 0.24 vs 0.33; hold-out 0.21 vs 0.15; DD -39% vs -52%; CAGR 4.5% vs 6.9% | FAIL | rejected |  |
+| W070 | auto4 | 2026-12-23 | WFSEL on Nifty Bank | Nifty Bank | t -1.42; xSharpe 0.01 vs 0.33; hold-out -0.01 vs 0.46; DD -52% vs -48%; CAGR 4.3% vs 10.9% | FAIL | rejected |  |
+| W072 | auto4 | 2026-12-23 | WFSEL on France (EWQ) | France (EWQ) | t -0.49; xSharpe 0.12 vs 0.26; hold-out -0.06 vs 0.12; DD -59% vs -61%; CAGR 2.7% vs 5.5% | FAIL | rejected |  |
+| W073 | auto4 | 2026-12-23 | WFLOGIT on Russell 2000 (IWM) | Russell 2000 (IWM) | t -2.27; xSharpe -0.01 vs 0.42; hold-out 0.13 vs 0.16; DD -52% vs -59%; CAGR 0.0% vs 9.4% | FAIL | rejected |  |
+| W074 | auto4 | 2026-12-23 | WFSEL on Nifty Realty | Nifty Realty | t 0.23; xSharpe 0.35 vs 0.44; hold-out 0.76 vs 0.44; DD -45% vs -56%; CAGR 11.1% vs 15.2% | FAIL | rejected |  |
+| W075 | auto4 | 2026-12-23 | WFSEL on Nasdaq-100 (QQQ) | Nasdaq-100 (QQQ) | t 0.83; xSharpe 0.74 vs 0.59; hold-out 0.52 vs 0.43; DD -26% vs -53%; CAGR 12.8% vs 13.4% | FAIL | rejected |  |
+| W076 | auto4 | 2026-12-23 | WFSEL on Dow 30 (DIA) | Dow 30 (DIA) | t -0.16; xSharpe 0.43 vs 0.43; hold-out -0.27 vs 0.35; DD -27% vs -52%; CAGR 6.5% vs 8.4% | FAIL | rejected |  |
+| W077 | auto4 | 2026-12-24 | WFLOGIT on US corporate bonds (LQD) | US corporate bonds (LQD) | t -1.06; xSharpe 0.00 vs 0.27; hold-out -0.76 vs -0.52; DD -22% vs -25%; CAGR 1.6% vs 3.7% | FAIL | rejected |  |
+| W078 | auto4 | 2026-12-24 | WFSEL on US Industrials (XLI) | US Industrials (XLI) | t -1.05; xSharpe 0.29 vs 0.46; hold-out 0.32 vs 0.47; DD -31% vs -62%; CAGR 5.0% vs 9.5% | FAIL | rejected |  |
+| W079 | auto4 | 2026-12-24 | WFSEL on Nifty Next 50 | Nifty Next 50 | t 0.78; xSharpe 0.44 vs 0.38; hold-out 0.32 vs 0.39; DD -21% vs -42%; CAGR 11.0% vs 11.4% | FAIL | rejected |  |
+| W080 | auto4 | 2026-12-24 | WFLOGIT on US Consumer staples (XLP) | US Consumer staples (XLP) | t 1.00; xSharpe 0.48 vs 0.48; hold-out 0.41 vs 0.18; DD -17% vs -32%; CAGR 5.8% vs 7.9% | FAIL | rejected |  |
+| W081 | auto4 | 2026-12-24 | WFLOGIT on Nifty Auto | Nifty Auto | t 0.77; xSharpe 0.33 vs 0.34; hold-out 0.53 vs 0.81; DD -49% vs -62%; CAGR 10.3% vs 11.2% | FAIL | rejected |  |
+| W082 | auto4 | 2026-12-24 | WFSEL on Nifty IT | Nifty IT | t -0.80; xSharpe 0.10 vs 0.31; hold-out -0.39 vs -0.32; DD -40% vs -44%; CAGR 5.9% vs 10.4% | FAIL | rejected |  |
+| W083 | auto4 | 2026-12-24 | WFLOGIT on Japan (EWJ) | Japan (EWJ) | t 0.95; xSharpe 0.27 vs 0.20; hold-out 0.34 vs 0.31; DD -37% vs -59%; CAGR 4.9% vs 4.0% | FAIL | rejected |  |
+| W084 | auto4 | 2026-12-24 | WFLOGIT on Mexico (EWW) | Mexico (EWW) | t -0.72; xSharpe 0.05 vs 0.35; hold-out 0.04 vs 0.39; DD -57% vs -65%; CAGR 1.4% vs 8.2% | FAIL | rejected |  |
+| W085 | auto4 | 2026-12-24 | WFSEL on Nifty MNC | Nifty MNC | t -0.10; xSharpe 0.44 vs 0.57; hold-out 0.40 vs 0.34; DD -27% vs -36%; CAGR 10.4% vs 14.1% | FAIL | rejected |  |
+| W086 | auto4 | 2026-12-25 | WFLOGIT on Nifty MNC | Nifty MNC | t -0.90; xSharpe 0.10 vs 0.53; hold-out -0.17 vs 0.34; DD -32% vs -36%; CAGR 6.2% vs 13.3% | FAIL | rejected |  |
+| W087 | auto4 | 2026-12-25 | WFSEL on Nifty Consumption | Nifty Consumption | t 0.21; xSharpe 0.43 vs 0.46; hold-out 0.73 vs 0.47; DD -18% vs -32%; CAGR 10.4% vs 12.0% | FAIL | rejected |  |
+| W088 | auto4 | 2026-12-25 | WFLOGIT on Malaysia (EWM) | Malaysia (EWM) | t 0.73; xSharpe 0.31 vs 0.21; hold-out -0.31 vs 0.04; DD -40% vs -52%; CAGR 5.7% vs 4.4% | FAIL | rejected |  |
+| W089 | auto4 | 2026-12-25 | WFLOGIT on Nifty Bank | Nifty Bank | t -1.15; xSharpe 0.03 vs 0.34; hold-out 0.24 vs 0.46; DD -48% vs -48%; CAGR 4.6% vs 11.2% | FAIL | rejected |  |
+| W090 | auto4 | 2026-12-25 | WFSEL on India MSCI (INDA) | India MSCI (INDA) | t -2.00; xSharpe -0.18 vs 0.23; hold-out -0.55 vs -0.00; DD -51% vs -45%; CAGR -2.4% vs 4.9% | FAIL | rejected |  |
+| G5-003 | auto5 | 2026-12-25 | S0001 on Bitcoin | Bitcoin | t 1.63; xSharpe 1.02 vs 0.98; hold-out 0.37 vs 0.19; DD -68% vs -83%; CAGR 53.3% vs 55.7% | FAIL | rejected |  |
+| G5-004 | auto5 | 2026-12-25 | S0001 on Nifty 500 | Nifty 500 | t -0.01; xSharpe 0.29 vs 0.34; hold-out 0.11 vs 0.37; DD -39% vs -64%; CAGR 9.1% vs 11.0% | FAIL | rejected |  |
+| G5-001 | auto5 | 2026-12-25 | S0001 on US high yield (HYG) | US high yield (HYG) | t 0.03; xSharpe 0.40 vs 0.34; hold-out 0.10 vs -0.07; DD -19% vs -34%; CAGR 3.9% vs 4.7% | FAIL | rejected |  |
+| G5-007 | auto5 | 2026-12-25 | S0001 on US Consumer discretionary (XLY) | US Consumer discretionary (XLY) | t -0.87; xSharpe 0.30 vs 0.41; hold-out -0.47 vs 0.09; DD -43% vs -59%; CAGR 5.4% vs 9.2% | FAIL | rejected |  |
 
 ## Rules of each test
 
@@ -780,6 +913,135 @@
 - **A188 TSMOM on India MSCI (INDA):** Hold while the close is above its level 252 trading days ago, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A189 GOLDEN on Dow 30 (DIA):** Hold while the 50-day SMA is above the 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
 - **A190 TREND200 on Oil (USO):** Hold while the close is above its 200-day SMA, else cash. *Pass bar:* timing t > 3.68; xSharpe > B&H full and 2022+; MaxDD at least 30% smaller. *Details:* docs/rounds/auto-research.md
+- **Q057 TREND100 on Nifty PSE:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q058 TREND50 on US Tech (XLK):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q059 TREND50 on South Africa (EZA):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q060 RSI2 on US Utilities (XLU):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q061 TREND100 on Nifty Energy:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q062 RSI2 on US Energy (XLE):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q063 TREND50 on Nifty Next 50:** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q064 RSI2 on US Consumer staples (XLP):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q065 TREND50 on Netherlands (EWN):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q066 RSI2 on Nifty PSU Bank:** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q067 TREND50 on US Health care (XLV):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q068 TREND50 on Sweden (EWD):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q070 TREND100 on Nifty MNC:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q071 RSI2 on US Financials (XLF):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q072 RSI2 on Europe (VGK):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q073 TREND100 on Nifty Auto:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q074 TREND100 on Nifty 50:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q075 TREND100 on Nifty Metal:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q076 RSI2 on France (EWQ):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q077 TREND100 on Nifty Bank:** Hold while the close is above its 100-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q078 3 lowest-volatility of 9 US sector ETFs:** Each month hold the 3 US sector ETFs with the lowest 1-year daily volatility, equal weight. *Pass bar:* Sharpe z > 3.84; 2022+ Sharpe beats benchmark; DD 20% smaller; CAGR within 2 points. *Details:* docs/rounds/auto-research-3.md
+- **Q079 TREND50 on Belgium (EWK):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q080 RSI2 on US Tech (XLK):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q081 RSI2 on Italy (EWI):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q082 RSI2 on Nifty MNC:** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q083 TREND50 on France (EWQ):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q084 TREND50 on Turkey (TUR):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q085 TREND50 on Indonesia (EIDO):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q086 RSI2 on Switzerland (EWL):** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q087 RSI2 on Nifty Next 50:** Buy when close > SMA200 and RSI(2) < 10; sell after a close above SMA5. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **Q088 TREND50 on Chile (ECH):** Hold while the close is above its 50-day SMA, else cash. *Pass bar:* t > 3.84; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-3.md
+- **W001 WFLOGIT on US Financials (XLF):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W002 WFLOGIT on Turkey (TUR):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W003 WFSEL on S&P 500 (SPY):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W004 WFLOGIT on US Utilities (XLU):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W005 WFLOGIT on Canada (EWC):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W006 WFSEL on Spain (EWP):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W007 WFLOGIT on Gold (GLD):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W008 WFLOGIT on Nifty Pharma:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W009 WFLOGIT on Thailand (THD):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W010 WFLOGIT on Sweden (EWD):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W011 WFLOGIT on Nifty 50:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W012 WFSEL on Nifty Pharma:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W013 WFSEL on Nifty 500:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W014 WFLOGIT on Australia (EWA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W015 WFSEL on Australia (EWA):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W016 WFSEL on UK (EWU):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W017 WFLOGIT on Nifty Consumption:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W018 WFSEL on Nifty Infrastructure:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W020 WFSEL on Agriculture (DBA):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W021 WFLOGIT on Netherlands (EWN):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W022 WFSEL on Nifty Auto:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W023 WFLOGIT on Nifty FMCG:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W024 WFSEL on Hong Kong (EWH):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W025 WFLOGIT on Belgium (EWK):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W026 WFSEL on US 7-10y Treasuries (IEF):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W027 WFLOGIT on US Industrials (XLI):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W028 WFLOGIT on US high yield (HYG):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W029 WFLOGIT on US Consumer discretionary (XLY):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W030 WFLOGIT on Dow 30 (DIA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W031 WFLOGIT on US real estate (VNQ):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W032 WFLOGIT on Taiwan (EWT):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W033 WFLOGIT on Germany (EWG):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W034 WFLOGIT on Agriculture (DBA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W035 WFSEL on US Financials (XLF):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W036 WFSEL on Nifty 50:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W037 WFSEL on Chile (ECH):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W038 WFSEL on US Consumer staples (XLP):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W039 WFLOGIT on US 7-10y Treasuries (IEF):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W040 WFLOGIT on Bitcoin:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **EV1 Nifty 100 inclusion, 20 days before the effective date:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **EV2 Nifty 100 inclusion, 60 days after the effective date:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **EV3 Nifty 100 exclusion, 20 days before the effective date:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **EV4 Nifty 100 exclusion, 60 days after the effective date:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **EV5 Turn of the month, Nifty 50:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **EV6 52-week-high 20 of the Nifty 100:** docs/rounds/india-events.md. *Pass bar:* |t| > 3.92; 2022+ same sign; beats cost. *Details:* docs/rounds/india-events.md
+- **W041 WFSEL on Mexico (EWW):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W042 WFSEL on China large caps (FXI):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W043 WFSEL on Emerging markets (EEM):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W044 WFLOGIT on Nifty PSE:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W045 WFLOGIT on Europe (VGK):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W046 WFSEL on US Consumer discretionary (XLY):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W047 WFSEL on Indonesia (EIDO):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W048 WFSEL on Europe (VGK):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W049 WFSEL on Turkey (TUR):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W050 WFLOGIT on Nifty 500:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W051 WFLOGIT on Spain (EWP):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W052 WFSEL on Netherlands (EWN):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W053 WFSEL on US Health care (XLV):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W054 WFSEL on US 20y+ Treasuries (TLT):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W055 WFLOGIT on Nifty IT:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W056 WFSEL on Canada (EWC):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W057 WFLOGIT on Developed ex-US (EFA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W058 WFSEL on US Utilities (XLU):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W059 WFLOGIT on Italy (EWI):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W060 WFSEL on Japan (EWJ):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W061 WFSEL on Nifty PSU Bank:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W062 WFLOGIT on India MSCI (INDA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W063 WFLOGIT on UK (EWU):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W064 WFLOGIT on China large caps (FXI):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W065 WFLOGIT on France (EWQ):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W066 WFSEL on South Africa (EZA):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W067 WFLOGIT on Nifty Energy:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W068 WFLOGIT on South Africa (EZA):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W069 WFSEL on Switzerland (EWL):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W070 WFSEL on Nifty Bank:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W072 WFSEL on France (EWQ):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W073 WFLOGIT on Russell 2000 (IWM):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W074 WFSEL on Nifty Realty:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W075 WFSEL on Nasdaq-100 (QQQ):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W076 WFSEL on Dow 30 (DIA):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W077 WFLOGIT on US corporate bonds (LQD):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W078 WFSEL on US Industrials (XLI):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W079 WFSEL on Nifty Next 50:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W080 WFLOGIT on US Consumer staples (XLP):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W081 WFLOGIT on Nifty Auto:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W082 WFSEL on Nifty IT:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W083 WFLOGIT on Japan (EWJ):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W084 WFLOGIT on Mexico (EWW):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W085 WFSEL on Nifty MNC:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W086 WFLOGIT on Nifty MNC:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W087 WFSEL on Nifty Consumption:** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W088 WFLOGIT on Malaysia (EWM):** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W089 WFLOGIT on Nifty Bank:** Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **W090 WFSEL on India MSCI (INDA):** Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month. *Pass bar:* t > 3.92; xSharpe beats benchmark full and 2022+; drawdown criterion. *Details:* docs/rounds/auto-research-4.md
+- **G5-003 S0001 on Bitcoin:** Weekly bars: hold while the close is above its level 26 bars earlier; else cash. *Pass bar:* t > 3.94; xSharpe beats B&H full and 2022+; DD 30% smaller. *Details:* docs/rounds/auto-research-5.md
+- **G5-004 S0001 on Nifty 500:** Weekly bars: hold while the close is above its level 26 bars earlier; else cash. *Pass bar:* t > 3.94; xSharpe beats B&H full and 2022+; DD 30% smaller. *Details:* docs/rounds/auto-research-5.md
+- **G5-001 S0001 on US high yield (HYG):** Weekly bars: hold while the close is above its level 26 bars earlier; else cash. *Pass bar:* t > 3.94; xSharpe beats B&H full and 2022+; DD 30% smaller. *Details:* docs/rounds/auto-research-5.md
+- **G5-007 S0001 on US Consumer discretionary (XLY):** Weekly bars: hold while the close is above its level 26 bars earlier; else cash. *Pass bar:* t > 3.94; xSharpe beats B&H full and 2022+; DD 30% smaller. *Details:* docs/rounds/auto-research-5.md
 
 ## Mistakes we made and the rule each one created
 

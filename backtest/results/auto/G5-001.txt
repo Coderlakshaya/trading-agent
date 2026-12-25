@@ -1,0 +1,13 @@
+G5-001: S0001 on US high yield (HYG) (HYG), 2007-10-15 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 75%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.9%  -19.4%     0.40
+buy & hold        4.7%  -34.2%     0.34
+strat 2022+       4.4%   -4.1%     0.10
+B&H 2022+         3.2%  -15.5%    -0.07
+timing t 0.03 > 3.94 -> FAIL
+excess Sharpe 0.40 > B&H 0.34 -> PASS
+hold-out excess Sharpe 0.10 > B&H -0.07 -> PASS
+MaxDD -19.4% at least 30% smaller than B&H -34.2% -> PASS
+VERDICT: FAIL

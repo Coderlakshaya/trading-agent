@@ -65,9 +65,11 @@ def pick(budget: int):
         rows = ar2.read_queue(ROOT / q["path"])
         for r in sorted((r for r in rows if r["status"] == "queued"), key=lambda r: int(r["order"])):
             by_desk.setdefault(DESKS.get(r["asset_class"], "World desk"), []).append((qn, r))
-    out = []
+    out, names = [], sorted(by_desk)
+    k = date.today().toordinal() % max(1, len(names))      # a different desk goes first each day
+    names = names[k:] + names[:k]
     while len(out) < budget and any(by_desk.values()):
-        for d in sorted(by_desk):
+        for d in names:
             if by_desk[d] and len(out) < budget:
                 out.append((d,) + by_desk[d].pop(0))
     return out
@@ -77,6 +79,7 @@ def run_day(budget: int, dry_run=False) -> str:
     import grammar as g
     import paper
     import signals
+    signals.TEMPLATES.update(g.templates())     # rules registered earlier in this same run
     chosen = pick(budget)
     if not chosen:
         return "Desks: no queued tests (the idea agent registers the next queue)."

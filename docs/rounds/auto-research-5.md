@@ -90,3 +90,9 @@ Costs, cash rates, data checks and the 2,000-days-before-2022 rule are those of 
 | G5-058 | S0006 | Malaysia (EWM) | never tested: systematic exploration |
 | G5-059 | S0006 | Turkey (TUR) | never tested: systematic exploration |
 | G5-060 | S0006 | Nifty Consumption | never tested: systematic exploration |
+
+## Disclosure
+
+On 2026-12-25 the first four tests of this queue (G5-001, G5-003, G5-004, G5-007) stopped with a code error before any
+data was loaded: the rules registered earlier in the same run were not yet loaded. No result was computed, so they
+were put back in the queue unchanged and the loader was fixed.

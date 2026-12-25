@@ -1,0 +1,13 @@
+G5-007: S0001 on US Consumer discretionary (XLY) (XLY), 1999-06-28 -> 2026-12-11
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 70%; switches/yr 5.0
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -43.0%     0.30
+buy & hold        9.2%  -59.0%     0.41
+strat 2022+      -3.9%  -34.7%    -0.47
+B&H 2022+         3.3%  -39.4%     0.09
+timing t -0.87 > 3.94 -> FAIL
+excess Sharpe 0.30 > B&H 0.41 -> FAIL
+hold-out excess Sharpe -0.47 > B&H 0.09 -> FAIL
+MaxDD -43.0% at least 30% smaller than B&H -59.0% -> FAIL
+VERDICT: FAIL
