@@ -1,4 +1,4 @@
-# SIGNAL SHEET 2026-12-25 (closes up to 2026-12-24 US, 2026-12-23 India)
+# SIGNAL SHEET 2026-12-26 (closes up to 2026-12-24 US, 2026-12-24 India)
 
 What each tested rule says. Rule output, not personal advice; no order is placed. You decide.
 
@@ -18,14 +18,14 @@ Action today: none. Every rule says hold or stay out.
 
 ## STAY OUT: C1 Bitcoin trend
 
-- **Why:** 15.2% below its 50-day average 57,111.56; buys back on a close above it
-- **Evidence:** Backtest: Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView. Paper so far: +0.1%.
+- **Why:** 12.8% below its 50-day average 56,594.38; buys back on a close above it
+- **Evidence:** Backtest: Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView. Paper so far: +0.2%.
 - **How it works:** Trend rules don't predict; they step aside when a fall is already under way and come back once it recovers. They lose a little in choppy markets to avoid big losses in long falls.
 
 ## HOLD: G2 Nifty 80 + gold 20 (INR)
 
 - **Why:** no timing: hold the mix, rebalance back to target on the first trading day of the year (next: January 2027)
-- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -1.9%.
+- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -2.5%.
 - **How it works:** A fixed mix of assets that don't fall together, rebalanced once a year: it sells what rose and buys what fell, without any forecast.
 
 ## HOLD: D2 Permanent Portfolio 25x4
