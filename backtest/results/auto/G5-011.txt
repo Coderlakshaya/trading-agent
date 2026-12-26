@@ -1,0 +1,13 @@
+G5-011: S0002 on US 7-10y Treasuries (IEF) (IEF), 2003-01-02 -> 2026-12-24
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 62%; switches/yr 2.8
+                  CAGR   MaxDD  xSharpe
+strategy          2.7%   -9.9%     0.19
+buy & hold        3.2%  -23.9%     0.24
+strat 2022+       1.3%   -7.1%    -0.58
+B&H 2022+        -1.5%  -18.8%    -0.67
+timing t 0.14 > 3.94 -> FAIL
+excess Sharpe 0.19 > B&H 0.24 -> FAIL
+hold-out excess Sharpe -0.58 > B&H -0.67 -> PASS
+MaxDD -9.9% at least 30% smaller than B&H -23.9% -> PASS
+VERDICT: FAIL

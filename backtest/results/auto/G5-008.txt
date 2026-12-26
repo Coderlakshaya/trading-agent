@@ -1,0 +1,13 @@
+G5-008: S0001 on France (EWQ) (EWQ), 1996-09-23 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 66%; switches/yr 4.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.2%  -43.5%     0.26
+buy & hold        7.0%  -61.4%     0.31
+strat 2022+      -2.2%  -23.7%    -0.42
+B&H 2022+         5.1%  -31.5%     0.15
+timing t -0.21 > 3.94 -> FAIL
+excess Sharpe 0.26 > B&H 0.31 -> FAIL
+hold-out excess Sharpe -0.42 > B&H 0.15 -> FAIL
+MaxDD -43.5% at least 30% smaller than B&H -61.4% -> FAIL
+VERDICT: FAIL

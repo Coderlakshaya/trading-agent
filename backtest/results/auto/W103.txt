@@ -1,0 +1,13 @@
+W103: WFSEL on Brazil (EWZ) (EWZ), 2003-08-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 57%; switches/yr 9.2
+                  CAGR   MaxDD  xSharpe
+strategy          6.6%  -54.5%     0.31
+buy & hold        8.7%  -77.2%     0.36
+strat 2022+       1.4%  -43.0%     0.03
+B&H 2022+         9.0%  -34.5%     0.31
+timing t 0.25 > 3.92 -> FAIL
+excess Sharpe 0.31 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.03 > B&H 0.31 -> FAIL
+MaxDD -54.5% at least 30% smaller than B&H -77.2% -> FAIL
+VERDICT: FAIL

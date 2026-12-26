@@ -1,0 +1,13 @@
+W101: WFLOGIT on Switzerland (EWL) (EWL), 1999-05-03 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 64%; switches/yr 3.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.6%  -34.3%     0.18
+buy & hold        6.9%  -51.6%     0.33
+strat 2022+       4.9%  -19.4%     0.13
+B&H 2022+         5.8%  -28.8%     0.19
+timing t -0.82 > 3.92 -> FAIL
+excess Sharpe 0.18 > B&H 0.33 -> FAIL
+hold-out excess Sharpe 0.13 > B&H 0.19 -> FAIL
+MaxDD -34.3% at least 30% smaller than B&H -51.6% -> PASS
+VERDICT: FAIL

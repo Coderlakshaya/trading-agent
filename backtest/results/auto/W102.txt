@@ -1,0 +1,13 @@
+W102: WFLOGIT on US Health care (XLV) (XLV), 2002-02-01 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 45%; switches/yr 2.7
+                  CAGR   MaxDD  xSharpe
+strategy          5.4%  -38.8%     0.34
+buy & hold        9.8%  -39.2%     0.53
+strat 2022+       6.9%  -12.0%     0.29
+B&H 2022+         7.0%  -17.1%     0.26
+timing t 0.26 > 3.92 -> FAIL
+excess Sharpe 0.34 > B&H 0.53 -> FAIL
+hold-out excess Sharpe 0.29 > B&H 0.26 -> PASS
+MaxDD -38.8% at least 30% smaller than B&H -39.2% -> FAIL
+VERDICT: FAIL
