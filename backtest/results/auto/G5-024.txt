@@ -1,0 +1,13 @@
+G5-024: S0003 on Nifty Pharma (^CNXPHARMA), 2011-05-05 -> 2026-12-24
+rule: Daily bars: hold while the close is above its level 63 bars earlier; else cash; cost 0.10%/switch
+in market 64%; switches/yr 11.3
+                  CAGR   MaxDD  xSharpe
+strategy          9.7%  -39.2%     0.34
+buy & hold       13.4%  -53.5%     0.48
+strat 2022+      14.7%  -18.8%     0.79
+B&H 2022+        17.7%  -18.1%     0.79
+timing t 0.08 > 3.94 -> FAIL
+excess Sharpe 0.34 > B&H 0.48 -> FAIL
+hold-out excess Sharpe 0.79 > B&H 0.79 -> FAIL
+MaxDD -39.2% at least 30% smaller than B&H -53.5% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W099: WFSEL on Gold (GLD) (GLD), 2007-12-03 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 68%; switches/yr 6.3
+                  CAGR   MaxDD  xSharpe
+strategy          7.0%  -33.7%     0.43
+buy & hold        8.0%  -45.6%     0.43
+strat 2022+      12.5%  -32.8%     0.52
+B&H 2022+        14.3%  -34.9%     0.58
+timing t 0.90 > 3.92 -> FAIL
+excess Sharpe 0.43 > B&H 0.43 -> FAIL
+hold-out excess Sharpe 0.52 > B&H 0.58 -> FAIL
+MaxDD -33.7% at least 30% smaller than B&H -45.6% -> FAIL
+VERDICT: FAIL

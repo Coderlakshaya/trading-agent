@@ -1,0 +1,13 @@
+W098: WFSEL on Bitcoin (BTC-USD), 2016-11-01 -> 2026-12-26
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.15%/switch
+in market 56%; switches/yr 13.7
+                  CAGR   MaxDD  xSharpe
+strategy         46.3%  -71.0%     0.95
+buy & hold       51.9%  -83.4%     0.92
+strat 2022+       0.6%  -46.5%     0.06
+B&H 2022+         1.1%  -66.9%     0.20
+timing t 1.53 > 3.92 -> FAIL
+excess Sharpe 0.95 > B&H 0.92 -> PASS
+hold-out excess Sharpe 0.06 > B&H 0.20 -> FAIL
+MaxDD -71.0% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+G5-027: S0003 on US Industrials (XLI) (XLI), 1999-03-26 -> 2026-12-24
+rule: Daily bars: hold while the close is above its level 63 bars earlier; else cash; cost 0.05%/switch
+in market 66%; switches/yr 14.2
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -52.4%     0.16
+buy & hold        9.1%  -62.3%     0.42
+strat 2022+      -1.9%  -26.6%    -0.41
+B&H 2022+        11.7%  -21.6%     0.48
+timing t -1.40 > 3.94 -> FAIL
+excess Sharpe 0.16 > B&H 0.42 -> FAIL
+hold-out excess Sharpe -0.41 > B&H 0.48 -> FAIL
+MaxDD -52.4% at least 30% smaller than B&H -62.3% -> FAIL
+VERDICT: FAIL

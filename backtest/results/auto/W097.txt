@@ -1,0 +1,13 @@
+W097: WFSEL on Poland (EPOL) (EPOL), 2013-06-03 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 52%; switches/yr 6.5
+                  CAGR   MaxDD  xSharpe
+strategy          6.5%  -36.6%     0.34
+buy & hold        6.2%  -61.4%     0.29
+strat 2022+      14.6%  -31.4%     0.53
+B&H 2022+        18.4%  -53.2%     0.59
+timing t 0.73 > 3.92 -> FAIL
+excess Sharpe 0.34 > B&H 0.29 -> PASS
+hold-out excess Sharpe 0.53 > B&H 0.59 -> FAIL
+MaxDD -36.6% at least 30% smaller than B&H -61.4% -> PASS
+VERDICT: FAIL

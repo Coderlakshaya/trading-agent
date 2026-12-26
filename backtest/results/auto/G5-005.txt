@@ -1,0 +1,13 @@
+G5-005: S0001 on China large caps (FXI) (FXI), 2005-04-11 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 58%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy          5.1%  -53.7%     0.26
+buy & hold        4.9%  -72.7%     0.25
+strat 2022+       3.1%  -29.3%     0.04
+B&H 2022+        -0.3%  -46.1%     0.02
+timing t 0.24 > 3.94 -> FAIL
+excess Sharpe 0.26 > B&H 0.25 -> PASS
+hold-out excess Sharpe 0.04 > B&H 0.02 -> PASS
+MaxDD -53.7% at least 30% smaller than B&H -72.7% -> FAIL
+VERDICT: FAIL

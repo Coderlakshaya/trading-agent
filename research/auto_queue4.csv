@@ -94,11 +94,11 @@ W092,92,WFSEL,NIFTY_FIN_SERVICE.NS,Nifty Financial Services,india,done,FAIL,2026
 W093,93,WFSEL,EWI,Italy (EWI),intl,done,FAIL,2026-12-19
 W094,94,WFSEL,EWM,Malaysia (EWM),intl,done,FAIL,2026-12-19
 W095,95,WFSEL,EWS,Singapore (EWS),intl,done,FAIL,2026-12-19
-W096,96,WFLOGIT,XLB,US Materials (XLB),us,queued,,2026-12-19
-W097,97,WFSEL,EPOL,Poland (EPOL),intl,queued,,2026-12-19
-W098,98,WFSEL,BTC-USD,Bitcoin,crypto,queued,,2026-12-19
-W099,99,WFSEL,GLD,Gold (GLD),commodity,queued,,2026-12-19
-W100,100,WFSEL,SLV,Silver (SLV),commodity,queued,,2026-12-19
+W096,96,WFLOGIT,XLB,US Materials (XLB),us,done,FAIL,2026-12-19
+W097,97,WFSEL,EPOL,Poland (EPOL),intl,done,FAIL,2026-12-19
+W098,98,WFSEL,BTC-USD,Bitcoin,crypto,done,FAIL,2026-12-19
+W099,99,WFSEL,GLD,Gold (GLD),commodity,done,FAIL,2026-12-19
+W100,100,WFSEL,SLV,Silver (SLV),commodity,done,FAIL,2026-12-19
 W101,101,WFLOGIT,EWL,Switzerland (EWL),intl,queued,,2026-12-19
 W102,102,WFLOGIT,XLV,US Health care (XLV),us,queued,,2026-12-19
 W103,103,WFSEL,EWZ,Brazil (EWZ),intl,queued,,2026-12-19

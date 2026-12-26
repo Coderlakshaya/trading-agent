@@ -1,0 +1,13 @@
+W096: WFLOGIT on US Materials (XLB) (XLB), 2002-02-01 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 52%; switches/yr 3.5
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -55.9%     0.23
+buy & hold        8.6%  -59.8%     0.40
+strat 2022+      11.1%  -19.0%     0.54
+B&H 2022+         4.0%  -24.7%     0.10
+timing t -0.39 > 3.92 -> FAIL
+excess Sharpe 0.23 > B&H 0.40 -> FAIL
+hold-out excess Sharpe 0.54 > B&H 0.10 -> PASS
+MaxDD -55.9% at least 30% smaller than B&H -59.8% -> FAIL
+VERDICT: FAIL

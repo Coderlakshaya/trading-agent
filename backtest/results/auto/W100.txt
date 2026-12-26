@@ -1,0 +1,13 @@
+W100: WFSEL on Silver (SLV) (SLV), 2009-05-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 56%; switches/yr 7.6
+                  CAGR   MaxDD  xSharpe
+strategy          2.8%  -80.9%     0.19
+buy & hold        6.7%  -76.3%     0.32
+strat 2022+      15.1%  -57.8%     0.47
+B&H 2022+        12.3%  -65.1%     0.40
+timing t -0.01 > 3.92 -> FAIL
+excess Sharpe 0.19 > B&H 0.32 -> FAIL
+hold-out excess Sharpe 0.47 > B&H 0.40 -> PASS
+MaxDD -80.9% at least 30% smaller than B&H -76.3% -> FAIL
+VERDICT: FAIL
