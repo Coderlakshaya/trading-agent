@@ -86,7 +86,113 @@ e = one([(100, 101.6, 99, 101)], d=-1)                                # short, s
 assert e["exit_why"] == "stop" and abs(e["gross"] + 0.015) < 1e-12
 e = one([(100, 100.4, 99.9, 100.2)], "scalp")                         # small target at 100.3
 assert e["exit_why"] == "target" and abs(e["gross"] - 0.003) < 1e-12
+e = one([(100, 100.4, 99.9, 100.2)] * 5, "quick")                      # neither stop nor target within the hour
+assert e["exit_why"] == "an hour was up" and e["t"] == (T0 + 4 * lb.BAR).isoformat() and abs(e["gross"] - 0.002) < 1e-12
+st = {"sess": "d", "n": 0, "pending": {"dir": 1, "atr": 0.05, "mean": 101.0}, "pos": None}
+assert lb.step(st, "quick", One([(100, 100.4, 99.9, 100.2)]), 0) == [] and st["pos"] is None       # aims for less than 3 times the fees
 print("3. trade arithmetic: ok")
+
+
+import live_fno as fno                                   # noqa: E402
+import live_research as res                              # noqa: E402
+import live_swing as sw                                  # noqa: E402
+
+# swing: later days change nothing earlier, one pass equals many, a split moves an open trade along
+raw = fake(900, 5).set_axis(pd.bdate_range("2023-01-02", periods=900, tz="Asia/Kolkata"))
+raw = raw ** 3 / 1e4
+
+
+def swing(frames):
+    m, out = {}, []
+    for f in frames:
+        sw.advance(m, sw.Days(f), "^NSEI", lambda r, e: out.append(e), lambda r: True)
+    return out
+
+
+once = swing([raw.iloc[:250], raw])
+steps = swing([raw.iloc[:250]] + [raw.iloc[:n] for n in range(251, 901, 7)] + [raw])
+bot = lambda ev: sorted((e["t"], e["type"], e["bot"], round(e.get("net", 0), 9)) for e in ev)                             # noqa: E731
+assert bot(once) == bot(steps) and {e["bot"] for e in once if e["type"] == "trade"} == set(sw.ROLES)
+bent = raw.copy()
+bent.iloc[600:] *= 3
+cut = raw.index[598].date().isoformat()
+assert [e for e in bot(swing([raw.iloc[:250], bent])) if e[0] < cut] == [e for e in bot(once) if e[0] < cut]
+half = swing([raw.iloc[:250]] + [raw.iloc[:n] * (0.5 if n > 500 else 1) for n in range(251, 901, 7)] + [raw * 0.5])
+assert bot(half) == bot(steps)
+e = next(e for e in once if e["type"] == "trade")
+assert abs(e["gross"] - e["dir"] * (e["exit"] / e["entry"] - 1)) < 1e-12 and abs(e["net"] - e["gross"] + 0.0006) < 1e-12
+assert sw.at(pd.Timestamp("2026-12-28"), "India", 555) == "2026-12-28T03:45:00+00:00"
+assert sw.at(pd.Timestamp("2026-12-28"), "Commodities", 0) == "2026-12-27T23:00:00+00:00"
+print("7. swing: ok")
+
+# futures and options, worked by hand on made-up quotes
+now = datetime(2026, 12, 29, 6, 0, tzinfo=lb.UTC)                      # 11:30 in India
+strikes = [24000 + 50 * i for i in range(41)]
+
+
+class Fake(fno.Quotes):
+    def __init__(self, now, book, fut=None):
+        super().__init__(now, {})
+        self.book, self.fut = book, fut or {}
+
+    def expiries(self, sym):
+        return ["2026-12-29", "2027-01-05", "2027-01-12"]
+
+    def chain(self, sym, expiry):
+        return self.book
+
+    def futures(self, sym):
+        return self.fut
+
+    def lot(self, sym, expiry):
+        return 65
+
+
+def book(spot):
+    out = {}
+    for k in strikes:
+        for cp in "CP":
+            v = max(0, (spot - k) if cp == "C" else (k - spot)) + 150 * np.exp(-abs(k - spot) / 300)
+            out[float(k), cp] = (v - 1, v + 1)
+    return out
+
+
+st, m = {}, {"dir": "bull", "day_dir": "bull", "price": 25000.0}
+ev = fno.visit(st, "^NSEI", m, now, Fake(now, book(25000), {"2026-12-29": 25010.0, "2027-01-25": 25100.0}), lambda r: True, True)
+assert [e["type"] for e in ev] == ["fopen"] * 4 and st["futures"]["pos"]["expiry"] == "2027-01-25"
+b = st["optbuy"]["pos"]
+assert b["legs"] == [[25000.0, "C", 1]] and b["value"] == 151 and b["expiry"] == "2027-01-05" and abs(b["cost"] - (24 + 151 * 65 * 0.0005)) < 1e-9
+s = st["optspread"]["pos"]
+assert s["legs"] == [[25000.0, "C", 1], [25600.0, "C", -1]] and s["expiry"] == "2027-01-12" and abs(s["value"] - (151 - (150 * np.exp(-2) - 1))) < 1e-9
+c = st["optcondor"]["pos"]
+assert [x[2] for x in c["legs"]] == [-1, 1, -1, 1] and c["value"] < 0 and abs(c["risk"] - (c["width"] + c["value"]) * 65) < 1e-9
+later = now + timedelta(minutes=15)
+ev = fno.visit(st, "^NSEI", m, later, Fake(later, book(25200), {"2027-01-25": 25300.0}), lambda r: True, True)
+e = next(e for e in ev if e["bot"] == "optbuy")                        # the call is now worth 200 more, sold at the bid
+v = 200 + 150 * np.exp(-200 / 300) - 1
+assert e["exit_why"] == "target" and abs(e["gross"] - (v - 151) / 151) < 1e-9
+assert abs(e["net"] - ((v - 151) * 65 - b["cost"] - 24 - v * 65 * 0.002) / (151 * 65)) < 1e-9 and st["optbuy"]["pos"] is None
+assert abs(st["futures"]["pos"]["now"] - 200 / 25100) < 1e-9
+assert not [e for e in fno.visit(st, "^NSEI", m, later, Fake(later, book(25200)), lambda r: True, True) if e["type"] == "fopen"]       # one new trade a day
+assert fno.visit(st, "^NSEI", m, later, Fake(later, None), lambda r: True, True) == []            # no quotes: nothing is made up
+gone = datetime(2027, 1, 28, 6, 0, tzinfo=lb.UTC)                      # everything has expired without a look
+ev = fno.visit(st, "^NSEI", {**m, "price": 25000.0}, gone, Fake(gone, None), lambda r: True, False)
+assert {e["exit_why"] for e in ev} == {"expired"} and all(b["pos"] is None for b in st.values())
+e = next(e for e in ev if e["bot"] == "optspread")
+assert abs(e["gross"] + 1) < 1e-9 and -1.1 < e["net"] < -1              # worthless: all of the payment is lost, plus fees
+assert next(e for e in ev if e["bot"] == "optcondor")["gross"] > 0       # ended between the sold strikes: the payment is kept
+assert fno.visit({}, "^NSEI", m, now.replace(hour=4), Fake(now, book(25000)), lambda r: True, True) == []       # first hour: nothing
+assert fno.lots("UNDERLYING ,SYMBOL ,DEC-26 ,JAN-27 \nHDFC BANK LTD ,HDFCBANK ,650 ,750 \n")== {"HDFCBANK DEC-26": 650, "HDFCBANK JAN-27": 750}
+print("8. futures and options: ok")
+
+# research agents: the orders follow the written rules
+t = lambda bot, sym, net, n, **k: [{"bot": bot, "sym": sym, "net": net + 1e-4 * (i % 2), "gross": net + 0.001, "dir": 1, "exit_why": "stop", **k} for i in range(n)]       # noqa: E731
+o = res.orders(t("dip", "SPY", -0.01, 9) + t("dip", "QQQ", 0.01, 30) + t("trend", "SPY", -0.01, 10) + t("quick", "SPY", -0.01, 30) + t("quick", "QQQ", 0.002, 10))
+assert {k: v["size"] for k, v in o.items() if not k.startswith("quick")} == {"trend|SPY": 0.5}
+assert o["quick|SPY"]["size"] == 0 and "quick|QQQ" not in o and o["quick|AAPL"]["size"] == 0.5
+assert res.ideas(t("dip", "SPY", 0.01, 30, day="bull") + t("dip", "SPY", -0.01, 30, day="bear"))[0]["bot"] == "dip"
+assert res.ideas(t("dip", "SPY", 0.01, 29, day="bull") + t("dip", "SPY", -0.01, 30, day="bear")) == []
+print("9. research and orders: ok")
 
 
 import live_universe as uni                              # noqa: E402
@@ -181,8 +287,9 @@ with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as c:
     b = lb.Bars(lb.closed_bars(fake(1500, list(lb.MARKETS).index(s)), "Crypto", T0 + timedelta(days=99)), s)
     start = min(e["t"] for e in x if e["sym"] == s and e["type"] == "open")
     day2 = b.sess[1000 + 96]
-    want = [(e["t"], round(e["net"], 9)) for r in lb.TRADERS for e in all_trades(b, r) if e["type"] == "trade" and day2 < e["entry_time"]]
-    got = [(e["t"], round(e["net"], 9)) for e in x if e["sym"] == s and e["type"] == "trade" and day2 < e["entry_time"]]
+    want = [(e["t"], round(e["net"], 9)) for r in lf.ACTIVE for e in all_trades(b, r) if e["type"] == "trade" and day2 < e["entry_time"]]
+    got = [(e["t"], round(e["net"], 9)) for e in x if e["sym"] == s and e["type"] == "trade" and e["bot"] in lf.ACTIVE and day2 < e["entry_time"]]
+    assert not any(e["type"] == "open" and e["bot"] in lb.RETIRED for e in x)
     last = max(t for t, _ in got)
     assert sorted(got) == sorted(w for w in want if w[0] <= last) and len(got) > 10, (len(got), len(want), start)
     print(f"2 and 4. live equals history, restarts lose nothing: ok ({len(x)} log entries, {len(got)} Bitcoin trades compared)")

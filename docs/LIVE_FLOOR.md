@@ -15,7 +15,14 @@ A round is planned every 15 minutes, but GitHub starts it late ([live-floor.yml]
 | Candles | 16 | Spots 8 candlestick patterns, then checks an hour later whether each was right |
 | Moves | 16 | Spots candles at least 4 times their usual size; the orchestrator adds headlines from that time |
 | Breakout, dip, trend | 48 | Intraday paper traders, at most 2 trades a day each |
-| Scalp | 16 | Up to 10 trades a day with the market's direction, out at a small profit |
+| Last hour | 16 | Joins the day's direction for the last hour, if the day has moved clearly |
+| Quick | 16 | Up to 6 short trades a day with the market's direction, at most an hour, only when the target is at least 3 times the costs |
+| Swing | 16 | Daily candles: buys above the 20-day high, sells short below the 20-day low, out on a 10-day break the other way |
+| Pullback | 16 | Daily candles: buys a sharp dip above the 200-day average, out on a close above the 5-day average |
+| Long hold | 16 | Daily candles: holds while the price is above its 100-day average and began higher than 3 months before |
+| Futures | 4 | One lot of the Nifty, Bank Nifty, Reliance and HDFC Bank future with the daily trend |
+| Options | 24 | Option buyer, spread and range (iron condor) on those four and on SPY, QQQ, Apple and Nvidia |
+| Research | 16 | One per market: what the registered tests said, which bots win or lose, how much is fees, with or against the trend |
 | Finance | 1 | News on banks, companies, technology, industries, central banks and funds; which sectors really moved |
 | IPO | 1 | Open and announced IPOs from NSE |
 | Breadth | 6 | Trend and change of 580 names by market and sector: Nifty 100, S&P 100, FTSE 100, DAX, CAC 40, Hang Seng, 60 of the Nikkei 225, 25 commodities, 30 coins. Watched, not traded |
@@ -27,14 +34,18 @@ A round is planned every 15 minutes, but GitHub starts it late ([live-floor.yml]
 ## Rules
 
 - A decision uses only finished candles. A trade enters at the next candle's open. If a stop and a target fall inside the same candle, the stop counts.
-- Every trade is closed the same day. A stop costs at most 0.25% of the practice account, before costs and price gaps.
+- Intraday trades are closed the same day. Swing, pullback and long-hold trades are decided after a finished day and filled at the next day's open. A stop costs at most 0.25% of the practice account, before costs and price gaps.
 - Costs are assumed per round trip: 0.06% in India, Asia and Europe, 0.04% in the US and commodities, 0.20% in crypto.
-- A trader that is losing after 30 live trades on a market keeps practising, but its trades no longer count in the practice account.
+- Orders, set once a day from closed trades: 10 trades and losing on a market, half size; 30 and losing, rest (it keeps practising but does not count; futures and options open nothing new); a kind of bot losing clearly over all markets (30 trades, t below -2), half size. Size is never raised.
+- The scalp trader was retired on 26 December 2026 after 29 crypto trades with none won: its target could be smaller than the fees. Its trades stay in the record.
+- Futures and options use real quotes (NSE; Yahoo for the US), bought at the asked and sold at the bid price, one lot, one new trade a day per bot. Results are shares of a separate practice account of 20 lakh rupees (US: 100,000 dollars). Assumed fees are in `agent/live_fno.py`.
+- The swing rules were not run over old prices here: that is what the registered tests are for. RSI(2) pullbacks passed on the US index and the UK fund there, without the stop used here.
 - "Worth a real test" needs both: beating chance on 60 days of history, with the bar raised for all the comparisons made, and a positive average in at least 30 live cases. Even then the next step is a pre-registered test (see [RESEARCH_METHOD.md](RESEARCH_METHOD.md)), not real money.
 - The 60-day study is practice. It is not one of the registered tests and changes no verdict in the research log.
 
 ## Limits
 
+- Futures and options are looked at once a round, so a price can pass a stop before it is seen. Dividends on shares, margin calls and overnight interest are ignored.
 - Prices come from a free feed and are 2 to 21 minutes late. This is far too slow for high-frequency trading.
 - GitHub starts scheduled runs late, by 4 to 7 hours for this repository in December 2026, and skips some. The page shows the time of its last update. The next round works through every candle since the last one (up to 60 days back), so the trades are the same; they are only written down later. News is not looked up for moves older than 3 hours.
 - Indices cannot be bought directly, and short selling has rules and costs that the paper trades ignore.

@@ -26,6 +26,9 @@ sys.path[:0] = [str(ROOT / "agent"), str(ROOT / "backtest")]
 import live_bots as lb  # noqa: E402
 import live_candles as lc  # noqa: E402
 import live_finance as fin  # noqa: E402
+import live_fno as fno  # noqa: E402
+import live_research as res  # noqa: E402
+import live_swing as sw  # noqa: E402
 import live_universe as uni  # noqa: E402
 
 DIR = ROOT / "journal" / "live"
@@ -38,8 +41,12 @@ IST, UTC = ZoneInfo("Asia/Kolkata"), lb.UTC
 PORT = int(os.environ.get("FLOOR_PORT", "8765"))
 EVERY = 300                 # seconds between rounds
 FRESH = timedelta(hours=3)  # news is only looked up for moves this recent: later headlines would not explain them
-BENCH_N = 30                # live trades before the orchestrator judges a trader bot
 ARROW = {1: "up", -1: "down"}
+ROLES = lb.TRADERS + sw.ROLES                           # everything that trades the 16 markets themselves
+ACTIVE = [r for r in lb.TRADERS if r not in lb.RETIRED]
+# 3 watchers, 5 intraday and 3 swing traders and a research agent per market; futures and options; and 10 others:
+# finance (live_finance.py), IPO (live_ipo.py), 6 breadth agents and links (live_universe.py), charts (live_candles.py)
+N_BOTS = len(lb.MARKETS) * (3 + len(ACTIVE) + len(sw.ROLES) + 1) + len(fno.BOTS) + 10
 
 
 def _read(path, default):
@@ -204,10 +211,8 @@ class Floor:
                                "late": late, "news": [] if late else self.headlines(sym, now)})
             for r in lb.TRADERS:
                 for e in lb.step(m["traders"][r], r, b, i):
-                    if e["type"] == "trade":
-                        e["counted"] = not self.benched(r, sym)
-                    self.log(sym, {**e, "late": late})
-                if sym in paused:
+                    self.booked(sym, r, m["traders"][r], e, late)
+                if sym in paused or r in lb.RETIRED:
                     m["traders"][r]["pending"] = None
             m["last"] = t
         self.outcomes(sym, b)
@@ -215,6 +220,19 @@ class Floor:
         n = len(b)
         m.update(price=b.c[-1], prev=next((b.c[j] for j in range(n - 1, -1, -1) if b.sess[j] != b.sess[-1]), b.o[0]),
                  spark=[round(float(x), 6) for x in b.c[-60:]], spark_t=[t.isoformat() for t in b.t[-60:]], sess=b.sess[-1])
+
+    def size(self, role, sym):
+        """The orchestrator's order for this bot here: 1 full size, 0.5 half, 0 rests (practises without counting)."""
+        return (self.st.get("research") or {}).get("orders", {}).get(f"{role}|{sym}", {}).get("size", 1)
+
+    def booked(self, sym, role, trader, e, late=False):
+        """Log a trade event. The order in force when the trade was opened decides how much it counts."""
+        if e["type"] == "open":
+            trader["order"], trader["day"] = self.size(role, sym), self.st["markets"][sym].get("day_dir")
+        elif e["type"] == "trade":
+            w = trader.get("order", 1)
+            e = {**e, "size": e["size"] * (w or 1), "account": e["account"] * (w or 1), "counted": w > 0, "day": trader.get("day")}
+        self.log(sym, {**e, "late": late})
 
     @staticmethod
     def _same_way(x, t, z):
@@ -272,16 +290,30 @@ class Floor:
                 t["pending"] = None
                 if t["pos"] and "price" in m:
                     e = lb._close(t, sym, r, m["price"], end, "session ended")
-                    self.log(sym, {**e, "counted": not self.benched(r, sym), "late": now - end > FRESH})
+                    self.booked(sym, r, t, e, now - end > FRESH)
 
     # --- scoring: how the orchestrator learns which bots to trust ---
 
     def trades(self, role=None, sym=None):
         return [e for e in self.events if e["type"] == "trade" and role in (None, e["bot"]) and sym in (None, e["sym"])]
 
-    def benched(self, role, sym):
-        s = lb.stats([e["net"] for e in self.trades(role, sym)])
-        return s["n"] >= BENCH_N and s["avg"] < 0
+    def fno_trades(self):
+        return [e for e in self.events if e["type"] == "ftrade"]
+
+    def derivatives(self, now, paused):
+        """One look at futures and options, only while their market is open and has new prices."""
+        store = self.st.setdefault("fno", {"under": {}})
+        quotes = fno.Quotes(now, store)
+        for sym in fno.UNDER:
+            m = self.st["markets"].get(sym)
+            if not m or "price" not in m:
+                continue
+            fresh = lb.is_open(lb.MARKETS[sym][1], now) and now - datetime.fromisoformat(m["last"]) < timedelta(minutes=75)
+            st = store["under"].setdefault(sym, {})
+            for e in fno.visit(st, sym, m, now, quotes, lambda r: sym not in paused and self.size(r, sym) > 0, fresh):
+                if e["type"] == "fopen":
+                    st[e["bot"]]["trend"] = None if e["bot"] == "optcondor" else m.get("day_dir")
+                self.log(sym, {**e, "day": st[e["bot"]].get("trend")} if e["type"] == "ftrade" else e)
 
     def worth_testing(self):
         """Only what held up on the 60-day history AND in at least 30 live cases. Usually empty, and that is the point."""
@@ -309,6 +341,9 @@ class Floor:
         if not raw:
             raise RuntimeError("no prices came back (internet or Yahoo problem)")
         self.st["started"] = self.st["started"] or now.isoformat()
+        today = now.date().isoformat()
+        if (self.st.get("research") or {}).get("at", "")[:10] != today:      # before any candle, so the day's orders use only earlier trades
+            self.st["research"] = res.build(self.trades() + self.fno_trades(), now)
         for s, x in raw.items():
             df = lb.closed_bars(x, lb.MARKETS[s][1], now)
             if len(df) > 250:
@@ -318,7 +353,6 @@ class Floor:
             if s in self.bars:
                 self.market(s, self.bars[s], now, paused)
         self.leftovers(now)
-        today = now.date().isoformat()
         if self.st.get("history_at") != today:
             try:
                 got = self.download(list(lb.MARKETS), period="max", interval="1d")
@@ -333,6 +367,10 @@ class Floor:
                 self.st["daily_at"] = today
             except Exception as e:
                 print("daily part failed, will retry:", e)
+        try:
+            self.derivatives(now, paused)
+        except Exception as e:
+            print("futures and options failed:", type(e).__name__, e)
         try:
             self.world_news(now)
         except Exception as e:
@@ -374,6 +412,11 @@ class Floor:
             local = lb.session_time(now, lb.MARKETS[s][1]).date()
             c = x["Close"][[d.date() < local for d in x.index]]
             closes[s] = c
+            if len(c) > 260 and s in self.st["markets"]:
+                m = self.st["markets"][s]
+                paused = _read(CONTROLS, {}).get("paused", [])
+                sw.advance(m, sw.Days(x[[d.date() < local for d in x.index]].iloc[-520:]), s,
+                           lambda r, e, s=s, m=m: self.booked(s, r, m["swing"]["bots"][r], e), lambda r, s=s: s not in paused)
             if len(c) >= 200 and s in self.st["markets"]:
                 self.st["markets"][s].update(fin.long_view(c, lb.MARKETS[s][1] == "Crypto"))
         if len(closes) == len(lb.MARKETS):
@@ -411,11 +454,18 @@ class Floor:
         if tr:
             L += [f"Trades: {s['hit']:.0%} won after costs. Average {gross:+.3%} before costs, {s['avg']:+.3%} after.",
                   f"Simulated result: {sum(e['account'] for e in tr if e.get('counted', True)):+.2%}.", ""]
-            for r in lb.TRADERS:
+            for r in ROLES:
                 x = lb.stats([e["net"] for e in tr if e["bot"] == r])
                 if x["n"]:
                     L.append(f"- {r}: {x['n']} trades, {x['hit']:.0%} won, average {x['avg']:+.3%} after costs")
             L.append("")
+        f = by("ftrade")
+        if f:
+            L += [f"Futures and options: {len(f)} simulated trades, {sum(e['net'] > 0 for e in f)} won after costs, {sum(e['account'] for e in f):+.2%} of their own account.", ""]
+        o = (self.st.get("research") or {}).get("orders", {})
+        if o:
+            L.append("## Orders to the bots")
+            L += [f"- {k.split('|')[0]} on {lb.MARKETS[k.split('|')[1]][0]}: {'half size' if v['size'] else 'rests'}, {v['why']}" for k, v in o.items()] + [""]
         if oc:
             L += [f"Candle patterns were right {sum(e['right'] for e in oc)} of {len(oc)} times an hour later "
                   "(a coin toss gives about half).", ""]
@@ -449,9 +499,18 @@ class Floor:
             return "No clear direction" if a == d else f"Only the {'15-minute' if d == 'sideways' else 'daily'} chart is {'up' if 'bull' in (a, d) else 'down'}"
         return "15-minute and daily charts disagree"
 
+    def derivatives_view(self):
+        """Futures and options for the page. Results are shares of their own practice account, one lot each."""
+        t = sorted(self.fno_trades(), key=lambda e: e["t"])
+        return {"bots": len(fno.BOTS), "account": sum(e["account"] for e in t),
+                "open": [{"sym": s, "bot": r, "what": b["pos"]["what"], "time": b["pos"]["time"], "now": b["pos"]["now"], "share": b["pos"]["risk"] / fno.CAP[fno.money(s)]}
+                         for s, x in self.st.get("fno", {}).get("under", {}).items() for r, b in x.items() if b["pos"]],
+                "closed": [{k: e[k] for k in ("sym", "bot", "what", "entry_time", "t", "exit_why", "gross", "net", "account")} for e in t[-100:]],
+                "by": {r: {**lb.stats([e["net"] for e in t if e["bot"] == r]), "account": sum(e["account"] for e in t if e["bot"] == r)} for r in fno.ROLES}}
+
     def snapshot(self, now):
         paused, live, mk = _read(CONTROLS, {}).get("paused", []), {}, []
-        for r in lb.TRADERS:
+        for r in ROLES:
             t = self.trades(r)
             live[r] = {**lb.stats([e["net"] for e in t]), "gross": sum(e["gross"] for e in t) / len(t) if t else 0,
                        "gross_hit": sum(e["gross"] > 0 for e in t) / len(t) if t else 0}
@@ -472,16 +531,17 @@ class Floor:
                                      status == "live", self.st.get("official", {}).get(s))
             mk.append({"sym": s, "name": name, "desk": desk, "status": status, "price": price, "change": change,
                        "dir": m["dir"], "since": m["dir_since"], **{k: m.get(k) for k in ("day_dir", "day_since", "strip", "chg", "odds")}, "reading": self.reading(s), "spark": m["spark"], "spark_t": m.get("spark_t"),
-                       "last": m["last"], "paused": s in paused, "benched": [r for r in lb.TRADERS if self.benched(r, s)],
+                       "last": m["last"], "paused": s in paused, "benched": [r for r in ROLES if self.size(r, s) == 0],
                        "open": [{"bot": r, **t["pos"], "now": t["pos"]["dir"] * (m["price"] / t["pos"]["entry"] - 1)}
-                                for r, t in m["traders"].items() if t["pos"]],
-                       "waiting": {r: lb.waiting(r, self.bars[s], len(self.bars[s]) - 1, t) for r, t in m["traders"].items()} if s in self.bars else {}})
+                                for r, t in (m["traders"] | m.get("swing", {}).get("bots", {})).items() if t["pos"]],
+                       "waiting": {**({r: lb.waiting(r, self.bars[s], len(self.bars[s]) - 1, m["traders"][r]) for r in ACTIVE} if s in self.bars else {}),
+                                   **m.get("swing", {}).get("waiting", {})}})
         feed = sorted((e for e in self.events), key=lambda e: e["t"])[-150:][::-1]
-        return {"at": now.isoformat(), "started": self.st["started"], "bots": lb.N_BOTS, "every": EVERY, "markets": mk, "feed": feed,
+        return {"at": now.isoformat(), "started": self.st["started"], "bots": N_BOTS, "every": EVERY, "markets": mk, "feed": feed,
                 "names": {s: m[0] for s, m in lb.MARKETS.items()}, "account": self.account(), "trades": len(self.trades()),
                 "closed": [[e["sym"], e["bot"], e["dir"], e["entry_time"], e["t"], round(e["gross"], 6), round(e["net"], 6), round(e["size"], 4),
                             int(e.get("counted", True))] for e in sorted(self.trades(), key=lambda e: e["t"])],
-                "live": live, "patterns_live": pat, "pattern_info": lb.PATTERNS, "study": self.st.get("study"),
+                "research": self.st.get("research"), "fno": self.derivatives_view(), "live": live, "patterns_live": pat, "pattern_info": lb.PATTERNS, "study": self.st.get("study"),
                 "worth": self.worth_testing(), "world": self.st.get("world"), "ipos": self.st.get("ipos"), "sectors": self.st.get("sectors"),
                 "breadth": self.st.get("breadth"), "links": self.st.get("links"), "names_watched": uni.N_NAMES, "reports": self.st["reports"][-14:]}
 
@@ -524,13 +584,16 @@ class Floor:
             if m.get("odds"):
                 L.append(odds_text(m))
             L += [f"Simulated trade open: {o['bot']} {ARROW[o['dir']]} from {o['entry']:,.2f}, now {o['now']:+.2%}, stop {o['stop']:,.2f}" for o in m["open"]]
+            L += [f"Research agent: {x}" for x in (((d.get("research") or {}).get("markets") or {}).get(sym) or {}).get("say", [])]
             L += [describe(e) for e in reversed(self.events) if e["sym"] == sym][:6]
             return "\n".join(L)
         live = [m for m in d["markets"] if m["status"] == "live"]
-        L = [f"Market Monitor: {lb.N_BOTS} agents, {len(live)} of {len(lb.MARKETS)} markets live"
+        L = [f"Market Monitor: {N_BOTS} agents, {len(live)} of {len(lb.MARKETS)} markets live"
              + (f". NOT RUNNING: last round was {age:.0f} minutes ago." if age > LATE else "")]
         L += [f"- {m['name']} {m['change']:+.2%}: {m['reading']}" for m in live]
         L.append(f"Simulated trades so far: {d['trades']}, result {d['account']:+.2%}, open now: {sum(len(m.get('open', [])) for m in d['markets'])}")
+        if d.get("fno"):
+            L.append(f"Futures and options, simulated: {sum(x['n'] for x in d['fno']['by'].values())} closed, {d['fno']['account']:+.2%} of their own account, open now: {len(d['fno']['open'])}")
         ready = [w for w in d["worth"] if w["ready"]]
         L.append("Worth a real test: " + ", ".join(f"{w['what']} on {d['names'][w['sym']]}" for w in ready) if ready else
                  "Strategies that have passed so far: none. All trades are simulated.")
@@ -584,7 +647,9 @@ def describe(e):
         return f"{t} unusual {e['ret']:+.2%} candle" + (f". News then: {e['news'][0]['title']}" if e["news"] else "")
     if k == "open":
         return f"{t} {e['bot']} agent {'buy' if e['dir'] > 0 else 'short'} at {e['entry']:,.2f}"
-    if k == "trade":
+    if k == "fopen":
+        return f"{t} {e['bot']} agent: {e['what']}"
+    if k in ("trade", "ftrade"):
         return f"{t} {e['bot']} closed ({e['exit_why']}): {e['net']:+.2%} after costs"
     return f"{t} day ended {e['ret']:+.2%}"
 
@@ -634,7 +699,7 @@ def run():
     except OSError:
         sys.exit(f"Port {PORT} is busy: Market Monitor is probably running already. See http://localhost:{PORT}")
     threading.Thread(target=web.serve_forever, daemon=True).start()
-    print(f"Practice floor: {lb.N_BOTS} bots on {len(lb.MARKETS)} markets. Paper only. Dashboard: http://localhost:{PORT}  (Ctrl+C stops it)")
+    print(f"Practice floor: {N_BOTS} bots on {len(lb.MARKETS)} markets. Paper only. Dashboard: http://localhost:{PORT}  (Ctrl+C stops it)")
     floor = Floor()
     while True:
         try:

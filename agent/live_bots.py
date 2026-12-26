@@ -1,11 +1,14 @@
-"""The trading and watching agents of Market Monitor: 7 for each of 16 markets (112 in all). Rules only, no orders, no real money.
+"""The watching agents and the intraday traders of Market Monitor, 8 for each of 16 markets. Rules only, no orders, no real money.
+Swing traders are in live_swing.py, futures and options in live_fno.py, the research agents in live_research.py.
 
 Per market, on closed 15-minute candles:
   direction   bull, bear or sideways, from where the price is against its 50- and 200-candle averages
   candles     spots 8 classic candlestick patterns and later writes down what really happened in the next hour
   moves       spots unusually large candles; the orchestrator then looks up what the news said at that time
   breakout, dip, trend   three intraday paper traders (in and out on the same day)
-  scalp       many trades a day with the market's direction, out as soon as there is a small profit
+  lasthour    joins the day's direction for the last hour before the close
+  quick       short trades with the market's direction, at most an hour, only when the target is 3 times the fees or more
+  scalp       retired on 26 December 2026: its target could be smaller than the fees, so it could not win (29 trades, none won)
 
 A decision on a candle uses only that candle and earlier ones; a trade enters at the NEXT candle's open.
 The same code runs live and on the last 60 days of history (`study`), so the two can be compared.
@@ -22,9 +25,11 @@ import pandas as pd
 UTC = timezone.utc
 BAR = timedelta(minutes=15)
 HOLD = 4                    # candles after a pattern that its outcome is measured over (1 hour)
-MAX_TRADES = {"breakout": 2, "dip": 2, "trend": 2, "scalp": 10}      # per session
+MAX_TRADES = {"breakout": 2, "dip": 2, "trend": 2, "lasthour": 1, "quick": 6, "scalp": 10}      # per session
+QUICK_FEES = 3              # a quick trade must aim for this many times its costs
 RISK = 0.0025               # share of the practice account lost if a stop is hit
-TRADERS = ("breakout", "dip", "trend", "scalp")
+TRADERS = ("breakout", "dip", "trend", "lasthour", "quick", "scalp")
+RETIRED = {"scalp"}         # takes no new live trades; its record stays
 ROLES = ("direction", "candles", "moves") + TRADERS
 
 # desk: time zone, open, close (minutes after midnight, in session time), hours added to get session time,
@@ -58,7 +63,6 @@ MARKETS = {  # symbol: (name, desk, news search, news region)
     "BTC-USD": ("Bitcoin", "Crypto", "bitcoin price", "US"),
     "ETH-USD": ("Ethereum", "Crypto", "ethereum price", "US"),
 }
-N_BOTS = len(MARKETS) * len(ROLES) + 10     # plus finance (live_finance.py), IPO (live_ipo.py), 6 breadth agents and links (live_universe.py), charts (live_candles.py)
 PATTERNS = {  # name: (expected direction, plain meaning)
     "Bullish engulfing": (1, "a green candle swallows the red one before it"),
     "Bearish engulfing": (-1, "a red candle swallows the green one before it"),
@@ -208,7 +212,10 @@ def entry(role, b, i):
             return 1
         if d < 0 <= dp:
             return -1
-    if role == "scalp":                                   # candle agrees with the market's direction
+    if role == "lasthour" and b.left[i] == 60 and i > b.k[i]:       # the day has moved clearly since the last close
+        move = c[i] - c[i - b.k[i] - 1]
+        return 0 if abs(move) < 2 * b.atr[i] else 1 if move > 0 else -1
+    if role in ("scalp", "quick"):                        # candle agrees with the market's direction
         way = {"bull": 1, "bear": -1}.get(direction(b, i), 0)
         return way if (c[i] - b.o[i]) * way > 0 else 0
     return 0
@@ -225,6 +232,10 @@ def waiting(role, b, i, st):
         return f"Done for today: it already took its {MAX_TRADES[role]} trades."
     if b.left[i] < 60:
         return "Too close to the end of the day for a new trade."
+    if role == "lasthour":
+        return "Waits for the last hour, then joins the day's direction if the day has moved clearly."
+    if role == "quick" and 1.5 * b.atr[i] / b.c[i] < QUICK_FEES * DESKS[b.desk]["cost"]:
+        return "Stays out: the price moves too little to earn back the fees."
     if role == "breakout":
         if b.k[i] < 3:
             return "Waits until the first hour is over, to know its high and low."
@@ -282,8 +293,9 @@ def step(st, role, b, i):
         p, st["pending"] = st["pending"], None
         d, e = p["dir"], float(b.o[i])
         dist = 1.5 * p["atr"]
-        target = p["mean"] if role == "dip" else e + d * (0.2 if role == "scalp" else 2) * dist
-        if (target - e) * d > 0:                           # a dip trade is skipped if price is already back at its average
+        target = p["mean"] if role == "dip" else e + d * {"scalp": 0.2, "quick": 1}.get(role, 2) * dist
+        worth = role != "quick" or dist / e >= QUICK_FEES * DESKS[b.desk]["cost"]
+        if worth and (target - e) * d > 0:                 # a dip trade is skipped if price is already back at its average
             st["pos"] = {"dir": d, "entry": e, "stop": e - d * dist, "target": float(target), "time": b.t[i].isoformat(),
                          "size": min(1.0, RISK / (dist / e))}
             st["n"] += 1
@@ -300,6 +312,8 @@ def step(st, role, b, i):
             ev.append(_close(st, b.sym, role, p["target"], end, "target"))
         elif b.left[i] <= 0:
             ev.append(_close(st, b.sym, role, b.c[i], end, "end of day"))
+        elif role == "quick" and end - datetime.fromisoformat(p["time"]) >= timedelta(hours=1):
+            ev.append(_close(st, b.sym, role, b.c[i], end, "an hour was up"))
     if not st["pos"] and st["n"] < MAX_TRADES[role] and b.left[i] >= 60 and b.atr[i] > 0:
         d = entry(role, b, i)
         if d:
