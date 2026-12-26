@@ -1,4 +1,4 @@
-# SIGNAL SHEET 2026-12-26 (closes up to 2026-12-24 US, 2026-12-24 India)
+# SIGNAL SHEET 2026-12-27 (closes up to 2026-12-24 US, 2026-12-24 India)
 
 What each tested rule says. Rule output, not personal advice; no order is placed. You decide.
 
@@ -18,7 +18,7 @@ Action today: none. Every rule says hold or stay out.
 
 ## STAY OUT: C1 Bitcoin trend
 
-- **Why:** 12.8% below its 50-day average 56,594.38; buys back on a close above it
+- **Why:** 11.9% below its 50-day average 56,077.24; buys back on a close above it
 - **Evidence:** Backtest: Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView. Paper so far: +0.2%.
 - **How it works:** Trend rules don't predict; they step aside when a fall is already under way and come back once it recovers. They lose a little in choppy markets to avoid big losses in long falls.
 
