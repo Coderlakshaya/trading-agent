@@ -1,0 +1,13 @@
+W110: WFSEL on US Materials (XLB) (XLB), 2002-01-02 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 79%; switches/yr 5.5
+                  CAGR   MaxDD  xSharpe
+strategy          3.6%  -46.2%     0.19
+buy & hold        8.7%  -59.8%     0.40
+strat 2022+       0.9%  -26.8%    -0.09
+B&H 2022+         4.0%  -24.7%     0.10
+timing t -1.46 > 3.92 -> FAIL
+excess Sharpe 0.19 > B&H 0.40 -> FAIL
+hold-out excess Sharpe -0.09 > B&H 0.10 -> FAIL
+MaxDD -46.2% at least 30% smaller than B&H -59.8% -> FAIL
+VERDICT: FAIL

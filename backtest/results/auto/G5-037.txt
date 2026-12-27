@@ -1,0 +1,13 @@
+G5-037: S0004 on US Materials (XLB) (XLB), 1999-05-10 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its 20-bar average; else cash; cost 0.05%/switch
+in market 66%; switches/yr 6.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.0%  -31.6%     0.14
+buy & hold        7.0%  -59.8%     0.32
+strat 2022+      -4.0%  -26.0%    -0.55
+B&H 2022+         4.0%  -24.7%     0.10
+timing t -1.05 > 3.94 -> FAIL
+excess Sharpe 0.14 > B&H 0.32 -> FAIL
+hold-out excess Sharpe -0.55 > B&H 0.10 -> FAIL
+MaxDD -31.6% at least 30% smaller than B&H -59.8% -> PASS
+VERDICT: FAIL

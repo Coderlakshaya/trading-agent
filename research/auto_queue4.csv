@@ -104,11 +104,11 @@ W102,102,WFLOGIT,XLV,US Health care (XLV),us,done,FAIL,2026-12-19
 W103,103,WFSEL,EWZ,Brazil (EWZ),intl,done,FAIL,2026-12-19
 W104,104,WFLOGIT,EEM,Emerging markets (EEM),intl,done,FAIL,2026-12-19
 W105,105,WFSEL,VNQ,US real estate (VNQ),reit,done,FAIL,2026-12-19
-W106,106,WFLOGIT,SPY,S&P 500 (SPY),us,queued,,2026-12-19
-W107,107,WFLOGIT,^CNXREALTY,Nifty Realty,india,queued,,2026-12-19
-W108,108,WFLOGIT,^CNXMETAL,Nifty Metal,india,queued,,2026-12-19
-W109,109,WFLOGIT,EWY,South Korea (EWY),intl,queued,,2026-12-19
-W110,110,WFSEL,XLB,US Materials (XLB),us,queued,,2026-12-19
+W106,106,WFLOGIT,SPY,S&P 500 (SPY),us,done,FAIL,2026-12-19
+W107,107,WFLOGIT,^CNXREALTY,Nifty Realty,india,done,FAIL,2026-12-19
+W108,108,WFLOGIT,^CNXMETAL,Nifty Metal,india,done,FAIL,2026-12-19
+W109,109,WFLOGIT,EWY,South Korea (EWY),intl,done,FAIL,2026-12-19
+W110,110,WFSEL,XLB,US Materials (XLB),us,done,FAIL,2026-12-19
 W111,111,WFSEL,DBC,Commodities (DBC),commodity,queued,,2026-12-19
 W112,112,WFSEL,LQD,US corporate bonds (LQD),bond,queued,,2026-12-19
 W113,113,WFSEL,THD,Thailand (THD),intl,queued,,2026-12-19

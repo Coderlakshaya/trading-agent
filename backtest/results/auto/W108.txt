@@ -1,0 +1,13 @@
+W108: WFLOGIT on Nifty Metal (^CNXMETAL), 2014-10-01 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 47%; switches/yr 4.3
+                  CAGR   MaxDD  xSharpe
+strategy          8.7%  -47.8%     0.24
+buy & hold       12.3%  -64.3%     0.36
+strat 2022+      11.8%  -22.7%     0.42
+B&H 2022+        16.1%  -33.7%     0.50
+timing t 0.18 > 3.92 -> FAIL
+excess Sharpe 0.24 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.42 > B&H 0.50 -> FAIL
+MaxDD -47.8% at least 30% smaller than B&H -64.3% -> FAIL
+VERDICT: FAIL

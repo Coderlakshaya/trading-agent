@@ -1,0 +1,13 @@
+G5-023: S0003 on Bitcoin (BTC-USD), 2014-11-20 -> 2026-12-27
+rule: Daily bars: hold while the close is above its level 63 bars earlier; else cash; cost 0.15%/switch
+in market 57%; switches/yr 15.9
+                  CAGR   MaxDD  xSharpe
+strategy         52.8%  -76.1%     1.05
+buy & hold       49.5%  -83.4%     0.91
+strat 2022+       6.9%  -43.5%     0.25
+B&H 2022+         1.5%  -66.9%     0.21
+timing t 2.25 > 3.94 -> FAIL
+excess Sharpe 1.05 > B&H 0.91 -> PASS
+hold-out excess Sharpe 0.25 > B&H 0.21 -> PASS
+MaxDD -76.1% at least 30% smaller than B&H -83.4% -> FAIL
+VERDICT: FAIL
