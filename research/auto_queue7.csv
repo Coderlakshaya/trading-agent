@@ -1,0 +1,18 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+G7-001,1,S0011,EWJ,Japan (EWJ),intl,queued,"Investors may extrapolate years of bad national news too far, so a country market far below its 3-year average may recover slowly",2026-12-27
+G7-002,2,S0011,EWI,Italy (EWI),intl,queued,"Investors may extrapolate years of bad national news too far, so a country market far below its 3-year average may recover slowly",2026-12-27
+G7-003,3,S0011,EWH,Hong Kong (EWH),intl,queued,"Investors may extrapolate years of bad national news too far, so a country market far below its 3-year average may recover slowly",2026-12-27
+G7-004,4,S0011,EWW,Mexico (EWW),intl,queued,"Investors may extrapolate years of bad national news too far, so a country market far below its 3-year average may recover slowly",2026-12-27
+G7-005,5,S0011,EWZ,Brazil (EWZ),intl,queued,"Investors may extrapolate years of bad national news too far, so a country market far below its 3-year average may recover slowly",2026-12-27
+G7-006,6,S0012,EEM,Emerging markets (EEM),intl,queued,Foreign funds facing withdrawals must sell emerging markets quickly; prices pushed down by forced selling may recover over weeks,2026-12-27
+G7-007,7,S0012,THD,Thailand (THD),intl,queued,Foreign funds facing withdrawals must sell emerging markets quickly; prices pushed down by forced selling may recover over weeks,2026-12-27
+G7-008,8,S0012,EIDO,Indonesia (EIDO),intl,queued,Foreign funds facing withdrawals must sell emerging markets quickly; prices pushed down by forced selling may recover over weeks,2026-12-27
+G7-009,9,S0013,HYG,US high yield (HYG),bond,queued,"Many corporate bonds trade rarely, so credit news may enter prices over weeks and one month's direction may carry on",2026-12-27
+G7-010,10,S0013,LQD,US corporate bonds (LQD),bond,queued,"Many corporate bonds trade rarely, so credit news may enter prices over weeks and one month's direction may carry on",2026-12-27
+G7-011,11,S0014,TLT,US 20y+ Treasuries (TLT),bond,queued,"Dealers tend to make room for Treasury auctions by selling beforehand, so short price dips may reverse once supply is absorbed",2026-12-27
+G7-012,12,S0014,IEF,US 7-10y Treasuries (IEF),bond,queued,"Dealers tend to make room for Treasury auctions by selling beforehand, so short price dips may reverse once supply is absorbed",2026-12-27
+G7-013,13,S0015,IWM,Russell 2000 (IWM),us,queued,"Companies below the largest tier get less analyst coverage, so news may spread slowly and a quarter's direction may persist",2026-12-27
+G7-014,14,S0015,^NSMIDCP,Nifty Next 50,india,queued,"Companies below the largest tier get less analyst coverage, so news may spread slowly and a quarter's direction may persist",2026-12-27
+G7-015,15,S0008,XLE,US Energy (XLE),us,queued,"Commodity cycles last years and reach producers' profits with a delay, so producer-heavy markets may keep moving after a one-year high",2026-12-27
+G7-016,16,S0008,ECH,Chile (ECH),intl,queued,"Commodity cycles last years and reach producers' profits with a delay, so producer-heavy markets may keep moving after a one-year high",2026-12-27
+G7-017,17,S0008,EZA,South Africa (EZA),intl,queued,"Commodity cycles last years and reach producers' profits with a delay, so producer-heavy markets may keep moving after a one-year high",2026-12-27

@@ -1,5 +1,5 @@
 {
- "planned_total": 648,
+ "planned_total": 665,
  "queues": {
   "5": {
    "path": "research/auto_queue5.csv",
@@ -18,6 +18,15 @@
    "registered": "2026-12-25",
    "mode": "Claude, in a Claude Code session (no API key)",
    "tests": 27
+  },
+  "7": {
+   "path": "research/auto_queue7.csv",
+   "bar": 3.96,
+   "round": "auto7",
+   "source": "docs/rounds/auto-research-7.md",
+   "registered": "2026-12-27",
+   "mode": "Claude, weekly scheduled session (no API key)",
+   "tests": 17
   }
  }
 }

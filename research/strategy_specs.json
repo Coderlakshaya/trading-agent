@@ -114,5 +114,63 @@
   "text": "Daily bars: buy when the close is 2.0 standard deviations below its 20-bar average, sell back at the average; only while volatility is below its 80th percentile of the past year; else cash",
   "queue": 6,
   "registered": "2026-12-25"
+ },
+ "S0011": {
+  "spec": {
+   "entry": "zscore",
+   "n": 36,
+   "z": 1.5,
+   "filter": "none",
+   "tf": "M"
+  },
+  "text": "Monthly bars: buy when the close is 1.5 standard deviations below its 36-bar average, sell back at the average; else cash",
+  "queue": 7,
+  "registered": "2026-12-27"
+ },
+ "S0012": {
+  "spec": {
+   "entry": "zscore",
+   "n": 20,
+   "z": 2.0,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: buy when the close is 2.0 standard deviations below its 20-bar average, sell back at the average; else cash",
+  "queue": 7,
+  "registered": "2026-12-27"
+ },
+ "S0013": {
+  "spec": {
+   "entry": "momentum",
+   "n": 4,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: hold while the close is above its level 4 bars earlier; else cash",
+  "queue": 7,
+  "registered": "2026-12-27"
+ },
+ "S0014": {
+  "spec": {
+   "entry": "zscore",
+   "n": 10,
+   "z": 1.5,
+   "filter": "none",
+   "tf": "D"
+  },
+  "text": "Daily bars: buy when the close is 1.5 standard deviations below its 10-bar average, sell back at the average; else cash",
+  "queue": 7,
+  "registered": "2026-12-27"
+ },
+ "S0015": {
+  "spec": {
+   "entry": "momentum",
+   "n": 13,
+   "filter": "none",
+   "tf": "W"
+  },
+  "text": "Weekly bars: hold while the close is above its level 13 bars earlier; else cash",
+  "queue": 7,
+  "registered": "2026-12-27"
  }
 }
