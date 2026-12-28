@@ -1,0 +1,13 @@
+W115: WFSEL on Taiwan (EWT) (EWT), 2003-08-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 59%; switches/yr 8.9
+                  CAGR   MaxDD  xSharpe
+strategy          3.6%  -40.7%     0.19
+buy & hold       10.0%  -62.9%     0.43
+strat 2022+       0.6%  -40.0%    -0.04
+B&H 2022+        12.4%  -38.9%     0.42
+timing t -0.98 > 3.92 -> FAIL
+excess Sharpe 0.19 > B&H 0.43 -> FAIL
+hold-out excess Sharpe -0.04 > B&H 0.42 -> FAIL
+MaxDD -40.7% at least 30% smaller than B&H -62.9% -> PASS
+VERDICT: FAIL

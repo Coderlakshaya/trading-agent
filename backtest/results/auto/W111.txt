@@ -1,0 +1,13 @@
+W111: WFSEL on Commodities (DBC) (DBC), 2009-03-02 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 69%; switches/yr 7.2
+                  CAGR   MaxDD  xSharpe
+strategy          1.1%  -50.7%     0.04
+buy & hold        3.2%  -66.1%     0.19
+strat 2022+       7.2%  -33.9%     0.26
+B&H 2022+         9.5%  -27.3%     0.36
+timing t -0.60 > 3.92 -> FAIL
+excess Sharpe 0.04 > B&H 0.19 -> FAIL
+hold-out excess Sharpe 0.26 > B&H 0.36 -> FAIL
+MaxDD -50.7% at least 30% smaller than B&H -66.1% -> FAIL
+VERDICT: FAIL

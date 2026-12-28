@@ -1,0 +1,13 @@
+G5-038: S0004 on US Industrials (XLI) (XLI), 1999-05-10 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its 20-bar average; else cash; cost 0.05%/switch
+in market 68%; switches/yr 6.7
+                  CAGR   MaxDD  xSharpe
+strategy          4.2%  -42.0%     0.23
+buy & hold        8.4%  -62.3%     0.39
+strat 2022+       6.8%  -18.5%     0.27
+B&H 2022+        11.7%  -21.6%     0.48
+timing t -1.00 > 3.94 -> FAIL
+excess Sharpe 0.23 > B&H 0.39 -> FAIL
+hold-out excess Sharpe 0.27 > B&H 0.48 -> FAIL
+MaxDD -42.0% at least 30% smaller than B&H -62.3% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+G5-010: S0001 on South Africa (EZA) (EZA), 2003-08-11 -> 2026-12-24
+rule: Weekly bars: hold while the close is above its level 26 bars earlier; else cash; cost 0.05%/switch
+in market 62%; switches/yr 6.0
+                  CAGR   MaxDD  xSharpe
+strategy          1.9%  -67.3%     0.12
+buy & hold        8.4%  -64.6%     0.36
+strat 2022+       0.8%  -41.0%    -0.04
+B&H 2022+        10.6%  -34.9%     0.35
+timing t -1.22 > 3.94 -> FAIL
+excess Sharpe 0.12 > B&H 0.36 -> FAIL
+hold-out excess Sharpe -0.04 > B&H 0.35 -> FAIL
+MaxDD -67.3% at least 30% smaller than B&H -64.6% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W113: WFSEL on Thailand (THD) (THD), 2011-04-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 68%; switches/yr 6.7
+                  CAGR   MaxDD  xSharpe
+strategy         -0.0%  -49.1%    -0.03
+buy & hold        2.8%  -49.3%     0.16
+strat 2022+      -1.5%  -32.9%    -0.22
+B&H 2022+         0.2%  -40.2%    -0.08
+timing t -0.77 > 3.92 -> FAIL
+excess Sharpe -0.03 > B&H 0.16 -> FAIL
+hold-out excess Sharpe -0.22 > B&H -0.08 -> FAIL
+MaxDD -49.1% at least 30% smaller than B&H -49.3% -> FAIL
+VERDICT: FAIL

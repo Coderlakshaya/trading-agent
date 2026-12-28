@@ -1,0 +1,13 @@
+W112: WFSEL on US corporate bonds (LQD) (LQD), 2005-08-01 -> 2026-12-24
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 80%; switches/yr 5.0
+                  CAGR   MaxDD  xSharpe
+strategy          2.6%  -21.5%     0.16
+buy & hold        3.8%  -25.0%     0.27
+strat 2022+      -0.7%  -10.8%    -0.82
+B&H 2022+        -0.9%  -22.7%    -0.52
+timing t -0.55 > 3.92 -> FAIL
+excess Sharpe 0.16 > B&H 0.27 -> FAIL
+hold-out excess Sharpe -0.82 > B&H -0.52 -> FAIL
+MaxDD -21.5% at least 30% smaller than B&H -25.0% -> FAIL
+VERDICT: FAIL

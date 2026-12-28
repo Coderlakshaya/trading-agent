@@ -1,0 +1,13 @@
+W114: WFLOGIT on Hong Kong (EWH) (EWH), 1999-05-03 -> 2026-12-24
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 53%; switches/yr 4.9
+                  CAGR   MaxDD  xSharpe
+strategy          1.4%  -48.4%     0.05
+buy & hold        5.3%  -63.6%     0.25
+strat 2022+      -4.2%  -37.4%    -0.45
+B&H 2022+         2.8%  -36.3%     0.04
+timing t -0.96 > 3.92 -> FAIL
+excess Sharpe 0.05 > B&H 0.25 -> FAIL
+hold-out excess Sharpe -0.45 > B&H 0.04 -> FAIL
+MaxDD -48.4% at least 30% smaller than B&H -63.6% -> FAIL
+VERDICT: FAIL
