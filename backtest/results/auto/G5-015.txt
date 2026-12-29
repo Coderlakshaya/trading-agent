@@ -1,0 +1,13 @@
+G5-015: S0002 on South Korea (EWY) (EWY), 2000-11-01 -> 2026-12-28
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 59%; switches/yr 2.5
+                  CAGR   MaxDD  xSharpe
+strategy         11.0%  -40.8%     0.50
+buy & hold       10.8%  -74.1%     0.42
+strat 2022+      20.2%  -40.8%     0.64
+B&H 2022+        14.7%  -43.8%     0.45
+timing t 0.88 > 3.94 -> FAIL
+excess Sharpe 0.50 > B&H 0.42 -> PASS
+hold-out excess Sharpe 0.64 > B&H 0.45 -> PASS
+MaxDD -40.8% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

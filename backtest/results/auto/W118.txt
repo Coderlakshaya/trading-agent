@@ -1,0 +1,13 @@
+W118: WFSEL on Russell 2000 (IWM) (IWM), 2003-07-01 -> 2026-12-28
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 66%; switches/yr 9.1
+                  CAGR   MaxDD  xSharpe
+strategy          2.8%  -47.6%     0.15
+buy & hold        9.4%  -58.6%     0.42
+strat 2022+      -1.0%  -33.6%    -0.20
+B&H 2022+         5.1%  -27.5%     0.16
+timing t -1.36 > 3.92 -> FAIL
+excess Sharpe 0.15 > B&H 0.42 -> FAIL
+hold-out excess Sharpe -0.20 > B&H 0.16 -> FAIL
+MaxDD -47.6% at least 30% smaller than B&H -58.6% -> FAIL
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+G5-016: S0002 on US real estate (VNQ) (VNQ), 2005-03-01 -> 2026-12-28
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 64%; switches/yr 3.2
+                  CAGR   MaxDD  xSharpe
+strategy          4.6%  -30.3%     0.25
+buy & hold        7.3%  -73.1%     0.33
+strat 2022+      -3.3%  -23.0%    -0.58
+B&H 2022+         0.5%  -34.0%    -0.09
+timing t -0.58 > 3.94 -> FAIL
+excess Sharpe 0.25 > B&H 0.33 -> FAIL
+hold-out excess Sharpe -0.58 > B&H -0.09 -> FAIL
+MaxDD -30.3% at least 30% smaller than B&H -73.1% -> PASS
+VERDICT: FAIL

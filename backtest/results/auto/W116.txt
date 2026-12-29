@@ -1,0 +1,13 @@
+W116: WFLOGIT on Indonesia (EIDO) (EIDO), 2013-07-01 -> 2026-12-28
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 3.1
+                  CAGR   MaxDD  xSharpe
+strategy         -7.2%  -71.4%    -0.30
+buy & hold       -5.9%  -60.6%    -0.17
+strat 2022+      -7.4%  -48.5%    -0.49
+B&H 2022+       -12.1%  -56.3%    -0.64
+timing t -1.14 > 3.92 -> FAIL
+excess Sharpe -0.30 > B&H -0.17 -> FAIL
+hold-out excess Sharpe -0.49 > B&H -0.64 -> PASS
+MaxDD -71.4% at least 30% smaller than B&H -60.6% -> FAIL
+VERDICT: FAIL

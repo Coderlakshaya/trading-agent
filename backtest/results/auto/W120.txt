@@ -1,0 +1,13 @@
+W120: WFLOGIT on US Energy (XLE) (XLE), 2002-02-01 -> 2026-12-28
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 4.3
+                  CAGR   MaxDD  xSharpe
+strategy          4.0%  -70.6%     0.21
+buy & hold        9.5%  -71.3%     0.40
+strat 2022+       5.1%  -30.9%     0.15
+B&H 2022+        21.8%  -26.0%     0.74
+timing t -0.55 > 3.92 -> FAIL
+excess Sharpe 0.21 > B&H 0.40 -> FAIL
+hold-out excess Sharpe 0.15 > B&H 0.74 -> FAIL
+MaxDD -70.6% at least 30% smaller than B&H -71.3% -> FAIL
+VERDICT: FAIL

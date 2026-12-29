@@ -1,0 +1,13 @@
+W117: WFLOGIT on US 20y+ Treasuries (TLT) (TLT), 2005-09-01 -> 2026-12-28
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 57%; switches/yr 3.0
+                  CAGR   MaxDD  xSharpe
+strategy          2.2%  -40.3%     0.10
+buy & hold        2.4%  -48.4%     0.12
+strat 2022+      -4.4%  -31.2%    -0.60
+B&H 2022+        -8.3%  -39.8%    -0.74
+timing t 0.14 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.12 -> FAIL
+hold-out excess Sharpe -0.60 > B&H -0.74 -> PASS
+MaxDD -40.3% at least 30% smaller than B&H -48.4% -> FAIL
+VERDICT: FAIL

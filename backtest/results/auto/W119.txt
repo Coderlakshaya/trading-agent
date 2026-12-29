@@ -1,0 +1,13 @@
+W119: WFSEL on Oil (USO) (USO), 2009-05-01 -> 2026-12-28
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 57%; switches/yr 8.5
+                  CAGR   MaxDD  xSharpe
+strategy         -2.7%  -87.0%    -0.02
+buy & hold       -2.9%  -95.3%     0.06
+strat 2022+      13.1%  -44.1%     0.43
+B&H 2022+        20.2%  -36.2%     0.57
+timing t -0.39 > 3.92 -> FAIL
+excess Sharpe -0.02 > B&H 0.06 -> FAIL
+hold-out excess Sharpe 0.43 > B&H 0.57 -> FAIL
+MaxDD -87.0% at least 30% smaller than B&H -95.3% -> FAIL
+VERDICT: FAIL
