@@ -19,7 +19,7 @@ G5-017,17,S0002,XLB,US Materials (XLB),us,done,never tested: systematic explorat
 G5-018,18,S0002,EWH,Hong Kong (EWH),intl,queued,never tested: systematic exploration,2026-12-25
 G5-019,19,S0002,EEM,Emerging markets (EEM),intl,queued,never tested: systematic exploration,2026-12-25
 G5-020,20,S0002,EWD,Sweden (EWD),intl,queued,never tested: systematic exploration,2026-12-25
-G5-021,21,S0003,TLT,US 20y+ Treasuries (TLT),bond,queued,never tested: systematic exploration,2026-12-25
+G5-021,21,S0003,TLT,US 20y+ Treasuries (TLT),bond,done,never tested: systematic exploration,2026-12-25
 G5-022,22,S0003,DBA,Agriculture (DBA),commodity,queued,never tested: systematic exploration,2026-12-25
 G5-023,23,S0003,BTC-USD,Bitcoin,crypto,done,never tested: systematic exploration,2026-12-25
 G5-024,24,S0003,^CNXPHARMA,Nifty Pharma,india,done,never tested: systematic exploration,2026-12-25
@@ -37,7 +37,7 @@ G5-035,35,S0004,EWW,Mexico (EWW),intl,queued,never tested: systematic exploratio
 G5-036,36,S0004,VNQ,US real estate (VNQ),reit,queued,never tested: systematic exploration,2026-12-25
 G5-037,37,S0004,XLB,US Materials (XLB),us,done,never tested: systematic exploration,2026-12-25
 G5-038,38,S0004,XLI,US Industrials (XLI),us,done,never tested: systematic exploration,2026-12-25
-G5-039,39,S0004,SPY,S&P 500 (SPY),us,queued,never tested: systematic exploration,2026-12-25
+G5-039,39,S0004,SPY,S&P 500 (SPY),us,done,never tested: systematic exploration,2026-12-25
 G5-040,40,S0004,DIA,Dow 30 (DIA),us,queued,never tested: systematic exploration,2026-12-25
 G5-041,41,S0005,IEF,US 7-10y Treasuries (IEF),bond,queued,never tested: systematic exploration,2026-12-25
 G5-042,42,S0005,GLD,Gold (GLD),commodity,queued,never tested: systematic exploration,2026-12-25
@@ -47,11 +47,11 @@ G5-045,45,S0005,EIDO,Indonesia (EIDO),intl,queued,never tested: systematic explo
 G5-046,46,S0005,VNQ,US real estate (VNQ),reit,queued,never tested: systematic exploration,2026-12-25
 G5-047,47,S0005,XLE,US Energy (XLE),us,queued,never tested: systematic exploration,2026-12-25
 G5-048,48,S0005,^CNXPSUBANK,Nifty PSU Bank,india,done,never tested: systematic exploration,2026-12-25
-G5-049,49,S0005,^CRSLDX,Nifty 500,india,queued,never tested: systematic exploration,2026-12-25
+G5-049,49,S0005,^CRSLDX,Nifty 500,india,done,never tested: systematic exploration,2026-12-25
 G5-050,50,S0005,^CNXREALTY,Nifty Realty,india,queued,never tested: systematic exploration,2026-12-25
 G5-051,51,S0006,HYG,US high yield (HYG),bond,queued,never tested: systematic exploration,2026-12-25
 G5-052,52,S0006,GLD,Gold (GLD),commodity,queued,never tested: systematic exploration,2026-12-25
-G5-053,53,S0006,BTC-USD,Bitcoin,crypto,queued,never tested: systematic exploration,2026-12-25
+G5-053,53,S0006,BTC-USD,Bitcoin,crypto,done,never tested: systematic exploration,2026-12-25
 G5-054,54,S0006,^NSEI,Nifty 50,india,queued,never tested: systematic exploration,2026-12-25
 G5-055,55,S0006,EZA,South Africa (EZA),intl,queued,never tested: systematic exploration,2026-12-25
 G5-056,56,S0006,VNQ,US real estate (VNQ),reit,queued,never tested: systematic exploration,2026-12-25

@@ -1,0 +1,13 @@
+G5-021: S0003 on US 20y+ Treasuries (TLT) (TLT), 2002-10-29 -> 2026-12-29
+rule: Daily bars: hold while the close is above its level 63 bars earlier; else cash; cost 0.05%/switch
+in market 58%; switches/yr 15.1
+                  CAGR   MaxDD  xSharpe
+strategy          3.3%  -33.7%     0.19
+buy & hold        3.2%  -48.4%     0.17
+strat 2022+      -5.8%  -23.7%    -1.13
+B&H 2022+        -8.4%  -39.8%    -0.74
+timing t 0.93 > 3.94 -> FAIL
+excess Sharpe 0.19 > B&H 0.17 -> PASS
+hold-out excess Sharpe -1.13 > B&H -0.74 -> FAIL
+MaxDD -33.7% at least 30% smaller than B&H -48.4% -> PASS
+VERDICT: FAIL

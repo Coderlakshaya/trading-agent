@@ -1,0 +1,13 @@
+G5-049: S0005 on Nifty 500 (^CRSLDX), 2006-04-03 -> 2026-12-30
+rule: Monthly bars: hold while the close is above its level 6 bars earlier; else cash; cost 0.10%/switch
+in market 70%; switches/yr 2.0
+                  CAGR   MaxDD  xSharpe
+strategy          8.1%  -48.9%     0.22
+buy & hold       10.9%  -64.3%     0.34
+strat 2022+       0.7%  -23.4%    -0.38
+B&H 2022+         9.6%  -18.8%     0.33
+timing t -0.47 > 3.94 -> FAIL
+excess Sharpe 0.22 > B&H 0.34 -> FAIL
+hold-out excess Sharpe -0.38 > B&H 0.33 -> FAIL
+MaxDD -48.9% at least 30% smaller than B&H -64.3% -> FAIL
+VERDICT: FAIL

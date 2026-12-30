@@ -1,0 +1,13 @@
+W125: WFSEL on South Korea (EWY) (EWY), 2003-06-02 -> 2026-12-29
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 66%; switches/yr 7.7
+                  CAGR   MaxDD  xSharpe
+strategy          7.4%  -43.8%     0.35
+buy & hold       10.5%  -74.1%     0.42
+strat 2022+      17.4%  -43.8%     0.54
+B&H 2022+        14.6%  -43.8%     0.45
+timing t -0.10 > 3.92 -> FAIL
+excess Sharpe 0.35 > B&H 0.42 -> FAIL
+hold-out excess Sharpe 0.54 > B&H 0.45 -> PASS
+MaxDD -43.8% at least 30% smaller than B&H -74.1% -> PASS
+VERDICT: FAIL

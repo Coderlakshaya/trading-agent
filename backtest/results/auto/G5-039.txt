@@ -1,0 +1,13 @@
+G5-039: S0004 on S&P 500 (SPY) (SPY), 1993-06-14 -> 2026-12-29
+rule: Weekly bars: hold while the close is above its 20-bar average; else cash; cost 0.05%/switch
+in market 74%; switches/yr 5.2
+                  CAGR   MaxDD  xSharpe
+strategy          7.1%  -40.0%     0.43
+buy & hold       10.7%  -55.2%     0.50
+strat 2022+       8.1%  -23.2%     0.39
+B&H 2022+        10.7%  -24.5%     0.44
+timing t -0.83 > 3.94 -> FAIL
+excess Sharpe 0.43 > B&H 0.50 -> FAIL
+hold-out excess Sharpe 0.39 > B&H 0.44 -> FAIL
+MaxDD -40.0% at least 30% smaller than B&H -55.2% -> FAIL
+VERDICT: FAIL

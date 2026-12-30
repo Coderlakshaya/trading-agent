@@ -1,0 +1,13 @@
+W123: WFSEL on Nifty FMCG (^CNXFMCG), 2014-03-03 -> 2026-12-30
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.10%/switch
+in market 84%; switches/yr 4.9
+                  CAGR   MaxDD  xSharpe
+strategy          6.6%  -33.9%     0.14
+buy & hold        8.5%  -35.6%     0.25
+strat 2022+       5.2%  -31.1%     0.03
+B&H 2022+         4.6%  -35.6%    -0.00
+timing t -0.47 > 3.92 -> FAIL
+excess Sharpe 0.14 > B&H 0.25 -> FAIL
+hold-out excess Sharpe 0.03 > B&H -0.00 -> PASS
+MaxDD -33.9% at least 30% smaller than B&H -35.6% -> FAIL
+VERDICT: FAIL

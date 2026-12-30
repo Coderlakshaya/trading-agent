@@ -1,0 +1,13 @@
+W124: WFSEL on US Tech (XLK) (XLK), 2002-01-02 -> 2026-12-29
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 70%; switches/yr 6.7
+                  CAGR   MaxDD  xSharpe
+strategy         12.2%  -27.0%     0.73
+buy & hold       12.5%  -55.2%     0.54
+strat 2022+      11.2%  -22.5%     0.46
+B&H 2022+        14.8%  -33.1%     0.50
+timing t 0.80 > 3.92 -> FAIL
+excess Sharpe 0.73 > B&H 0.54 -> PASS
+hold-out excess Sharpe 0.46 > B&H 0.50 -> FAIL
+MaxDD -27.0% at least 30% smaller than B&H -55.2% -> PASS
+VERDICT: FAIL
