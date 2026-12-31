@@ -1,0 +1,13 @@
+L001: US quality stocks (SPHQ) against the S&P 500, 2007-01-03 -> 2026-12-31
+rule: Hold SPHQ (high-quality US companies) all the time; benchmark: SPY; cost 0.05%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-31): SPHQ
+                  CAGR   MaxDD  xSharpe
+strategy         10.1%  -57.8%     0.51
+benchmark        10.5%  -55.2%     0.53
+strat 2022+      10.8%  -25.0%     0.45
+bench 2022+      10.3%  -24.5%     0.42
+Sharpe-difference z -0.24 > 3.96 -> FAIL
+hold-out excess Sharpe 0.45 > benchmark 0.42 -> PASS
+MaxDD -57.8% at least 20% smaller than benchmark -55.2% -> FAIL
+CAGR 10.1% no more than 2 points below benchmark 10.5% -> PASS
+VERDICT: FAIL

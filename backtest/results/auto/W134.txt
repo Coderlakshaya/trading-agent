@@ -1,0 +1,13 @@
+W134: WFLOGIT on Oil (USO) (USO), 2009-06-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 60%; switches/yr 5.1
+                  CAGR   MaxDD  xSharpe
+strategy         -1.2%  -78.1%     0.01
+buy & hold       -4.2%  -95.3%     0.03
+strat 2022+      22.5%  -33.4%     0.73
+B&H 2022+        20.3%  -36.2%     0.57
+timing t -0.04 > 3.92 -> FAIL
+excess Sharpe 0.01 > B&H 0.03 -> FAIL
+hold-out excess Sharpe 0.73 > B&H 0.57 -> PASS
+MaxDD -78.1% at least 30% smaller than B&H -95.3% -> FAIL
+VERDICT: FAIL

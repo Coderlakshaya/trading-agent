@@ -1,0 +1,13 @@
+W135: WFLOGIT on Brazil (EWZ) (EWZ), 2003-09-02 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 41%; switches/yr 4.9
+                  CAGR   MaxDD  xSharpe
+strategy          1.5%  -53.1%     0.10
+buy & hold        8.1%  -77.2%     0.35
+strat 2022+      -6.7%  -46.5%    -0.51
+B&H 2022+         8.7%  -34.5%     0.30
+timing t -0.72 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.35 -> FAIL
+hold-out excess Sharpe -0.51 > B&H 0.30 -> FAIL
+MaxDD -53.1% at least 30% smaller than B&H -77.2% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+L004: Never trim a winner, Nifty 100 (point-in-time), 2015-02-02 -> 2026-12-30
+rule: One equal stake in each Nifty 100 member when it joins, never trimmed, sold only when it leaves the index (weight = growth since it joined); benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 17; latest holdings (2026-12-30): ABB, ADANIENSOL, ADANIENT, ADANIGREEN, ADANIPORTS, ADANIPOWER, AMBUJACEM, APOLLOHOSP, ASIANPAINT, AXISBANK, BAJAJ-AUTO, BAJAJFINSV, BAJAJHLDNG, BAJFINANCE, BANKBARODA, BEL, BHARTIARTL, BOSCHLTD, BPCL, BRITANNIA, BSE, CANBK, CGPOWER, CHOLAFIN, CIPLA, COALINDIA, CUMMINSIND, DIVISLAB, DLF, DMART, DRREDDY, EICHERMOT, ENRIN, ETERNAL, GAIL, GODREJCP, GRASIM, HAL, HCLTECH, HDFCAMC, HDFCBANK, HDFCLIFE, HINDALCO, HINDUNILVR, HINDZINC, HYUNDAI, ICICIBANK, IDEA, INDIGO, INFY, IOC, IRFC, ITC, JINDALSTEL, JIOFIN, JSWSTEEL, KOTAKBANK, LT, LTM, M&M, MARUTI, MAXHEALTH, MAZDOCK, MOTHERSON, MUTHOOTFIN, NESTLEIND, NTPC, ONGC, PFC, PIDILITIND, PNB, POLYCAB, POWERGRID, POWERINDIA, RELIANCE, SBILIFE, SBIN, SHRIRAMFIN, SIEMENS, SOLARINDS, SUNPHARMA, TATACONSUM, TATAPOWER, TATASTEEL, TCS, TECHM, TITAN, TMPV, TORNTPHARM, TRENT, TVSMOTOR, ULTRACEMCO, UNIONBANK, VBL, VEDL, WIPRO, ZYDUSLIFE
+                  CAGR   MaxDD  xSharpe
+strategy         11.2%  -37.6%     0.39
+benchmark        12.1%  -40.6%     0.44
+strat 2022+       9.9%  -20.2%     0.33
+bench 2022+      12.5%  -21.6%     0.49
+monthly excess-return t -0.93 > 3.96 -> FAIL
+excess Sharpe 0.39 > benchmark 0.44 -> FAIL
+hold-out excess Sharpe 0.33 > benchmark 0.49 -> FAIL
+MaxDD -37.6% no more than 10% deeper than benchmark -40.6% -> PASS
+VERDICT: FAIL

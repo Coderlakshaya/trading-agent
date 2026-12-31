@@ -1,0 +1,13 @@
+L002: Quality + safe + cheap US stocks (SPHQ, SPLV, VTV), 2012-06-01 -> 2026-12-31
+rule: One third each in SPHQ (quality), SPLV (low volatility) and VTV (value), rebalanced monthly; benchmark: SPY; cost 0.05%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-31): SPHQ, SPLV, VTV
+                  CAGR   MaxDD  xSharpe
+strategy         12.5%  -34.8%     0.76
+benchmark        14.4%  -33.7%     0.78
+strat 2022+       8.7%  -18.2%     0.39
+bench 2022+      10.3%  -24.5%     0.42
+Sharpe-difference z -0.24 > 3.96 -> FAIL
+hold-out excess Sharpe 0.39 > benchmark 0.42 -> FAIL
+MaxDD -34.8% at least 20% smaller than benchmark -33.7% -> FAIL
+CAGR 12.5% no more than 2 points below benchmark 14.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W131: WFLOGIT on Nifty PSU Bank (^CNXPSUBANK), 2014-04-01 -> 2026-12-30
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 54%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          1.9%  -72.4%    -0.02
+buy & hold       10.2%  -75.4%     0.29
+strat 2022+      21.2%  -26.6%     0.79
+B&H 2022+        30.1%  -29.7%     0.91
+timing t -1.15 > 3.92 -> FAIL
+excess Sharpe -0.02 > B&H 0.29 -> FAIL
+hold-out excess Sharpe 0.79 > B&H 0.91 -> FAIL
+MaxDD -72.4% at least 30% smaller than B&H -75.4% -> FAIL
+VERDICT: FAIL

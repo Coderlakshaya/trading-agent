@@ -1,0 +1,13 @@
+L003: 5 calmest of 27 country ETFs, 1997-04-01 -> 2026-12-31
+rule: Each month hold the 5 country ETFs with the lowest 1-year daily volatility, equal weight; benchmark: equal weight of all eligible members; cost 0.05%/side on turnover
+universe symbols without prices: 0; latest holdings (2026-12-31): EWC, EWM, EWU, INDA, SPY
+                  CAGR   MaxDD  xSharpe
+strategy          6.7%  -56.1%     0.33
+benchmark         7.4%  -60.7%     0.34
+strat 2022+       3.4%  -24.7%     0.01
+bench 2022+       8.6%  -22.8%     0.34
+Sharpe-difference z 0.03 > 3.96 -> FAIL
+hold-out excess Sharpe 0.01 > benchmark 0.34 -> FAIL
+MaxDD -56.1% at least 20% smaller than benchmark -60.7% -> FAIL
+CAGR 6.7% no more than 2 points below benchmark 7.4% -> PASS
+VERDICT: FAIL

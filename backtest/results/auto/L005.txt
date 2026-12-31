@@ -1,0 +1,13 @@
+L005: 20 biggest one-month losers in an uptrend, Nifty 100 (point-in-time), 2015-02-02 -> 2026-12-30
+rule: Each month, among Nifty 100 members above their 200-day average, hold the 20 with the worst return over the last 21 trading days, equal weight; benchmark: equal weight of all eligible members; cost 0.10%/side on turnover
+universe symbols without prices: 17; latest holdings (2026-12-30): BAJAJHLDNG, BHARTIARTL, CHOLAFIN, DLF, DRREDDY, GAIL, HDFCBANK, HDFCLIFE, ICICIBANK, INDIGO, ITC, JSWSTEEL, MOTHERSON, PNB, SBIN, TCS, TECHM, TVSMOTOR, ULTRACEMCO, UNIONBANK
+                  CAGR   MaxDD  xSharpe
+strategy         11.3%  -39.5%     0.39
+benchmark        12.1%  -40.6%     0.44
+strat 2022+       6.5%  -24.7%     0.13
+bench 2022+      12.5%  -21.6%     0.49
+monthly excess-return t -0.35 > 3.96 -> FAIL
+excess Sharpe 0.39 > benchmark 0.44 -> FAIL
+hold-out excess Sharpe 0.13 > benchmark 0.49 -> FAIL
+MaxDD -39.5% no more than 10% deeper than benchmark -40.6% -> PASS
+VERDICT: FAIL

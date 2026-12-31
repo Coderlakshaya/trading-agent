@@ -1,0 +1,13 @@
+W132: WFLOGIT on Silver (SLV) (SLV), 2009-06-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 43%; switches/yr 4.2
+                  CAGR   MaxDD  xSharpe
+strategy          1.0%  -56.4%     0.09
+buy & hold        5.3%  -76.3%     0.28
+strat 2022+       4.2%  -52.3%     0.17
+B&H 2022+        12.2%  -65.5%     0.40
+timing t -0.39 > 3.92 -> FAIL
+excess Sharpe 0.09 > B&H 0.28 -> FAIL
+hold-out excess Sharpe 0.17 > B&H 0.40 -> FAIL
+MaxDD -56.4% at least 30% smaller than B&H -76.3% -> FAIL
+VERDICT: FAIL
