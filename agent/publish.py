@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISH = ["journal/paper_ledger.json", "journal/SIGNALS.md", "journal/backtest_reference.json", "dashboard/index.html",
            "knowledge/12_paper_trading_lessons.md"]
-RESEARCH = PUBLISH + ["research/registry.csv", "research/RESEARCH_LOG.md", "research/auto_queue.csv", "research/auto_queue2.csv", "research/auto_queue3.csv", "research/auto_queue4.csv", "research/WHY_REPORT.md",
+RESEARCH = PUBLISH + ["research/registry.csv", "research/RESEARCH_LOG.md", "research/auto_queue.csv", "research/auto_queue2.csv", "research/auto_queue3.csv", "research/auto_queue4.csv", "research/auto_queue_legends.csv", "research/WHY_REPORT.md",
                       "journal/market", "research/market_log.csv",
                       "backtest/results/auto"]
 # files written by the idea agent and the market desks (queues 5+, their rules and documents)

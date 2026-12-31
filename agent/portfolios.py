@@ -44,6 +44,29 @@ PORTFOLIOS = {
                     "cls": "india", "pick": 20, "rule": "high52", "universe": "PIT_NIFTY100",
                     "desc": "Each month hold the 20 Nifty 100 members (as of that date) whose close is nearest their "
                             "252-day high, equal weight"},
+    # ---- queue L (docs/rounds/legends.md): ideas taken from the great investors, benchmark SPY where "bench" is set ----
+    "QUALITY_US": {"label": "US quality stocks (SPHQ) against the S&P 500", "family": "quality", "cls": "us",
+                   "pick": 0, "rule": "mix", "test": "lowrisk", "weights": {"SPHQ": 1.0}, "bench": {"SPY": 1.0},
+                   "universe": ["SPHQ", "SPY"], "desc": "Hold SPHQ (high-quality US companies) all the time"},
+    "BUFFETT_MIX": {"label": "Quality + safe + cheap US stocks (SPHQ, SPLV, VTV)", "family": "quality, safety and value",
+                    "cls": "us", "pick": 0, "rule": "mix", "test": "lowrisk",
+                    "weights": {"SPHQ": 1 / 3, "SPLV": 1 / 3, "VTV": 1 / 3}, "bench": {"SPY": 1.0},
+                    "universe": ["SPHQ", "SPLV", "VTV", "SPY"],
+                    "desc": "One third each in SPHQ (quality), SPLV (low volatility) and VTV (value), rebalanced monthly"},
+    "LOWVOL_COUNTRY": {"label": "5 calmest of 27 country ETFs", "family": "low volatility", "cls": "intl",
+                       "pick": 5, "rule": "lowvol", "test": "lowrisk",
+                       "universe": ["SPY", "EWJ", "EWG", "EWU", "EWZ", "FXI", "INDA", "EWY", "EWT", "EWA", "EWC", "EWH",
+                                    "EWW", "EWQ", "EWI", "EWP", "EWL", "EWN", "EWD", "EWK", "EWS", "EWM", "EZA", "THD",
+                                    "ECH", "TUR", "EIDO"],
+                       "desc": "Each month hold the 5 country ETFs with the lowest 1-year daily volatility, equal weight"},
+    "LET_WINNERS_RUN_N100": {"label": "Never trim a winner, Nifty 100 (point-in-time)", "family": "buy and hold",
+                             "cls": "india", "pick": 0, "rule": "drift", "universe": "PIT_NIFTY100",
+                             "desc": "One equal stake in each Nifty 100 member when it joins, never trimmed, sold only when "
+                                     "it leaves the index (weight = growth since it joined)"},
+    "DIP_BREADTH_N100": {"label": "20 biggest one-month losers in an uptrend, Nifty 100 (point-in-time)",
+                         "family": "mean reversion", "cls": "india", "pick": 20, "rule": "dip", "universe": "PIT_NIFTY100",
+                         "desc": "Each month, among Nifty 100 members above their 200-day average, hold the 20 with the "
+                                 "worst return over the last 21 trading days, equal weight"},
 }
 MIN_HISTORY = 253
 MIN_ELIGIBLE = 6
@@ -79,6 +102,8 @@ def pick(name, closes, t, members=None):
     """(strategy weights, benchmark weights) decided at the close of t, or (None, None) if too few eligible."""
     p = PORTFOLIOS[name]
     ok = eligible(name, closes, t, members)
+    if p["rule"] == "mix":                                       # queue L: fixed weights against a named benchmark
+        return (dict(p["weights"]), dict(p["bench"])) if set(p["universe"]) <= set(ok) else (None, None)
     if len(ok) < max(MIN_ELIGIBLE, p["pick"] + 1):
         return None, None
     hist = closes.loc[:t, ok].ffill()
@@ -91,6 +116,21 @@ def pick(name, closes, t, members=None):
     elif p["rule"] == "invvol":                                  # queue 3: weight by 1 / volatility
         inv = 1 / hist.pct_change().iloc[-252:].std()
         return (inv / inv.sum()).to_dict(), {s: 1 / len(ok) for s in ok}
+    elif p["rule"] == "drift":                                   # queue L: growth since joining the index
+        members = members or pit_members()[0]
+        grown = {}
+        for s in ok:
+            a = max(a for a, b in members[s] if a <= t < b)
+            c = closes.loc[a:t, s].dropna()
+            grown[s] = c.iloc[-1] / c.iloc[0]
+        tot = sum(grown.values())
+        return {s: v / tot for s, v in grown.items()}, {s: 1 / len(ok) for s in ok}
+    elif p["rule"] == "dip":                                     # queue L: one-month losers in a long uptrend
+        up = hist.iloc[-1] > hist.iloc[-200:].mean()
+        score = (hist.iloc[-1] / hist.iloc[-22] - 1)[up]
+        if len(score) < p["pick"]:                               # too few uptrends: hold the benchmark
+            return {s: 1 / len(ok) for s in ok}, {s: 1 / len(ok) for s in ok}
+        top = score.sort_values().index[:p["pick"]]
     else:
         score = hist.pct_change().iloc[-252:].std()
         top = score.sort_values().index[:p["pick"]]

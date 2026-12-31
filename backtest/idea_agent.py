@@ -91,7 +91,8 @@ def lessons() -> str:
         ts.sort()
         lines.append(f"{fam} | {cls} | {len(ts)} | {ts[len(ts) // 2]:.2f} | {ts[-1]:.2f}")
     passes = [f"{r['id']} {r['name']} ({r['key_result'][:60]})" for r in rows if r["verdict"] == "PASS"]
-    return "\n".join(lines[:60]) + "\n\nPasses so far:\n" + "\n".join(passes)
+    return "\n".join(lines[:60]) + "\n\nPasses so far:\n" + "\n".join(passes) + (
+        "\n\nBefore proposing, read section 6 of knowledge/13_legends_with_evidence.md: prefer slow rules with low turnover.")
 
 
 # ---------- proposers ---------------------------------------------------------------------------------------------

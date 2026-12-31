@@ -23,6 +23,28 @@ def synthetic(n, seed):
     return pd.Series(100 * np.exp(np.cumsum(r)), index=idx)
 
 
+def portfolios_ok():
+    """Queue L rules: the choice at date t must not change when later prices are changed. Synthetic prices only."""
+    import portfolios as pf
+    good = True
+    for name in ("QUALITY_US", "BUFFETT_MIX", "LOWVOL_COUNTRY", "LET_WINNERS_RUN_N100", "DIP_BREADTH_N100"):
+        pit = pf.PORTFOLIOS[name]["universe"] == "PIT_NIFTY100"
+        syms = [f"S{i}" for i in range(40)] if pit else pf.PORTFOLIOS[name]["universe"]
+        closes = pd.DataFrame({s: synthetic(1200, i) for i, s in enumerate(syms)})
+        first = closes.index[0]
+        members = {s: [(first if i % 3 else closes.index[500], pd.Timestamp("2099-01-01"))] for i, s in enumerate(syms)}
+        for cut in (400, 700, 1000):
+            t = closes.index[cut]
+            later = closes.copy()
+            later.iloc[cut + 1:] *= 3
+            a, b = pf.pick(name, closes, t, members), pf.pick(name, later, t, members)
+            good &= a == b and all(abs(sum(w.values()) - 1) < 1e-9 for w in a)
+        s, bench, _ = pf.simulate(name, closes, 0.001, members)
+        good &= bool(len(s) > 800 and s.notna().all() and bench.notna().all())
+    print(f"queue L portfolios: {'no look-ahead, weights sum to 1' if good else 'PROBLEM FOUND'}")
+    return good
+
+
 def main():
     ok = True
     for name in ("WFSEL", "WFLOGIT"):
@@ -48,6 +70,7 @@ def main():
     ok &= not bad
     print(f"grammar rules registered by the idea agent: {len(specs)} checked, "
           f"{'no look-ahead' if not bad else 'LOOK-AHEAD in ' + ', '.join(bad)}")
+    ok &= portfolios_ok()
     print("PASS" if ok else "FAIL")
     return 0 if ok else 1
 

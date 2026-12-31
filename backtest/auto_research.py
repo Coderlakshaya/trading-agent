@@ -254,6 +254,7 @@ def main():
     import auto_research2
     import auto_research3
     import auto_research4
+    import auto_research_legends
     import swarm
     summary = ""
     try:                                         # idea agent: register the next queue before the tests run out
@@ -272,7 +273,7 @@ def main():
     else:
         s1, _ = slot1.run_batch(n1, dry_run=a.dry_run)
         summary += s1
-    slot2 = next((m for m in (auto_research2, auto_research3) if left(m)), None)   # else: the desks
+    slot2 = next((m for m in (auto_research2, auto_research3, auto_research_legends) if left(m)), None)   # else: the desks
     if slot2 is None:
         desk_budget += n2
     else:

@@ -1,0 +1,6 @@
+id,order,template,symbol,label,asset_class,status,note,registered
+L001,1,QUALITY_US,-,US quality stocks (SPHQ) against the S&P 500,us,queued,,2027-01-01
+L002,2,BUFFETT_MIX,-,"Quality + safe + cheap US stocks (SPHQ, SPLV, VTV)",us,queued,,2027-01-01
+L003,3,LOWVOL_COUNTRY,-,5 calmest of 27 country ETFs,intl,queued,,2027-01-01
+L004,4,LET_WINNERS_RUN_N100,-,"Never trim a winner, Nifty 100 (point-in-time)",india,queued,,2027-01-01
+L005,5,DIP_BREADTH_N100,-,"20 biggest one-month losers in an uptrend, Nifty 100 (point-in-time)",india,queued,,2027-01-01

@@ -76,7 +76,7 @@ def sharpe_z(a, b):
     return (s1 - s2) / math.sqrt(v)
 
 
-def run_lowrisk(q):
+def run_lowrisk(q, BAR=BAR):
     """Low-risk portfolios: judged on risk-adjusted return and drawdown, not on extra return."""
     name, cls = q["template"], q["asset_class"]
     p = pf.PORTFOLIOS[name]
@@ -93,7 +93,7 @@ def run_lowrisk(q):
     s_h, b_h = ar.stats(s[H], rf[H], 252), ar.stats(b[H], rf[H], 252)
     last = max(holds)
     lines = [f"{q['id']}: {p['label']}, {s.index[0].date()} -> {s.index[-1].date()}",
-             f"rule: {p['desc']}; benchmark: equal weight of all eligible members; cost {ar.COST[cls]:.2%}/side on turnover",
+             f"rule: {p['desc']}; benchmark: {', '.join(p['bench']) if 'bench' in p else 'equal weight of all eligible members'}; cost {ar.COST[cls]:.2%}/side on turnover",
              f"universe symbols without prices: {missing}; latest holdings ({last.date()}): {', '.join(holds[last])}",
              *ar2.table([("strategy", s_f), ("benchmark", b_f), ("strat 2022+", s_h), ("bench 2022+", b_h)])]
     lines, passed = ar2.check(lines, [
