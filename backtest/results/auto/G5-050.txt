@@ -1,0 +1,13 @@
+G5-050: S0005 on Nifty Realty (^CNXREALTY), 2011-02-01 -> 2026-12-31
+rule: Monthly bars: hold while the close is above its level 6 bars earlier; else cash; cost 0.10%/switch
+in market 53%; switches/yr 2.1
+                  CAGR   MaxDD  xSharpe
+strategy          9.4%  -51.7%     0.27
+buy & hold        7.8%  -62.3%     0.22
+strat 2022+      18.3%  -23.7%     0.68
+B&H 2022+        14.5%  -43.4%     0.43
+timing t 0.66 > 3.94 -> FAIL
+excess Sharpe 0.27 > B&H 0.22 -> PASS
+hold-out excess Sharpe 0.68 > B&H 0.43 -> PASS
+MaxDD -51.7% at least 30% smaller than B&H -62.3% -> FAIL
+VERDICT: FAIL

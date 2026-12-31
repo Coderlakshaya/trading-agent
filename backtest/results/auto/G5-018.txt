@@ -1,0 +1,13 @@
+G5-018: S0002 on Hong Kong (EWH) (EWH), 1996-09-03 -> 2026-12-30
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 59%; switches/yr 2.8
+                  CAGR   MaxDD  xSharpe
+strategy          4.5%  -52.1%     0.21
+buy & hold        5.0%  -66.4%     0.23
+strat 2022+       0.8%  -38.5%    -0.13
+B&H 2022+         2.8%  -36.3%     0.04
+timing t 0.02 > 3.94 -> FAIL
+excess Sharpe 0.21 > B&H 0.23 -> FAIL
+hold-out excess Sharpe -0.13 > B&H 0.04 -> FAIL
+MaxDD -52.1% at least 30% smaller than B&H -66.4% -> FAIL
+VERDICT: FAIL

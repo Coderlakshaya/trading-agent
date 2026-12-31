@@ -1,0 +1,13 @@
+W126: WFLOGIT on Nifty Financial Services (NIFTY_FIN_SERVICE.NS), 2014-12-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 45%; switches/yr 4.2
+                  CAGR   MaxDD  xSharpe
+strategy          6.1%  -21.0%     0.10
+buy & hold       12.0%  -43.5%     0.38
+strat 2022+       6.3%  -19.9%     0.11
+B&H 2022+        10.5%  -19.7%     0.35
+timing t -0.61 > 3.92 -> FAIL
+excess Sharpe 0.10 > B&H 0.38 -> FAIL
+hold-out excess Sharpe 0.11 > B&H 0.35 -> FAIL
+MaxDD -21.0% at least 30% smaller than B&H -43.5% -> PASS
+VERDICT: FAIL

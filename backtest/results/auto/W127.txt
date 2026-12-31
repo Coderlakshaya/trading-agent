@@ -1,0 +1,13 @@
+W127: WFLOGIT on Nifty Infrastructure (^CNXINFRA), 2013-09-02 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 41%; switches/yr 4.5
+                  CAGR   MaxDD  xSharpe
+strategy          9.8%  -30.8%     0.35
+buy & hold       12.6%  -43.6%     0.43
+strat 2022+       9.7%  -16.5%     0.37
+B&H 2022+        13.5%  -20.9%     0.52
+timing t 0.70 > 3.92 -> FAIL
+excess Sharpe 0.35 > B&H 0.43 -> FAIL
+hold-out excess Sharpe 0.37 > B&H 0.52 -> FAIL
+MaxDD -30.8% at least 30% smaller than B&H -43.6% -> FAIL
+VERDICT: FAIL
