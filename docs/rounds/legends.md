@@ -28,3 +28,17 @@ Costs are those of queue 1: 0.05% a side for ETFs, 0.10% a side for India. At le
 - Some old Nifty 100 members have no Yahoo prices, which flatters the India results. L004 is hurt most by this, because it depends on single stocks.
 - A low-volatility version of the Nifty 100 was already tested (B038) and is not repeated.
 - Quality of Indian companies is not tested: it needs accounts as they were known on each date.
+
+## Results (run once in the cloud, 2026-12-31 UTC): 0 of 5 passed
+
+| Id | Strategy, a year | Benchmark, a year | Sharpe | Sharpe 2022+ |
+|---|---|---|---|---|
+| L001 quality US | 10.1% | 10.5% | 0.51 vs 0.53 | 0.45 vs 0.42 |
+| L002 quality + safe + cheap | 12.5% | 14.4% | 0.76 vs 0.78 | 0.39 vs 0.42 |
+| L003 calm countries | 6.7% | 7.4% | 0.33 vs 0.34 | 0.01 vs 0.34 |
+| L004 never trim winners | 11.2% | 12.1% | 0.39 vs 0.44 | 0.33 vs 0.49 |
+| L005 one-month losers | 11.3% | 12.1% | 0.39 vs 0.44 | 0.13 vs 0.49 |
+
+The strict bar was not what decided this: over the full period every strategy had a lower return and a slightly lower Sharpe than its benchmark.
+
+**Lesson:** a famous investor's style, bought through a simple public rule, gave about the market's result or less in these periods. This doesn't show that quality or patience fail. It shows that these simple versions added nothing over holding everything.

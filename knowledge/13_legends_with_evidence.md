@@ -55,3 +55,6 @@ Read on 2027-01-01. File 05 lists what these people say. This file covers what t
 6. Quality needs company accounts as they were known on each date. We don't have that data for India yet, so stock-level quality is **not tested here**. This is the most useful data to get next.
 
 The first tests built from this file are in `docs/rounds/legends.md`.
+
+## 7. What our own tests found
+All five simple versions failed (`docs/rounds/legends.md`). None beat its benchmark's yearly return. Copying the label "quality", "safe" or "let winners run" was not enough, so the broad index stays the default for long-term money.
