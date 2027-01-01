@@ -1,0 +1,13 @@
+W138: WFLOGIT on US Tech (XLK) (XLK), 2002-02-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 62%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          8.2%  -39.1%     0.48
+buy & hold       12.5%  -53.0%     0.54
+strat 2022+      12.0%  -19.4%     0.52
+B&H 2022+        14.3%  -33.1%     0.48
+timing t -0.22 > 3.92 -> FAIL
+excess Sharpe 0.48 > B&H 0.54 -> FAIL
+hold-out excess Sharpe 0.52 > B&H 0.48 -> PASS
+MaxDD -39.1% at least 30% smaller than B&H -53.0% -> FAIL
+VERDICT: FAIL

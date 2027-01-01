@@ -1,0 +1,13 @@
+W139: WFLOGIT on Nifty Next 50 (^NSMIDCP), 2010-12-01 -> 2027-01-01
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.10%/switch
+in market 39%; switches/yr 2.9
+                  CAGR   MaxDD  xSharpe
+strategy         11.8%  -14.8%     0.58
+buy & hold       11.8%  -42.0%     0.40
+strat 2022+      10.1%  -13.5%     0.46
+B&H 2022+        11.3%  -26.7%     0.38
+timing t 1.66 > 3.92 -> FAIL
+excess Sharpe 0.58 > B&H 0.40 -> PASS
+hold-out excess Sharpe 0.46 > B&H 0.38 -> PASS
+MaxDD -14.8% at least 30% smaller than B&H -42.0% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+G5-019: S0002 on Emerging markets (EEM) (EEM), 2003-10-01 -> 2026-12-31
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 62%; switches/yr 2.2
+                  CAGR   MaxDD  xSharpe
+strategy          9.2%  -32.6%     0.50
+buy & hold        7.9%  -66.4%     0.35
+strat 2022+       8.8%  -17.8%     0.36
+B&H 2022+         5.4%  -32.7%     0.17
+timing t 0.89 > 3.94 -> FAIL
+excess Sharpe 0.50 > B&H 0.35 -> PASS
+hold-out excess Sharpe 0.36 > B&H 0.17 -> PASS
+MaxDD -32.6% at least 30% smaller than B&H -66.4% -> PASS
+VERDICT: FAIL

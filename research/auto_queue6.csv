@@ -14,7 +14,7 @@ G6-012,12,S0008,USO,Oil (USO),commodity,queued,"New supply takes months or years
 G6-013,13,S0008,DBA,Agriculture (DBA),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
 G6-014,14,S0008,SLV,Silver (SLV),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
 G6-015,15,S0008,GLD,Gold (GLD),commodity,queued,"New supply takes months or years to respond to price, so commodity moves can persist; a one-year high marks the start",2026-12-25
-G6-016,16,S0008,BTC-USD,Bitcoin,crypto,queued,"Bitcoin's supply cannot respond to price and new buyers tend to arrive in waves, so big moves may persist",2026-12-25
+G6-016,16,S0008,BTC-USD,Bitcoin,crypto,done,"Bitcoin's supply cannot respond to price and new buyers tend to arrive in waves, so big moves may persist",2026-12-25
 G6-017,17,S0009,^CNXMETAL,Nifty Metal,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
 G6-018,18,S0009,^CNXREALTY,Nifty Realty,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25
 G6-019,19,S0009,^CNXPSUBANK,Nifty PSU Bank,india,queued,"Cyclical Indian sectors follow long credit and capex cycles, and investors may adjust to them slowly",2026-12-25

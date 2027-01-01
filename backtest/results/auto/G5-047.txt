@@ -1,0 +1,13 @@
+G5-047: S0005 on US Energy (XLE) (XLE), 1999-07-01 -> 2026-12-31
+rule: Monthly bars: hold while the close is above its level 6 bars earlier; else cash; cost 0.05%/switch
+in market 65%; switches/yr 2.0
+                  CAGR   MaxDD  xSharpe
+strategy          7.1%  -44.8%     0.35
+buy & hold        8.4%  -71.3%     0.36
+strat 2022+       9.1%  -44.8%     0.32
+B&H 2022+        21.9%  -26.0%     0.75
+timing t 0.11 > 3.94 -> FAIL
+excess Sharpe 0.35 > B&H 0.36 -> FAIL
+hold-out excess Sharpe 0.32 > B&H 0.75 -> FAIL
+MaxDD -44.8% at least 30% smaller than B&H -71.3% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W136: WFLOGIT on Nasdaq-100 (QQQ) (QQQ), 2002-05-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 69%; switches/yr 3.6
+                  CAGR   MaxDD  xSharpe
+strategy          8.2%  -36.6%     0.46
+buy & hold       13.9%  -53.4%     0.61
+strat 2022+      14.6%  -23.9%     0.66
+B&H 2022+        11.5%  -34.8%     0.41
+timing t -0.80 > 3.92 -> FAIL
+excess Sharpe 0.46 > B&H 0.61 -> FAIL
+hold-out excess Sharpe 0.66 > B&H 0.41 -> PASS
+MaxDD -36.6% at least 30% smaller than B&H -53.4% -> PASS
+VERDICT: FAIL

@@ -1,0 +1,13 @@
+W140: WFLOGIT on Commodities (DBC) (DBC), 2009-04-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 4.6
+                  CAGR   MaxDD  xSharpe
+strategy          5.3%  -36.7%     0.35
+buy & hold        2.9%  -66.1%     0.17
+strat 2022+      10.2%  -23.3%     0.48
+B&H 2022+         9.3%  -27.3%     0.35
+timing t 1.44 > 3.92 -> FAIL
+excess Sharpe 0.35 > B&H 0.17 -> PASS
+hold-out excess Sharpe 0.48 > B&H 0.35 -> PASS
+MaxDD -36.7% at least 30% smaller than B&H -66.1% -> PASS
+VERDICT: FAIL
