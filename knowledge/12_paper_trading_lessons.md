@@ -1,10 +1,10 @@
-# Paper-trading lessons (auto-written 2026-12-26; live since 2026-12-11)
+# Paper-trading lessons (auto-written 2027-01-02; live since 2026-12-11)
 
 Live results of the validated strategies, compared with their own backtests. Use these facts when judging ideas. Do not suggest rule changes from small samples.
 
 | Strategy | Status | Booked trades | Win rate | Avg trade | Booked P&L | Max DD |
 |---|---|---|---|---|---|---|
-| U1 multi-asset trend | GREEN | 0 | - | - | $+0 | -0.2% |
+| U1 multi-asset trend | GREEN | 0 | - | - | $+0 | -0.9% |
 | U4 RSI(2) SPY dips | GREEN | 0 | - | - | $+0 | 0.0% |
 | C1 Bitcoin trend | GREEN | 0 | - | - | $+0 | 0.0% |
 

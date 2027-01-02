@@ -1,4 +1,4 @@
-# SIGNAL SHEET 2027-01-02 (closes up to 2026-12-31 US, 2026-12-31 India)
+# SIGNAL SHEET 2027-01-03 (closes up to 2026-12-31 US, 2027-01-01 India)
 
 What each tested rule says. Rule output, not personal advice; no order is placed. You decide.
 
@@ -18,14 +18,14 @@ Action today: G2 REBALANCE 80% Nifty 50 / 20% gold; D2 REBALANCE 25% each SPY / 
 
 ## STAY OUT: C1 Bitcoin trend
 
-- **Why:** 7.9% below its 50-day average 53,071.04; buys back on a close above it
+- **Why:** 9.9% below its 50-day average 52,623.92; buys back on a close above it
 - **Evidence:** Backtest: Sharpe 1.41 vs 1.01; MaxDD -58% vs -83%; t 3.24; verified on TradingView. Paper so far: +0.2%.
 - **How it works:** Trend rules don't predict; they step aside when a fall is already under way and come back once it recovers. They lose a little in choppy markets to avoid big losses in long falls.
 
 ## REBALANCE: G2 Nifty 80 + gold 20 (INR)
 
 - **Why:** no timing: hold the mix, rebalance back to target on the first trading day of the year (next: January 2027)
-- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -2.6%.
+- **Evidence:** Backtest: 14.2% vs 14.1%; MaxDD -29% vs -38%; Sharpe 1.01 vs 0.85; correlation -0.03. Paper so far: -2.7%.
 - **How it works:** A fixed mix of assets that don't fall together, rebalanced once a year: it sells what rose and buys what fell, without any forecast.
 
 ## REBALANCE: D2 Permanent Portfolio 25x4
