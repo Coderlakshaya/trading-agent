@@ -1,0 +1,13 @@
+G5-020: S0002 on Sweden (EWD) (EWD), 1996-09-03 -> 2026-12-31
+rule: Monthly bars: hold while the close is above its 6-bar average; else cash; cost 0.05%/switch
+in market 64%; switches/yr 2.5
+                  CAGR   MaxDD  xSharpe
+strategy          7.6%  -32.0%     0.36
+buy & hold        8.2%  -74.3%     0.34
+strat 2022+       4.1%  -21.3%     0.08
+B&H 2022+         4.5%  -41.7%     0.14
+timing t 0.21 > 3.94 -> FAIL
+excess Sharpe 0.36 > B&H 0.34 -> PASS
+hold-out excess Sharpe 0.08 > B&H 0.14 -> FAIL
+MaxDD -32.0% at least 30% smaller than B&H -74.3% -> PASS
+VERDICT: FAIL

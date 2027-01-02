@@ -1,0 +1,13 @@
+G5-031: S0004 on US corporate bonds (LQD) (LQD), 2002-12-16 -> 2026-12-31
+rule: Weekly bars: hold while the close is above its 20-bar average; else cash; cost 0.05%/switch
+in market 69%; switches/yr 5.0
+                  CAGR   MaxDD  xSharpe
+strategy          3.7%  -12.2%     0.37
+buy & hold        4.1%  -25.0%     0.32
+strat 2022+       0.0%  -10.2%    -0.66
+B&H 2022+        -1.1%  -22.7%    -0.55
+timing t 0.37 > 3.94 -> FAIL
+excess Sharpe 0.37 > B&H 0.32 -> PASS
+hold-out excess Sharpe -0.66 > B&H -0.55 -> FAIL
+MaxDD -12.2% at least 30% smaller than B&H -25.0% -> PASS
+VERDICT: FAIL

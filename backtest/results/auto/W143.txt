@@ -1,0 +1,13 @@
+W143: WFLOGIT on Chile (ECH) (ECH), 2011-01-03 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 45%; switches/yr 4.0
+                  CAGR   MaxDD  xSharpe
+strategy          0.6%  -54.8%     0.04
+buy & hold       -2.7%  -74.1%    -0.04
+strat 2022+       7.9%  -25.2%     0.28
+B&H 2022+        12.2%  -28.6%     0.42
+timing t 0.47 > 3.92 -> FAIL
+excess Sharpe 0.04 > B&H -0.04 -> PASS
+hold-out excess Sharpe 0.28 > B&H 0.42 -> FAIL
+MaxDD -54.8% at least 30% smaller than B&H -74.1% -> FAIL
+VERDICT: FAIL

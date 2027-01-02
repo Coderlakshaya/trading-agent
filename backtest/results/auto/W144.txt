@@ -1,0 +1,13 @@
+W144: WFLOGIT on Poland (EPOL) (EPOL), 2013-07-01 -> 2026-12-31
+rule: Each month-end, retrain a logistic model on past data only; hold for a month if it rates the next 21 days above the usual odds; cost 0.05%/switch
+in market 56%; switches/yr 4.1
+                  CAGR   MaxDD  xSharpe
+strategy         -2.4%  -68.4%    -0.09
+buy & hold        6.7%  -61.4%     0.31
+strat 2022+       6.5%  -35.7%     0.22
+B&H 2022+        18.2%  -53.2%     0.58
+timing t -1.79 > 3.92 -> FAIL
+excess Sharpe -0.09 > B&H 0.31 -> FAIL
+hold-out excess Sharpe 0.22 > B&H 0.58 -> FAIL
+MaxDD -68.4% at least 30% smaller than B&H -61.4% -> FAIL
+VERDICT: FAIL

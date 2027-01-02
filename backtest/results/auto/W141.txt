@@ -1,0 +1,13 @@
+W141: WFSEL on Sweden (EWD) (EWD), 1999-04-01 -> 2026-12-31
+rule: Each month-end, pick the rule (buy-and-hold or one of 8 tested rules) with the best 3-year trailing Sharpe and follow it for a month; cost 0.05%/switch
+in market 57%; switches/yr 8.3
+                  CAGR   MaxDD  xSharpe
+strategy          5.9%  -51.2%     0.30
+buy & hold        7.4%  -74.3%     0.32
+strat 2022+      -2.2%  -37.3%    -0.27
+B&H 2022+         4.5%  -41.7%     0.14
+timing t 0.11 > 3.92 -> FAIL
+excess Sharpe 0.30 > B&H 0.32 -> FAIL
+hold-out excess Sharpe -0.27 > B&H 0.14 -> FAIL
+MaxDD -51.2% at least 30% smaller than B&H -74.3% -> PASS
+VERDICT: FAIL

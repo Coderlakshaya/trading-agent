@@ -1,0 +1,13 @@
+G5-054: S0006 on Nifty 50 (^NSEI), 2008-02-08 -> 2027-01-01
+rule: Daily bars: hold while the 20-bar average is above the 100-bar average; else cash; cost 0.10%/switch
+in market 64%; switches/yr 2.9
+                  CAGR   MaxDD  xSharpe
+strategy          8.8%  -21.3%     0.30
+buy & hold        9.1%  -52.4%     0.26
+strat 2022+       3.9%  -12.4%    -0.12
+B&H 2022+         8.0%  -16.5%     0.23
+timing t 0.30 > 3.94 -> FAIL
+excess Sharpe 0.30 > B&H 0.26 -> PASS
+hold-out excess Sharpe -0.12 > B&H 0.23 -> FAIL
+MaxDD -21.3% at least 30% smaller than B&H -52.4% -> PASS
+VERDICT: FAIL

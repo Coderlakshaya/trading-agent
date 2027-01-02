@@ -1,0 +1,13 @@
+G5-057: S0006 on US Utilities (XLU) (XLU), 1999-05-18 -> 2026-12-31
+rule: Daily bars: hold while the 20-bar average is above the 100-bar average; else cash; cost 0.05%/switch
+in market 67%; switches/yr 3.4
+                  CAGR   MaxDD  xSharpe
+strategy          3.1%  -42.5%     0.15
+buy & hold        7.5%  -52.3%     0.37
+strat 2022+      -6.6%  -36.6%    -0.75
+B&H 2022+         6.8%  -25.3%     0.23
+timing t -1.38 > 3.94 -> FAIL
+excess Sharpe 0.15 > B&H 0.37 -> FAIL
+hold-out excess Sharpe -0.75 > B&H 0.23 -> FAIL
+MaxDD -42.5% at least 30% smaller than B&H -52.3% -> FAIL
+VERDICT: FAIL
